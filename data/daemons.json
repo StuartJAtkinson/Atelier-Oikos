@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "device_id": "router",
+      "name": "MikroTik Router",
+      "ip": "192.168.88.1",
+      "required_for_shells": "RouterOS API / ARP / DHCP",
+      "optional_daemons": "None",
+      "detected": [
+        "routeros"
+      ],
+      "status": "ready"
+    },
+    {
+      "device_id": "pve-sja-nas",
+      "name": "pve-sja-nas",
+      "ip": "192.168.88.3",
+      "required_for_shells": "None (SSH + pct exec sufficient)",
+      "optional_daemons": "scanopy-daemon, beszel-agent",
+      "detected": [
+        "458107 /usr/local/bin/beszel-agent",
+        "459297 /usr/local/bin/beszel-agent",
+        "1148013 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
+        "1313181 bash -c pgrep -af 'scanopy-daemon|beszel-agent' || true",
+        "1382754 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
+        "2733078 /usr/local/bin/beszel-agent",
+        "2733545 /usr/local/bin/beszel-agent",
+        "2733768 /usr/local/bin/beszel-agent",
+        "2734161 /usr/local/bin/beszel-agent",
+        "2734635 /usr/local/bin/beszel-agent",
+        "2735184 /usr/local/bin/beszel-agent",
+        "2735581 /usr/local/bin/beszel-agent",
+        "2735939 /usr/local/bin/beszel-agent",
+        "2736396 /usr/local/bin/beszel-agent",
+        "2736801 /usr/local/bin/beszel-agent",
+        "2737253 /usr/local/bin/beszel-agent",
+        "2737716 /usr/local/bin/beszel-agent",
+        "2738198 /usr/local/bin/beszel-agent",
+        "2738384 /usr/local/bin/beszel-agent",
+        "2738728 /usr/local/bin/beszel-agent",
+        "2738911 /usr/local/bin/beszel-agent",
+        "2739979 /usr/local/bin/beszel-agent"
+      ],
+      "status": "ready"
+    },
+    {
+      "device_id": "pve-desktop-lab",
+      "name": "pve-desktop-lab",
+      "ip": "192.168.88.4",
+      "required_for_shells": "None (SSH + pct exec sufficient)",
+      "optional_daemons": "scanopy-daemon, beszel-agent",
+      "detected": [
+        "1399308 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
+        "1409312 bash -c pgrep -af 'scanopy-daemon|beszel-agent' || true"
+      ],
+      "status": "ready"
+    },
+    {
+      "device_id": "home-assistant",
+      "name": "Home Assistant",
+      "ip": "192.168.52.8",
+      "required_for_shells": "Home Assistant REST/WS API",
+      "optional_daemons": "None",
+      "detected": [],
+      "status": "offline"
+    }
+  ],
+  "updated_at": "2026-12-23T22:53:32.206390+00:00"
+}

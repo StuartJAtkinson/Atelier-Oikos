@@ -1,0 +1,88 @@
+{
+  "updated_at": "2026-12-23T22:53:32.207217+00:00",
+  "ha_schema_version": "1.0",
+  "house_name": "Home",
+  "floors": [
+    {
+      "floor_id": "ground",
+      "name": "Ground Floor",
+      "level": 0
+    },
+    {
+      "floor_id": "first",
+      "name": "First Floor",
+      "level": 1
+    }
+  ],
+  "areas": [
+    {
+      "area_id": "server_cupboard",
+      "floor_id": "ground",
+      "name": "Server Cupboard",
+      "shells": [
+        {
+          "id": "rack-main",
+          "name": "Network Shelf",
+          "kind": "furniture",
+          "children": [
+            {
+              "id": "shelf-top",
+              "name": "Top Surface",
+              "kind": "surface",
+              "children": [
+                {
+                  "id": "dev-router",
+                  "name": "MikroTik Router",
+                  "kind": "device",
+                  "device_ref": "router",
+                  "children": []
+                },
+                {
+                  "id": "dev-nas",
+                  "name": "pve-sja-nas (Beelink N150)",
+                  "kind": "device",
+                  "device_ref": "pve-sja-nas",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area_id": "office",
+      "floor_id": "first",
+      "name": "Office",
+      "shells": [
+        {
+          "id": "desk-main",
+          "name": "Main Desk",
+          "kind": "furniture",
+          "children": [
+            {
+              "id": "desk-under",
+              "name": "Under-Desk Floor",
+              "kind": "surface",
+              "children": [
+                {
+                  "id": "dev-desktop",
+                  "name": "AlphaBeta Desktop (pve-desktop-lab)",
+                  "kind": "device",
+                  "device_ref": "pve-desktop-lab",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area_id": "living_room",
+      "floor_id": "ground",
+      "name": "Living Room",
+      "shells": []
+    }
+  ]
+}

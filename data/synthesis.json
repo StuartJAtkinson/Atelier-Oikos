@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "house-root",
+      "name": "Home",
+      "kind": "house"
+    },
+    {
+      "id": "area:server_cupboard",
+      "name": "Server Cupboard",
+      "kind": "room",
+      "ha_area_id": "server_cupboard",
+      "ha_floor_id": "ground"
+    },
+    {
+      "id": "rack-main",
+      "name": "Network Shelf",
+      "kind": "furniture"
+    },
+    {
+      "id": "shelf-top",
+      "name": "Top Surface",
+      "kind": "surface"
+    },
+    {
+      "id": "dev-router",
+      "name": "MikroTik Router",
+      "kind": "device"
+    },
+    {
+      "id": "dev-nas",
+      "name": "pve-sja-nas (Beelink N150)",
+      "kind": "device"
+    },
+    {
+      "id": "area:office",
+      "name": "Office",
+      "kind": "room",
+      "ha_area_id": "office",
+      "ha_floor_id": "first"
+    },
+    {
+      "id": "desk-main",
+      "name": "Main Desk",
+      "kind": "furniture"
+    },
+    {
+      "id": "desk-under",
+      "name": "Under-Desk Floor",
+      "kind": "surface"
+    },
+    {
+      "id": "dev-desktop",
+      "name": "AlphaBeta Desktop (pve-desktop-lab)",
+      "kind": "device"
+    },
+    {
+      "id": "area:living_room",
+      "name": "Living Room",
+      "kind": "room",
+      "ha_area_id": "living_room",
+      "ha_floor_id": "ground"
+    }
+  ],
+  "edges": [
+    {
+      "a": "house-root",
+      "b": "area:server_cupboard",
+      "type": "contains"
+    },
+    {
+      "a": "area:server_cupboard",
+      "b": "rack-main",
+      "type": "contains"
+    },
+    {
+      "a": "rack-main",
+      "b": "shelf-top",
+      "type": "contains"
+    },
+    {
+      "a": "shelf-top",
+      "b": "dev-router",
+      "type": "contains"
+    },
+    {
+      "a": "shelf-top",
+      "b": "dev-nas",
+      "type": "contains"
+    },
+    {
+      "a": "house-root",
+      "b": "area:office",
+      "type": "contains"
+    },
+    {
+      "a": "area:office",
+      "b": "desk-main",
+      "type": "contains"
+    },
+    {
+      "a": "desk-main",
+      "b": "desk-under",
+      "type": "contains"
+    },
+    {
+      "a": "desk-under",
+      "b": "dev-desktop",
+      "type": "contains"
+    },
+    {
+      "a": "house-root",
+      "b": "area:living_room",
+      "type": "contains"
+    }
+  ],
+  "ha_export": {
+    "floors": [
+      {
+        "floor_id": "ground",
+        "name": "Ground Floor",
+        "level": 0
+      },
+      {
+        "floor_id": "first",
+        "name": "First Floor",
+        "level": 1
+      }
+    ],
+    "areas": [
+      {
+        "area_id": "server_cupboard",
+        "name": "Server Cupboard",
+        "floor_id": "ground"
+      },
+      {
+        "area_id": "office",
+        "name": "Office",
+        "floor_id": "first"
+      },
+      {
+        "area_id": "living_room",
+        "name": "Living Room",
+        "floor_id": "ground"
+      }
+    ]
+  },
+  "updated_at": "2026-12-23T22:53:32.208756+00:00"
+}

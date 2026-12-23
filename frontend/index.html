@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier-Twin — House & Compute Shell Waterfall</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/tokens/web.css" />
+  <script defer src="/static/app.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="flex flex-col h-screen overflow-hidden" x-data="page()" x-init="init()" x-cloak>
+  <!-- 6-Step Waterfall Nav (Access -> Daemons -> Scans -> Synthesize -> DAG -> House) -->
+  <nav class="relative flex items-center px-4 py-2.5 bg-[#1a1d27] border-b border-[#2d3148] flex-shrink-0">
+    <div class="flex items-center gap-0.5 flex-shrink-0">
+      <span class="text-xs font-bold tracking-wider uppercase text-cyan-400 mr-3">Atelier-Twin</span>
+      <template x-for="st in steps" :key="st.key">
+        <button @click="go(st.key)"
+                class="px-2 py-1 rounded text-sm flex items-center gap-1 transition-colors"
+                :class="step === st.key ? 'text-white bg-white/10' : 'text-slate-400 hover:text-white hover:bg-white/5'">
+          <span x-text="st.label"></span>
+          <svg class="w-3 h-3 -rotate-90 inline-block" viewBox="0 0 16 16">
+            <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.2"/>
+            <template x-if="st.pct >= 100">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="#22c55e" stroke-width="2"/>
+            </template>
+            <template x-if="st.pct < 100">
+              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                      :stroke-dasharray="`${(st.pct * 37.7 / 100).toFixed(1)} 37.7`"/>
+            </template>
+          </svg>
+        </button>
+      </template>
+    </div>
+
+    <div class="flex items-center gap-1.5 ml-auto flex-shrink-0">
+      <button @click="runCurrentStep()" :disabled="busy"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 transition-colors"
+              x-text="busy ? 'Running…' : actionLabel()"></button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 overflow-auto p-4">
+    <!-- Step 1: Access -->
+    <template x-if="step === 'access'">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">1 · Device Access & Reachability</div>
+          <div class="space-y-2">
+            <template x-for="d in access.devices" :key="d.id">
+              <div class="flex items-center justify-between p-3 rounded-lg bg-[#0d0f18] border border-[#1e2030]">
+                <div>
+                  <div class="text-xs font-semibold text-white" x-text="d.name"></div>
+                  <div class="text-[11px] font-mono text-slate-400" x-text="`${d.ip} · ${d.method} · area: ${d.area_id}`"></div>
+                </div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-mono border"
+                      :class="d.reachable === true ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60' : (d.reachable === false ? 'bg-red-950/60 text-red-300 border-red-700/60' : 'bg-[#1a1d27] text-slate-400 border-[#2d3148]')"
+                      x-text="d.reachable === true ? 'Reachable ✓' : (d.reachable === false ? 'Unreachable' : 'Not checked')"></span>
+              </div>
+            </template>
+          </div>
+        </div>
+        <aside class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Waterfall Handoff</div>
+          <p class="text-xs text-slate-400">Verifies SSH, RouterOS, and Home Assistant reachability before recommending daemons or running recursive shell scans. Persisted to <code class="text-indigo-300">data/access.json</code>.</p>
+        </aside>
+      </div>
+    </template>
+
+    <!-- Step 2: Daemons -->
+    <template x-if="step === 'daemons'">
+      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">2 · Daemon Requirement & Detection</div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <template x-for="item in daemons.items" :key="item.device_id">
+            <div class="p-3 rounded-lg bg-[#0d0f18] border border-[#2d3148]">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold text-white" x-text="item.name"></span>
+                <span class="text-[10px] font-mono text-emerald-300" x-text="item.status"></span>
+              </div>
+              <div class="text-[11px] text-slate-400" x-text="`Required: ${item.required_for_shells}`"></div>
+              <div class="text-[11px] text-slate-500" x-text="`Optional: ${item.optional_daemons}`"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- Step 3: Scans -->
+    <template x-if="step === 'scans'">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-full">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">3 · Scanned Compute Shells</div>
+          <div class="space-y-2" x-html="renderShellsHtml(scans.tree)"></div>
+        </div>
+        <div class="bg-[#0d0f18] border border-[#2d3148] rounded-xl p-4 overflow-y-auto font-mono text-[11px]">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Probe Log</div>
+          <template x-for="(l, i) in scans.log" :key="i">
+            <div class="text-slate-300 leading-relaxed" x-text="l"></div>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- Step 4: Synthesize -->
+    <template x-if="step === 'synthesize'">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">4 · Unified House + Compute + Ingress Overlay</div>
+          <div class="text-xs text-slate-300 mb-3" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/ingress edges`"></div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Home Assistant Registry Export</div>
+          <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-80"
+               x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
+        </div>
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[75vh]">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Edges</div>
+          <template x-for="(e, i) in synthesis.edges.slice(0, 80)" :key="i">
+            <div class="text-[11px] font-mono text-slate-300 py-0.5 border-b border-[#1e2030]" x-text="`${e.a}  ──[${e.type}]──▶  ${e.b}`"></div>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <!-- Step 5: DAG -->
+    <template x-if="step === 'dag'">
+      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">5 · Shell & Ingress DAG</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
+            <div class="text-xs font-semibold text-cyan-300 mb-2">Ingress</div>
+            <template x-for="n in synthesis.nodes.filter(x => x.kind === 'ingress')" :key="n.id">
+              <div class="text-[11px] font-mono text-slate-300 py-0.5" x-text="`Internet → ${n.name}`"></div>
+            </template>
+          </div>
+          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
+            <div class="text-xs font-semibold text-indigo-300 mb-2">Rooms & Devices</div>
+            <template x-for="n in synthesis.nodes.filter(x => ['room','device','furniture','surface'].includes(x.kind))" :key="n.id">
+              <div class="text-[11px] text-slate-300 py-0.5" x-text="`[${n.kind}] ${n.name}`"></div>
+            </template>
+          </div>
+          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
+            <div class="text-xs font-semibold text-emerald-300 mb-2">LXCs & Containers</div>
+            <template x-for="n in synthesis.nodes.filter(x => ['lxc','podman','docker','container'].includes(x.kind))" :key="n.id">
+              <div class="text-[11px] font-mono text-slate-300 py-0.5" x-text="`[${n.kind}] ${n.name}`"></div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Step 6: House Twin (Room-by-Room) -->
+    <template x-if="step === 'house'">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 space-y-3">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">6 · House Twin (Room → Furniture → Surface → Container → Device)</div>
+          <template x-for="area in house.areas" :key="area.area_id">
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-sm font-semibold text-white" x-text="area.name"></span>
+                <span class="text-[10px] font-mono text-slate-400" x-text="`area_id: ${area.area_id} · floor: ${area.floor_id}`"></span>
+              </div>
+              <div class="space-y-2" x-html="renderShellsHtml(area.shells)"></div>
+            </div>
+          </template>
+        </div>
+        <aside class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 h-fit">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Place Furniture / Surface / Container / Item</div>
+          <div class="space-y-2.5 text-xs">
+            <select x-model="newShell.area_id" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+              <template x-for="a in house.areas" :key="a.area_id">
+                <option :value="a.area_id" x-text="a.name"></option>
+              </template>
+            </select>
+            <input x-model="newShell.parent_id" placeholder="Parent shell ID (blank = room root)" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+            <input x-model="newShell.name" placeholder="Name (e.g. Oak Desk, Top Shelf, NAS)" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+            <select x-model="newShell.kind" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+              <option value="furniture">furniture</option>
+              <option value="surface">surface</option>
+              <option value="container">container</option>
+              <option value="device">device</option>
+              <option value="item">item</option>
+            </select>
+            <button @click="addShell()" class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Add to Room</button>
+          </div>
+        </aside>
+      </div>
+    </template>
+  </div>
+</body>
+</html>

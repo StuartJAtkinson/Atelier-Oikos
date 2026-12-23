@@ -1,0 +1,46 @@
+{
+  "updated_at": "2026-12-23T22:53:31.874695+00:00",
+  "devices": [
+    {
+      "id": "router",
+      "name": "MikroTik Router",
+      "ip": "192.168.88.1",
+      "kind": "router",
+      "method": "api_or_ping",
+      "area_id": "server_cupboard",
+      "reachable": true,
+      "detail": "Router reachable"
+    },
+    {
+      "id": "pve-sja-nas",
+      "name": "pve-sja-nas",
+      "ip": "192.168.88.3",
+      "kind": "proxmox",
+      "method": "ssh",
+      "area_id": "server_cupboard",
+      "reachable": true,
+      "detail": "pve-sja-nas"
+    },
+    {
+      "id": "pve-desktop-lab",
+      "name": "pve-desktop-lab",
+      "ip": "192.168.88.4",
+      "kind": "proxmox",
+      "method": "ssh",
+      "area_id": "office",
+      "reachable": true,
+      "detail": "pve-desktop-lab"
+    },
+    {
+      "id": "home-assistant",
+      "name": "Home Assistant",
+      "ip": "192.168.52.8",
+      "port": 8123,
+      "kind": "home_assistant",
+      "method": "http",
+      "area_id": "server_cupboard",
+      "reachable": false,
+      "detail": "TCP :8123 closed"
+    }
+  ]
+}
