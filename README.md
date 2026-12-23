@@ -1,27 +1,24 @@
-# Atelier Style & Architecture Standard
+# Atelier-Oikos
 
-A GitHub-template-ready design system and application philosophy reference unifying **Stuart's two primary app archetypes**:
+An **Atelier** graphics web application for **anatomical house & infrastructure twinning**: peelable, recursive layers from physical site & architecture down through furniture, objects, networking, bare-metal compute, OS, hypervisors, containers, and running apps — aligned with **Home Assistant's** `floor` / `area` / `device` schema.
 
-- **Web App Archetype (`homelab-designer`)** — Full-width dark-slate workspace, top stepped-pipeline nav with SVG progress rings, side-by-side desktop panels, and zero-build HTML/Tailwind/Alpine.js ergonomics.
-- **TUI App Archetype (`Atelier-Harness`)** — `ratatui` alt-screen workspace with a 36-column left rail, main pane, 5-row contextual hotkey box, transient status line, and Material Cyan (`#00BCD4`) truecolor chrome.
-- **Shared Core Philosophy** — **Waterfall Hand-Over Deterministic Stepped** execution: explicit ordered stages, persisted JSON/artifact handoffs between steps, human-in-the-loop review gates, and *"the grid says what is happening; the log says why."*
+## Anatomical Layer Stack (Peelable)
 
-## Repository Structure
+1. `location` — Site / plot / GPS & external ingress (`Internet`)
+2. `building` — House / outbuilding / garage
+3. `room` — Home Assistant `area_id` (`floor_id` + room)
+4. `furniture` — Racks, desks, shelves, cupboards
+5. `surface` — Shelf tiers, desk tops, under-desk floor, wall mounts
+6. `container` (physical) / `object` — Boxes, bins, HomeBox assets, 3D Meshroom/WebODM/NeRF anchors
+7. `network` — RouterOS 7, VLANs, EVPN/VNets, DNS, Traefik ingress, NetBox IPAM
+8. `baremetal` — Physical compute hosts (`pve-sja-nas`, `pve-desktop-lab`, workstations)
+9. `os` — Linux, Windows, RouterOS 7
+10. `hypervisor` / `runtime` — Proxmox VE, Hyper-V, Podman, Docker
+11. `vm` / `lxc` / `container` / `app` — Recursive workloads and listening services
 
-```text
-atelier-style-guide/
-├── README.md          # Overview & template usage
-├── PHILOSOPHY.md      # Waterfall hand-over deterministic stepped workflow & layout rules
-├── WEB-SPEC.md        # homelab-designer web layout, CSS, nav rings, and component rules
-├── TUI-SPEC.md        # Atelier-Harness ratatui layout, truecolor palette, and table rules
-├── AGENTS.md          # Drop-in agent rules for projects using this standard
-└── tokens/
-    └── tokens.json    # W3C DTCG-formatted design tokens (Web + TUI)
-```
+## 6-Step Deterministic Waterfall
 
-## Using This as a GitHub Template Repository
+`Access → Daemons → Scans → Synthesize → DAG → House`
 
-1. Push this repo to GitHub and enable **Settings → General → Template repository**.
-2. Click **Use this template** when starting or refactoring an app (such as `multitudes`).
-3. Keep `tokens/tokens.json` as the single source of truth for colors/spacing/radii (compatible with **Style Dictionary** to emit CSS variables, Tailwind theme extensions, or Rust `brand.rs` / Python constants).
-4. Copy or extend `AGENTS.md` in the target repo so coding agents enforce full-width side-by-side layouts and deterministic stepped handoffs automatically.
+- Built on [atelier-style-guide](https://github.com/StuartJAtkinson/atelier-style-guide).
+- Run locally: `python backend/main.py` (`http://localhost:8096`).

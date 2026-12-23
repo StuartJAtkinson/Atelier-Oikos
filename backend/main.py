@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = ROOT / "frontend"
 TOKENS_DIR = ROOT / "tokens"
 
-app = FastAPI(title="Atelier-Twin")
+app = FastAPI(title="Atelier-Oikos")
 app.mount("/static", StaticFiles(directory=str(FRONTEND_DIR)), name="static")
 app.mount("/tokens", StaticFiles(directory=str(TOKENS_DIR)), name="tokens")
 
