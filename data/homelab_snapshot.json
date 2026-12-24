@@ -1,0 +1,1956 @@
+{
+  "apps": [
+    {
+      "slug": "homelab-designer",
+      "name": "homelab-designer",
+      "ctid": 1005,
+      "ip": "192.168.10.5",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "netbox",
+      "name": "NetBox",
+      "ctid": 1201,
+      "ip": "192.168.12.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 443,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "librenms",
+      "name": "LibreNMS",
+      "ctid": 1202,
+      "ip": "192.168.12.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": false,
+      "vm": false
+    },
+    {
+      "slug": "kutt",
+      "name": "Kutt",
+      "ctid": 1203,
+      "ip": "192.168.12.3",
+      "host": "Beelink ME Mini N150",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "traefik",
+      "name": "Traefik",
+      "ctid": 1207,
+      "ip": "192.168.12.7",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "adguard-home",
+      "name": "AdGuard Home",
+      "ctid": 1208,
+      "ip": "192.168.12.8",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "cloudflared",
+      "name": "Cloudflared",
+      "ctid": 1209,
+      "ip": "192.168.12.9",
+      "host": "Beelink ME Mini N150",
+      "port": 22,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "unbound",
+      "name": "Unbound",
+      "ctid": 1211,
+      "ip": "192.168.12.11",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "ddclient",
+      "name": "ddclient",
+      "ctid": 1212,
+      "ip": "192.168.12.12",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "netbird-server",
+      "name": "NetBird-Server",
+      "ctid": 1213,
+      "ip": "192.168.12.13",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "scanopy",
+      "name": "Scanopy",
+      "ctid": 1215,
+      "ip": "192.168.12.15",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "sablier",
+      "name": "Sablier",
+      "ctid": 1401,
+      "ip": "192.168.14.1",
+      "host": "Beelink ME Mini N150",
+      "port": 10000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "rancher",
+      "name": "rancher",
+      "ctid": 1409,
+      "ip": "192.168.14.9",
+      "host": "AlphaBeta Desktop PC",
+      "port": 443,
+      "deployed": true,
+      "vm": true
+    },
+    {
+      "slug": "authelia",
+      "name": "Authelia",
+      "ctid": 1603,
+      "ip": "192.168.16.3",
+      "host": "Beelink ME Mini N150",
+      "port": 9091,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "vaultwarden",
+      "name": "Vaultwarden",
+      "ctid": 1604,
+      "ip": "192.168.16.4",
+      "host": "Beelink ME Mini N150",
+      "port": 8000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "lldap",
+      "name": "LLDAP",
+      "ctid": 1606,
+      "ip": "192.168.16.6",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "infisical",
+      "name": "Infisical",
+      "ctid": 1810,
+      "ip": "192.168.18.10",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "meshcentral",
+      "name": "MeshCentral",
+      "ctid": 2009,
+      "ip": "192.168.20.9",
+      "host": "AlphaBeta Desktop PC",
+      "port": 80,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "gokapi",
+      "name": "Gokapi",
+      "ctid": 2203,
+      "ip": "192.168.22.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": 53842,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "tagstudiodev-tagstudio",
+      "name": "TagStudio",
+      "ctid": 2205,
+      "ip": "192.168.22.5",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": false,
+      "vm": false
+    },
+    {
+      "slug": "neo4j",
+      "name": "Neo4j",
+      "ctid": 2401,
+      "ip": "192.168.24.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 7474,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "redis",
+      "name": "Redis",
+      "ctid": 2405,
+      "ip": "192.168.24.5",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "postgresql",
+      "name": "PostgreSQL",
+      "ctid": 2407,
+      "ip": "192.168.24.7",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "backrest",
+      "name": "Backrest",
+      "ctid": 2601,
+      "ip": "192.168.26.1",
+      "host": "Beelink ME Mini N150",
+      "port": 9898,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "umami",
+      "name": "Umami",
+      "ctid": 2802,
+      "ip": "192.168.28.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "beszel",
+      "name": "Beszel",
+      "ctid": 2806,
+      "ip": "192.168.28.6",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "openobserve",
+      "name": "OpenObserve",
+      "ctid": 2809,
+      "ip": "192.168.28.9",
+      "host": "Beelink ME Mini N150",
+      "port": 5080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "homelable",
+      "name": "Homelable",
+      "ctid": 2810,
+      "ip": "192.168.28.10",
+      "host": "Beelink ME Mini N150",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "stratum",
+      "name": "Stratum",
+      "ctid": 2812,
+      "ip": "192.168.28.12",
+      "host": "Beelink ME Mini N150",
+      "port": 8080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "metabase",
+      "name": "Metabase",
+      "ctid": 3001,
+      "ip": "192.168.30.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "homepage-by-gethomepage",
+      "name": "Homepage by gethomepage",
+      "ctid": 3004,
+      "ip": "192.168.30.4",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "git-suite",
+      "name": "git-suite",
+      "ctid": 3203,
+      "ip": "192.168.32.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "multitudes",
+      "name": "multitudes",
+      "ctid": 3204,
+      "ip": "192.168.32.4",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "socialmediaarchiver",
+      "name": "socialMediaArchiver",
+      "ctid": 3208,
+      "ip": "192.168.32.8",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "gitea-mirror",
+      "name": "Gitea-Mirror",
+      "ctid": 3211,
+      "ip": "192.168.32.11",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "gitea",
+      "name": "Gitea",
+      "ctid": 3212,
+      "ip": "192.168.32.12",
+      "host": "AlphaBeta Desktop PC",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "hermes-agent",
+      "name": "hermes-agent",
+      "ctid": 3401,
+      "ip": "192.168.34.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "ollama",
+      "name": "Ollama",
+      "ctid": 3404,
+      "ip": "192.168.34.4",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "ai-memory",
+      "name": "ai-memory",
+      "ctid": 3407,
+      "ip": "192.168.34.7",
+      "host": "AlphaBeta Desktop PC",
+      "port": 49374,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "atelier-harness",
+      "name": "Atelier-Harness",
+      "ctid": 3414,
+      "ip": "192.168.34.14",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "atelier-synthesis",
+      "name": "Atelier-Synthesis",
+      "ctid": 3415,
+      "ip": "192.168.34.15",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "n8n-2",
+      "name": "n8n",
+      "ctid": 3603,
+      "ip": "192.168.36.3",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "kavita",
+      "name": "Kavita",
+      "ctid": 3802,
+      "ip": "192.168.38.2",
+      "host": "Beelink ME Mini N150",
+      "port": 5000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "apache-tika",
+      "name": "Apache Tika",
+      "ctid": 3806,
+      "ip": "192.168.38.6",
+      "host": "AlphaBeta Desktop PC",
+      "port": 9998,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "immich",
+      "name": "Immich",
+      "ctid": 4003,
+      "ip": "192.168.40.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": 2283,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "audiobookshelf",
+      "name": "Audiobookshelf",
+      "ctid": 4205,
+      "ip": "192.168.42.5",
+      "host": "Beelink ME Mini N150",
+      "port": 13378,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "video-autoeditor",
+      "name": "video-autoeditor",
+      "ctid": 4401,
+      "ip": "192.168.44.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "jellyfin",
+      "name": "Jellyfin",
+      "ctid": 4410,
+      "ip": "192.168.44.10",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8096,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "qbittorrent",
+      "name": "qBittorrent",
+      "ctid": 4607,
+      "ip": "192.168.46.7",
+      "host": "Beelink ME Mini N150",
+      "port": 8090,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "rsshub",
+      "name": "RSSHub",
+      "ctid": 4805,
+      "ip": "192.168.48.5",
+      "host": "AlphaBeta Desktop PC",
+      "port": 1200,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "freshrss",
+      "name": "FreshRSS",
+      "ctid": 4809,
+      "ip": "192.168.48.9",
+      "host": "AlphaBeta Desktop PC",
+      "port": 80,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "conduit",
+      "name": "Conduit",
+      "ctid": 5001,
+      "ip": "192.168.50.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 6167,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "bichon",
+      "name": "Bichon",
+      "ctid": 5004,
+      "ip": "192.168.50.4",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "stalwart-mail",
+      "name": "Stalwart Mail",
+      "ctid": 5010,
+      "ip": "192.168.50.10",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "inventree",
+      "name": "Inventree",
+      "ctid": 5203,
+      "ip": "192.168.52.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "home-assistant",
+      "name": "Home Assistant",
+      "ctid": 5208,
+      "ip": "192.168.52.8",
+      "host": "Beelink ME Mini N150",
+      "port": 8123,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "wger",
+      "name": "wger",
+      "ctid": 5406,
+      "ip": "192.168.54.6",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "traintenance",
+      "name": "traintenance",
+      "ctid": 5502,
+      "ip": "192.168.55.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "wow-sja-addon",
+      "name": "wow-sja-addon",
+      "ctid": 5603,
+      "ip": "192.168.56.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "playnite-distill",
+      "name": "playnite-distill",
+      "ctid": 5604,
+      "ip": "192.168.56.4",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "game-codex",
+      "name": "game-codex",
+      "ctid": 5605,
+      "ip": "192.168.56.5",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "dnd-session-recorder",
+      "name": "dnd-session-recorder",
+      "ctid": 5606,
+      "ip": "192.168.56.6",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "twitch-drops-miner",
+      "name": "twitch-drops-miner",
+      "ctid": 5610,
+      "ip": "192.168.56.10",
+      "host": "AlphaBeta Desktop PC",
+      "port": 5800,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "lootbunny",
+      "name": "LootBunny",
+      "ctid": 5612,
+      "ip": "192.168.56.12",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "gotosocial",
+      "name": "GoToSocial",
+      "ctid": 5801,
+      "ip": "192.168.58.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "mixpost",
+      "name": "Mixpost",
+      "ctid": 5802,
+      "ip": "192.168.58.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": 80,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "travel-planner",
+      "name": "travel-planner",
+      "ctid": 6003,
+      "ip": "192.168.60.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "trek",
+      "name": "TREK",
+      "ctid": 6004,
+      "ip": "192.168.60.4",
+      "host": "AlphaBeta Desktop PC",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "reitti",
+      "name": "Reitti",
+      "ctid": 6006,
+      "ip": "192.168.60.6",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8080,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "blackbook",
+      "name": "blackbook",
+      "ctid": 6201,
+      "ip": "192.168.62.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "genealogy",
+      "name": "Genealogy",
+      "ctid": 6202,
+      "ip": "192.168.62.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "timelinize",
+      "name": "timelinize",
+      "ctid": 6203,
+      "ip": "192.168.62.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "atelier-catalyst",
+      "name": "Atelier-Catalyst",
+      "ctid": 6204,
+      "ip": "192.168.62.4",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "baikal",
+      "name": "Ba\u00efkal",
+      "ctid": 6401,
+      "ip": "192.168.64.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 80,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "koillection",
+      "name": "Koillection",
+      "ctid": 6403,
+      "ip": "192.168.64.3",
+      "host": "Beelink ME Mini N150",
+      "port": 80,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "activitywatch",
+      "name": "ActivityWatch",
+      "ctid": 6408,
+      "ip": "192.168.64.8",
+      "host": "AlphaBeta Desktop PC",
+      "port": 5600,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "docling-project-docling",
+      "name": "docling",
+      "ctid": 6409,
+      "ip": "192.168.64.9",
+      "host": "AlphaBeta Desktop PC",
+      "port": 5001,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "vikunja",
+      "name": "Vikunja",
+      "ctid": 6501,
+      "ip": "192.168.65.1",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "investbrain",
+      "name": "Investbrain",
+      "ctid": 6605,
+      "ip": "192.168.66.5",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8000,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "actual",
+      "name": "Actual",
+      "ctid": 6606,
+      "ip": "192.168.66.6",
+      "host": "Beelink ME Mini N150",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "odoo",
+      "name": "Odoo",
+      "ctid": 6802,
+      "ip": "192.168.68.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": 8069,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "homebox-(sysadminsmedia)",
+      "name": "HomeBox (SysAdminsMedia)",
+      "ctid": 6803,
+      "ip": "192.168.68.3",
+      "host": "Beelink ME Mini N150",
+      "port": 7745,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "neomediavalist-neovalues",
+      "name": "neovalues",
+      "ctid": 7002,
+      "ip": "192.168.70.2",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": false,
+      "vm": false
+    },
+    {
+      "slug": "organised-commons",
+      "name": "organised-commons",
+      "ctid": 7003,
+      "ip": "192.168.70.3",
+      "host": "AlphaBeta Desktop PC",
+      "port": null,
+      "deployed": true,
+      "vm": false
+    },
+    {
+      "slug": "openagents",
+      "name": "OpenAgents",
+      "ctid": 9701,
+      "ip": "192.168.97.1",
+      "host": "AlphaBeta Desktop PC",
+      "port": 3000,
+      "deployed": true,
+      "vm": false
+    }
+  ],
+  "wired_edges": [
+    {
+      "a": "traefik",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure the Traefik host or container to use AdGuard Home as its DNS resolver on port 53. For ACME DNS-01 propagation checks, set certificatesResolvers.<name>.acme.dnsChallenge.resolvers to the AdGuard Home IP and port."
+    },
+    {
+      "a": "adguard-home",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Configure a Traefik HTTPS router targeting the AdGuard Home web interface and optionally its /dns-query endpoint for DNS-over-HTTPS. Add Traefik's IP to trusted_proxies in AdGuardHome.yaml. See https://github.com/AdguardTeam/AdGuardHome/wiki/Encryption"
+    },
+    {
+      "a": "netbird-server",
+      "b": "traefik",
+      "type": "auth",
+      "instructions": "Use Traefik for HTTPS termination on port 443. Route /api, /oauth2, /relay and /ws-proxy/ to http://netbird-server:80. Route /signalexchange.SignalExchange/, /management.ManagementService/ and, when required, /management.ProxyService/ to h2c://netbird-server:80. Route remaining dashboard requests to the dashboard container. Expose UDP port 3478 directly for STUN. See https://docs.netbird.io/selfhosted/external-reverse-proxy"
+    },
+    {
+      "a": "postgresql",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2407 to report PostgreSQL container CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "authelia",
+      "b": "lldap",
+      "type": "auth",
+      "instructions": "Set authentication_backend.ldap.address=ldap://192.168.16.6:3890, base_dn, and users_filter in Authelia configuration.yml."
+    },
+    {
+      "a": "traefik",
+      "b": "authelia",
+      "type": "auth",
+      "instructions": "Add Authelia ForwardAuth middleware (http://192.168.16.3:9091/api/authz/forward-auth) in Traefik dynamic config to protect apps without native auth."
+    },
+    {
+      "a": "authelia",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://authelia.stuartjatkinson.co.uk via Traefik router -> http://192.168.16.3:9091."
+    },
+    {
+      "a": "lldap",
+      "b": "traefik",
+      "type": "auth",
+      "instructions": "Expose https://lldap.stuartjatkinson.co.uk via Traefik router -> http://192.168.16.6:17170."
+    },
+    {
+      "a": "stratum",
+      "b": "traefik",
+      "type": "analysis",
+      "instructions": "Stratum detects Traefik reverse-proxy rules over SSH; expose Stratum at https://stratum.stuartjatkinson.co.uk -> http://192.168.28.12:8080."
+    },
+    {
+      "a": "openobserve",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://openobserve.stuartjatkinson.co.uk -> http://192.168.28.9:5080."
+    },
+    {
+      "a": "homepage-by-gethomepage",
+      "b": "traefik",
+      "type": "api",
+      "instructions": "Expose https://homepage.stuartjatkinson.co.uk -> http://192.168.30.4:3000; Homepage can also query Traefik API widget."
+    },
+    {
+      "a": "traefik",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1207 to report Traefik CPU/RAM/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "adguard-home",
+      "b": "unbound",
+      "type": "dns",
+      "instructions": "Set upstream_dns in AdGuardHome.yaml to 192.168.12.11:53 so AdGuard Home forwards filtered DNS queries to Unbound for recursive resolution."
+    },
+    {
+      "a": "adguard-home",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1208 to report AdGuard Home CPU/RAM/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "unbound",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1211 to report Unbound CPU/RAM/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "cloudflared",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 1209 DNS (/etc/resolv.conf) to 192.168.12.8:53 to resolve internal service hostnames targeted by tunnel ingress rules."
+    },
+    {
+      "a": "cloudflared",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1209 to report cloudflared CPU/RAM/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "netbird-server",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1213 to report NetBird CPU/RAM/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "authelia",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 1603 DNS to 192.168.12.8:53 for split-horizon resolution of internal OIDC redirect URIs and SMTP hostnames."
+    },
+    {
+      "a": "authelia",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1603 to report Authelia CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "lldap",
+      "b": "beszel",
+      "type": "auth",
+      "instructions": "Install beszel-agent on CT 1606 to report LLDAP CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "infisical",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://infisical.stuartjatkinson.co.uk via Traefik router -> http://192.168.18.10:8080."
+    },
+    {
+      "a": "infisical",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 1810 DNS to 192.168.12.8:53 for split-horizon resolution of internal OIDC/webhook endpoints."
+    },
+    {
+      "a": "infisical",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1810 to report Infisical CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "redis",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2405 to report Redis container CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "backrest",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://backrest.stuartjatkinson.co.uk via Traefik router -> http://192.168.26.1:9898."
+    },
+    {
+      "a": "backrest",
+      "b": "adguard-home",
+      "type": "api",
+      "instructions": "Configure CT 2601 DNS to 192.168.12.8:53 for resolving offsite repo and webhook hostnames."
+    },
+    {
+      "a": "backrest",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2601 to report Backrest CPU/RAM/disk I/O metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "sablier",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1401 to report Sablier CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "beszel",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://beszel.stuartjatkinson.co.uk via Traefik router -> http://192.168.28.6:8090."
+    },
+    {
+      "a": "beszel",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 2806 DNS to 192.168.12.8:53 for split-horizon OIDC and webhook hostname resolution."
+    },
+    {
+      "a": "openobserve",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 2809 DNS to 192.168.12.8:53 for resolving OIDC and alert webhook hostnames."
+    },
+    {
+      "a": "openobserve",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2809 to report OpenObserve CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "homelable",
+      "b": "traefik",
+      "type": "analysis",
+      "instructions": "Expose https://homelable.stuartjatkinson.co.uk via Traefik router -> http://192.168.28.10:3000."
+    },
+    {
+      "a": "homelable",
+      "b": "authelia",
+      "type": "auth",
+      "instructions": "Protect https://homelable.stuartjatkinson.co.uk with Traefik Authelia ForwardAuth middleware (http://192.168.16.3:9091/api/authz/forward-auth)."
+    },
+    {
+      "a": "homelable",
+      "b": "adguard-home",
+      "type": "analysis",
+      "instructions": "Configure CT 2810 DNS to 192.168.12.8:53 for reverse-DNS lookup during network discovery."
+    },
+    {
+      "a": "homelable",
+      "b": "beszel",
+      "type": "analysis",
+      "instructions": "Install beszel-agent on CT 2810 to report Homelable CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "stratum",
+      "b": "authelia",
+      "type": "auth",
+      "instructions": "Configure Stratum OAuth/SSO passthrough with Authelia (https://authelia.stuartjatkinson.co.uk) or protect via Traefik ForwardAuth."
+    },
+    {
+      "a": "stratum",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 2812 DNS to 192.168.12.8:53 for internal hostname and OIDC resolution."
+    },
+    {
+      "a": "stratum",
+      "b": "beszel",
+      "type": "analysis",
+      "instructions": "Install beszel-agent on CT 2812 to report Stratum CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "scanopy",
+      "b": "traefik",
+      "type": "analysis",
+      "instructions": "Expose https://scanopy.stuartjatkinson.co.uk via Traefik router -> http://192.168.12.15:8080."
+    },
+    {
+      "a": "scanopy",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 1215 DNS to 192.168.12.8:53 for reverse-DNS host discovery and OIDC resolution."
+    },
+    {
+      "a": "scanopy",
+      "b": "beszel",
+      "type": "analysis",
+      "instructions": "Install beszel-agent on CT 1215 to report Scanopy CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "homepage-by-gethomepage",
+      "b": "adguard-home",
+      "type": "api",
+      "instructions": "Add widget: type: adguard in Homepage services.yaml pointing to http://192.168.12.8:80 with AdGuard credentials."
+    },
+    {
+      "a": "homepage-by-gethomepage",
+      "b": "authelia",
+      "type": "auth",
+      "instructions": "Protect Homepage with Traefik Authelia ForwardAuth middleware and/or add widget: type: authelia (http://192.168.16.3:9091) in services.yaml."
+    },
+    {
+      "a": "homepage-by-gethomepage",
+      "b": "beszel",
+      "type": "api",
+      "instructions": "Add widget: type: beszel in Homepage services.yaml pointing to http://192.168.28.6:8090 (and install beszel-agent on CT 3004)."
+    },
+    {
+      "a": "metabase",
+      "b": "traefik",
+      "type": "analysis",
+      "instructions": "Expose https://metabase.stuartjatkinson.co.uk via Traefik router -> http://192.168.30.1:3000."
+    },
+    {
+      "a": "n8n-2",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://n8n.stuartjatkinson.co.uk via Traefik router -> http://192.168.36.3:5678 (WebSocket-enabled)."
+    },
+    {
+      "a": "n8n-2",
+      "b": "adguard-home",
+      "type": "api",
+      "instructions": "Configure CT 3603 DNS to 192.168.12.8:53 for resolving internal service and external webhook URLs."
+    },
+    {
+      "a": "n8n-2",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3603 to report n8n CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "home-assistant",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://ha.stuartjatkinson.co.uk via Traefik router -> http://192.168.52.8:8123; add 192.168.12.7 to http.trusted_proxies with use_x_forwarded_for: true."
+    },
+    {
+      "a": "home-assistant",
+      "b": "adguard-home",
+      "type": "api",
+      "instructions": "Configure Home Assistant's native AdGuard Home integration targeting http://192.168.12.8:80 (and use 192.168.12.8:53 for CT 5208 DNS)."
+    },
+    {
+      "a": "vikunja",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://vikunja.stuartjatkinson.co.uk via Traefik router -> http://192.168.65.1:3456."
+    },
+    {
+      "a": "vikunja",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 6501 DNS to 192.168.12.8:53 for split-horizon OIDC and webhook hostname resolution."
+    },
+    {
+      "a": "vikunja",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6501 to report Vikunja CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "actual",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://actual.stuartjatkinson.co.uk via Traefik router -> http://192.168.66.6:5006 (restrict to private/LAN/VPN access)."
+    },
+    {
+      "a": "actual",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 6606 DNS to 192.168.12.8:53 for OIDC discovery and bank-sync API lookups."
+    },
+    {
+      "a": "actual",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6606 to report Actual Budget CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "rancher",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://rancher.stuartjatkinson.co.uk via Traefik router -> https://192.168.14.9:443 (WebSocket-enabled)."
+    },
+    {
+      "a": "rancher",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 1409 DNS to 192.168.12.8:53 for split-horizon OIDC and internal registry resolution."
+    },
+    {
+      "a": "rancher",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1409 to report Rancher host CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "stalwart-mail",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose Stalwart WebAdmin/JMAP (http://192.168.50.10:8080) via Traefik HTTPS router, and optionally proxy SMTP/SMTPS/IMAPS TCP entrypoints with PROXY protocol."
+    },
+    {
+      "a": "stalwart-mail",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Optional split-horizon DNS (192.168.12.8:53) for internal OIDC/LDAP hostnames (prefer Unbound for external mail DNSBL/MX)."
+    },
+    {
+      "a": "stalwart-mail",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5010 to report Stalwart Mail CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "ddclient",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Optional fallback DNS (192.168.12.8:53) on CT 1212."
+    },
+    {
+      "a": "ddclient",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1212 to report ddclient CPU/RAM metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "vaultwarden",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://vaultwarden.stuartjatkinson.co.uk via Traefik router -> http://192.168.16.4:80 (and /notifications/hub -> port 3012)."
+    },
+    {
+      "a": "vaultwarden",
+      "b": "adguard-home",
+      "type": "auth",
+      "instructions": "Configure CT 1604 DNS to 192.168.12.8:53 for OIDC discovery and SMTP hostname resolution."
+    },
+    {
+      "a": "vaultwarden",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 1604 to report Vaultwarden CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "meshcentral",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://meshcentral.stuartjatkinson.co.uk via Traefik router -> http://192.168.20.9:80 (set cert and tlsoffload in meshcentral-data/config.json)."
+    },
+    {
+      "a": "meshcentral",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 2009 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "meshcentral",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2009 to report MeshCentral CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "gokapi",
+      "b": "traefik",
+      "type": "api",
+      "instructions": "Expose https://gokapi.stuartjatkinson.co.uk via Traefik router -> http://192.168.22.3:53842."
+    },
+    {
+      "a": "gokapi",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 2203 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "gokapi",
+      "b": "beszel",
+      "type": "api",
+      "instructions": "Install beszel-agent on CT 2203 to report Gokapi CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "neo4j",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose Neo4j Browser at https://neo4j.stuartjatkinson.co.uk -> http://192.168.24.1:7474 (and optionally Bolt/WebSocket on 7687)."
+    },
+    {
+      "a": "neo4j",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 2401 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "neo4j",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2401 to report Neo4j CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "umami",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://umami.stuartjatkinson.co.uk via Traefik router -> http://192.168.28.2:3000."
+    },
+    {
+      "a": "umami",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 2802 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "umami",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Set DATABASE_URL=postgresql://<user>:<pass>@192.168.24.7:5432/umami in Umami env."
+    },
+    {
+      "a": "umami",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 2802 to report Umami CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "gitea-mirror",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3211 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "gitea-mirror",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3211 to report Gitea-Mirror CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "gitea",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://gitea.stuartjatkinson.co.uk via Traefik router -> http://192.168.32.12:3000."
+    },
+    {
+      "a": "gitea",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3212 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "gitea",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3212 to report Gitea CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "litellm",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://litellm.stuartjatkinson.co.uk via Traefik router -> http://192.168.34.6:4000."
+    },
+    {
+      "a": "litellm",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3406 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "litellm",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3406 to report LiteLLM CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "ai-memory",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3407 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "ai-memory",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3407 to report ai-memory CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "ai-memory",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://ai-memory.stuartjatkinson.co.uk via Traefik router -> http://192.168.34.7:49374 (HTTPS required for /web console with Secure cookie=true and Allowed hosts configured)."
+    },
+    {
+      "a": "kavita",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3802 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "kavita",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3802 to report Kavita CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "kavita",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://kavita.stuartjatkinson.co.uk via Traefik router -> http://192.168.38.2:5000."
+    },
+    {
+      "a": "apache-tika",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 3806 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "apache-tika",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 3806 to report Apache Tika CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "immich",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4003 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "immich",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4003 to report Immich CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "immich",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://immich.stuartjatkinson.co.uk via Traefik router -> http://192.168.40.3:2283."
+    },
+    {
+      "a": "audiobookshelf",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4205 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "audiobookshelf",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4205 to report Audiobookshelf CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "audiobookshelf",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://audiobookshelf.stuartjatkinson.co.uk via Traefik router -> http://192.168.42.5:13378."
+    },
+    {
+      "a": "jellyfin",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4410 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "jellyfin",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4410 to report Jellyfin CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "jellyfin",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://jellyfin.stuartjatkinson.co.uk via Traefik router -> http://192.168.44.10:8096."
+    },
+    {
+      "a": "qbittorrent",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4607 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "qbittorrent",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4607 to report qBittorrent CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "qbittorrent",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://qbittorrent.stuartjatkinson.co.uk via Traefik router -> http://192.168.46.7:8090."
+    },
+    {
+      "a": "rsshub",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4805 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "rsshub",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4805 to report RSSHub CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "rsshub",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://rsshub.stuartjatkinson.co.uk via Traefik router -> http://192.168.48.5:1200."
+    },
+    {
+      "a": "freshrss",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 4809 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "freshrss",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 4809 to report FreshRSS CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "freshrss",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Select PostgreSQL during FreshRSS setup (host 192.168.24.7, port 5432, database freshrss) in data/config.php."
+    },
+    {
+      "a": "freshrss",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://freshrss.stuartjatkinson.co.uk via Traefik router -> http://192.168.48.9:80."
+    },
+    {
+      "a": "conduit",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5001 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "conduit",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5001 to report Conduit CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "conduit",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://conduit.stuartjatkinson.co.uk (and /.well-known/matrix/*) via Traefik router -> http://192.168.50.1:6167."
+    },
+    {
+      "a": "bichon",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5004 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "bichon",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5004 to report Bichon CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "bichon",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://bichon.stuartjatkinson.co.uk via Traefik router -> http://192.168.50.4:15630."
+    },
+    {
+      "a": "inventree",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://inventree.stuartjatkinson.co.uk via Traefik router -> http://192.168.52.3:80."
+    },
+    {
+      "a": "inventree",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5203 (192.168.52.3) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "inventree",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Configure Inventree on CT 5203 to use PostgreSQL at 192.168.24.7:5432 (database: inventree)."
+    },
+    {
+      "a": "inventree",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5203 (192.168.52.3) to report Inventree CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "wger",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://wger.stuartjatkinson.co.uk via Traefik router -> http://192.168.54.6:3000."
+    },
+    {
+      "a": "wger",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5406 (192.168.54.6) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "wger",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Configure wger on CT 5406 to use PostgreSQL at 192.168.24.7:5432 (database: wger)."
+    },
+    {
+      "a": "wger",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5406 (192.168.54.6) to report wger CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "twitch-drops-miner",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5610 (192.168.56.10) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "twitch-drops-miner",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5610 (192.168.56.10) to report twitch-drops-miner CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "lootbunny",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://lootbunny.stuartjatkinson.co.uk via Traefik router -> http://192.168.56.12:8080."
+    },
+    {
+      "a": "lootbunny",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5612 (192.168.56.12) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "lootbunny",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5612 (192.168.56.12) to report LootBunny CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "gotosocial",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://social.stuartjatkinson.co.uk via Traefik router -> http://192.168.58.1:8188."
+    },
+    {
+      "a": "gotosocial",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5801 (192.168.58.1) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "gotosocial",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Configure GoToSocial on CT 5801 to use PostgreSQL at 192.168.24.7:5432 (database: gotosocial)."
+    },
+    {
+      "a": "gotosocial",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5801 (192.168.58.1) to report GoToSocial CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "mixpost",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://mixpost.stuartjatkinson.co.uk via Traefik router -> http://192.168.58.2:8167."
+    },
+    {
+      "a": "mixpost",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 5802 (192.168.58.2) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "mixpost",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 5802 (192.168.58.2) to report Mixpost CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "trek",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://trek.stuartjatkinson.co.uk via Traefik router -> http://192.168.60.4:3000."
+    },
+    {
+      "a": "trek",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6004 (192.168.60.4) to use AdGuard Home (192.168.12.8:53) as its DNS resolver for local name resolution and ad/tracker blocking."
+    },
+    {
+      "a": "trek",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6004 (192.168.60.4) to report TREK CPU/RAM/disk/network metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "reitti",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://reitti.stuartjatkinson.co.uk via Traefik router -> http://192.168.60.6:8080."
+    },
+    {
+      "a": "reitti",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6006 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "reitti",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Set SPRING_DATASOURCE_URL=jdbc:postgresql://192.168.24.7:5432/reitti (with PostGIS extension enabled on CT 2407) in Reitti env."
+    },
+    {
+      "a": "reitti",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6006 to report Reitti CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "baikal",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://baikal.stuartjatkinson.co.uk via Traefik router -> http://192.168.64.1:80 with .well-known/caldav and .well-known/carddav redirect middlewares to /dav.php."
+    },
+    {
+      "a": "baikal",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6401 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "baikal",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6401 to report Ba\u00efkal CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "koillection",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://koillection.stuartjatkinson.co.uk via Traefik router -> http://192.168.64.3:80."
+    },
+    {
+      "a": "koillection",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6403 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "koillection",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Set DB_DRIVER=pdo_pgsql, DB_HOST=192.168.24.7, DB_PORT=5432, DB_NAME=koillection in Koillection .env."
+    },
+    {
+      "a": "koillection",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6403 to report Koillection CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "activitywatch",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://activitywatch.stuartjatkinson.co.uk via Traefik router -> http://192.168.64.8:5600."
+    },
+    {
+      "a": "activitywatch",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6408 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "activitywatch",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6408 to report ActivityWatch CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "docling-project-docling",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://docling.stuartjatkinson.co.uk via Traefik router -> http://192.168.64.9:5001."
+    },
+    {
+      "a": "docling-project-docling",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6409 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "docling-project-docling",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6409 to report docling CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "investbrain",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://investbrain.stuartjatkinson.co.uk via Traefik router -> http://192.168.66.5:80."
+    },
+    {
+      "a": "investbrain",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6605 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "investbrain",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Set DB_CONNECTION=pgsql, DB_HOST=192.168.24.7, DB_PORT=5432, DB_DATABASE=investbrain in Investbrain .env."
+    },
+    {
+      "a": "investbrain",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6605 to report Investbrain CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "odoo",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://odoo.stuartjatkinson.co.uk via Traefik router -> http://192.168.68.2:8069 (and route /websocket -> http://192.168.68.2:8072)."
+    },
+    {
+      "a": "odoo",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6802 DNS to 192.168.12.8:53 for split-horizon internal hostname resolution."
+    },
+    {
+      "a": "odoo",
+      "b": "postgresql",
+      "type": "db",
+      "instructions": "Set db_host = 192.168.24.7, db_port = 5432, db_user = odoo in /etc/odoo/odoo.conf."
+    },
+    {
+      "a": "odoo",
+      "b": "beszel",
+      "type": "monitoring",
+      "instructions": "Install beszel-agent on CT 6802 to report Odoo CPU/RAM/disk metrics to Beszel (192.168.28.6:8090)."
+    },
+    {
+      "a": "homebox-(sysadminsmedia)",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 6803 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "homebox-(sysadminsmedia)",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://homebox.stuartjatkinson.co.uk via Traefik router -> http://192.168.68.3:7745."
+    },
+    {
+      "a": "kutt",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 1203 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "kutt",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://go.stuartjatkinson.co.uk via Traefik router -> http://192.168.12.3:3000."
+    },
+    {
+      "a": "netbox",
+      "b": "adguard-home",
+      "type": "dns",
+      "instructions": "Configure CT 1201 DNS to 192.168.12.8:53 for internal hostname resolution."
+    },
+    {
+      "a": "netbox",
+      "b": "traefik",
+      "type": "proxy",
+      "instructions": "Expose https://netbox.stuartjatkinson.co.uk via Traefik router -> http://192.168.12.1:80."
+    }
+  ],
+  "ecovax_floor3_rooms": [
+    {
+      "name": "Bedroom1",
+      "proposed_area_id": "floor3_bedroom",
+      "center_m": [
+        0.07499999999999973,
+        -1.85
+      ],
+      "bbox_m": [
+        [
+          -1.975,
+          -4.0489999999999995
+        ],
+        [
+          1.974,
+          0.40000000000000013
+        ]
+      ]
+    },
+    {
+      "name": "Corridor1",
+      "proposed_area_id": "floor3_corridor",
+      "center_m": [
+        0.5249999999999999,
+        0.0
+      ],
+      "bbox_m": [
+        [
+          -1.0760000000000003,
+          -0.3999999999999999
+        ],
+        [
+          1.9239999999999997,
+          0.40000000000000013
+        ]
+      ]
+    }
+  ]
+}

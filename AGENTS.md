@@ -1,10 +1,8 @@
-# Project Instructions (Atelier Style Standard)
+# Project Instructions (`Atelier-Oikos`)
 
-## Architecture
-Follow the **Waterfall Hand-Over Deterministic Stepped** pattern: explicit ordered stages, persisted state/artifact handoffs between stages, human review gates between automated phases, and paired status-grid + reason-log views.
+## Domain & Silo
+`Atelier-Oikos` is the habitat, physical house twin, network, and recursive compute-shell silo of the `Atelier` suite. Follow `atelier-style-guide`: 6-step deterministic waterfall (`Access → Daemons → Scans → Synthesize → DAG → House`), persisted JSON stage handoffs in `data/*.json`, and full-width side-by-side desktop layouts.
 
-## Web Layout
-Use the full available screen width (`h-screen overflow-hidden` shell). On desktop, arrange related sections side by side instead of centering a narrow vertical stack. Collapse to fewer columns only when the viewport is too narrow. Use the dark slate palette (`#0f1117` canvas, `#13151f` panels, `#1a1d27` nav/modals, `#2d3148` borders, `#4f46e5` primary accent) from `tokens/tokens.json`.
-
-## TUI Layout
-Follow `TUI-SPEC.md`: `36`-col left rail + main pane + `5`-row contextual hotkey box + transient status line, truecolor `#00BCD4` accent chrome, frozen primary name columns, and `up`/`down` + `space` navigation.
+## Network & Host Access
+- Read `NETWORK.md` and `data/homelab_snapshot.json` first for IP conventions (`CTID = XX*100+Y` -> `192.168.XX.Y`), Traefik/Authelia/LLDAP/AdGuard/Wake-Portal wiring, and reference apps (`Home Assistant`, `NetBox`, `HomeBox`, `Kutt`).
+- Use `proxmox-inventory` / `mikrotik-dhcp` MCP tools for reads and `ssh -i ~/.ssh/id_proxmox root@192.168.88.3` (`pve-sja-nas`) for Proxmox/CT shell commands. Never write secrets or passwords into repo files.
