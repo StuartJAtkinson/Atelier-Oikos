@@ -128,7 +128,52 @@ def _probe_ct_runtimes(ip: str, ctid: int, log: list[str]) -> list[dict[str, Any
         if dnode["children"]:
             children.append(dnode)
             log.append(f"  [{ip} CT {ctid}] docker -> {len(dnode['children'])}")
+
+    ok_s, out_s = _ssh_run(ip, f"pct exec {ctid} -- ss -tlnp 2>/dev/null | awk 'NR>1 {{print $4\"|\"$6}}'", timeout=8)
+    if ok_s and out_s:
+        seen = set()
+        for line in out_s.splitlines():
+            if "|" not in line:
+                continue
+            addr, proc = line.split("|", 1)
+            port = addr.rsplit(":", 1)[-1]
+            if not port.isdigit() or port in ("22", "25") or port in seen:
+                continue
+            seen.add(port)
+            m = re.search(r'"([^"]+)"', proc)
+            pname = m.group(1) if m else f"svc-{port}"
+            children.append({"id": f"{ip}:{ctid}:app:{pname}:{port}", "name": f"{pname} :{port}", "kind": "app", "port": int(port), "children": []})
     return children
+
+
+def _probe_lan_neighbors(nas_ip: str, known_ips: set[str], log: list[str]) -> list[dict[str, Any]]:
+    """Discover as-is LAN devices via ARP/neighbor table + lightweight TCP service fingerprint."""
+    ok, out = _ssh_run(nas_ip, "ip neigh show dev vmbr0 2>/dev/null", timeout=8)
+    if not ok or not out:
+        return []
+    found: list[dict[str, Any]] = []
+    probe_ports = (22, 80, 443, 445, 3389, 8006, 8008, 8080, 8123)
+    for line in out.splitlines():
+        parts = line.split()
+        if not parts or not parts[0].startswith("192.168.88."):
+            continue
+        ip = parts[0]
+        if ip in known_ips or "FAILED" in line:
+            continue
+        mac = parts[parts.index("lladdr") + 1] if "lladdr" in parts and parts.index("lladdr") + 1 < len(parts) else ""
+        open_ports = [p for p in probe_ports if _tcp_open(ip, p, timeout=0.4)]
+        kind = "workstation" if (3389 in open_ports or 445 in open_ports) else ("iot" if 8008 in open_ports else "lan_device")
+        found.append({
+            "id": f"lan:{ip}",
+            "name": f"{ip} ({mac})" if mac else ip,
+            "ip": ip,
+            "mac": mac,
+            "kind": kind,
+            "open_ports": open_ports,
+            "children": [{"id": f"lan:{ip}:p{p}", "name": f"tcp :{p}", "kind": "app", "port": p, "children": []} for p in open_ports],
+        })
+    log.append(f"[OK] LAN ARP/port sweep -> {len(found)} additional LAN devices")
+    return found
 
 
 def run_scans() -> dict[str, Any]:
@@ -179,6 +224,11 @@ def run_scans() -> dict[str, Any]:
                 srvs = (((services.get(svc) or {}).get("loadBalancer") or {}).get("servers") or [])
                 ingress.append({"router": rname, "host": host, "authelia": "authelia" in (rcfg.get("middlewares") or []), "target": srvs[0].get("url", "") if srvs else ""})
         log.append(f"[OK] Traefik CT 1207 -> {len(ingress)} ingress routes")
+
+    known_ips = {d.get("ip") for d in acc.get("devices", []) if d.get("ip")}
+    lan_devices = _probe_lan_neighbors("192.168.88.3", known_ips, log)
+    if lan_devices:
+        tree.append({"id": "lan-discovered", "name": "Discovered LAN Devices", "kind": "network", "children": lan_devices})
 
     res = {"tree": tree, "ingress": sorted(ingress, key=lambda x: x["host"]), "log": log}
     s.save_json(s.SCANS_FILE, res)

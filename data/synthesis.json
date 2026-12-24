@@ -33,6 +33,511 @@
       "kind": "device"
     },
     {
+      "id": "pve-sja-nas:pve",
+      "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
+      "kind": "hypervisor"
+    },
+    {
+      "id": "pve-sja-nas:ct:102",
+      "name": "CT 102 \u00b7 data",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1201",
+      "name": "CT 1201 \u00b7 netbox",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1201:app:gunicorn:8001",
+      "name": "gunicorn :8001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:apache2:80",
+      "name": "apache2 :80",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:apache2:443",
+      "name": "apache2 :443",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1203",
+      "name": "CT 1203 \u00b7 kutt",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:2019",
+      "name": "caddy :2019",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:443",
+      "name": "caddy :443",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:80",
+      "name": "caddy :80",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:node:3000",
+      "name": "node :3000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1207",
+      "name": "CT 1207 \u00b7 traefik",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1208",
+      "name": "CT 1208 \u00b7 adguard",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1209",
+      "name": "CT 1209 \u00b7 cloudflared",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1209:app:cloudflared:20241",
+      "name": "cloudflared :20241",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1209:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1211",
+      "name": "CT 1211 \u00b7 unbound",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1211:app:unbound:5335",
+      "name": "unbound :5335",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1211:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1212",
+      "name": "CT 1212 \u00b7 ddclient",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1212:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1213",
+      "name": "CT 1213 \u00b7 netbird",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1213:docker",
+      "name": "Docker",
+      "kind": "docker"
+    },
+    {
+      "id": "192.168.88.3:1213:docker:netbird-server-1",
+      "name": "netbird-server-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1213:docker:netbird-dashboard-1",
+      "name": "netbird-dashboard-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1213:docker:netbird-postgres-1",
+      "name": "netbird-postgres-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1213:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:netbird:53",
+      "name": "netbird :53",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1215",
+      "name": "CT 1215 \u00b7 scanopy",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
+      "name": "scanopy-daemon :60073",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1215:app:scanopy-server:60072",
+      "name": "scanopy-server :60072",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1215:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1401",
+      "name": "CT 1401 \u00b7 sablier",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1401:podman",
+      "name": "Podman",
+      "kind": "podman"
+    },
+    {
+      "id": "192.168.88.3:1401:podman:sablier",
+      "name": "sablier",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1401:app:python3:10001",
+      "name": "python3 :10001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1401:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1401:app:sablier:10000",
+      "name": "sablier :10000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1603",
+      "name": "CT 1603 \u00b7 authelia",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1603:app:authelia:9091",
+      "name": "authelia :9091",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1603:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1604",
+      "name": "CT 1604 \u00b7 vaultwarden",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1604:podman",
+      "name": "Podman",
+      "kind": "podman"
+    },
+    {
+      "id": "192.168.88.3:1604:podman:vaultwarden",
+      "name": "vaultwarden",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1604:app:vaultwarden:8000",
+      "name": "vaultwarden :8000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1604:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1606",
+      "name": "CT 1606 \u00b7 lldap",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1606:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1606:app:lldap:17170",
+      "name": "lldap :17170",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1606:app:lldap:3890",
+      "name": "lldap :3890",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1810",
+      "name": "CT 1810 \u00b7 infisical",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1810:app:node-MainThread:8080",
+      "name": "node-MainThread :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2405",
+      "name": "CT 2405 \u00b7 redis",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:2407",
+      "name": "CT 2407 \u00b7 postgresql",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2407:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2407:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2601",
+      "name": "CT 2601 \u00b7 backrest",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2601:app:backrest:9898",
+      "name": "backrest :9898",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2601:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2806",
+      "name": "CT 2806 \u00b7 beszel",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2806:app:beszel:8090",
+      "name": "beszel :8090",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2809",
+      "name": "CT 2809 \u00b7 openobserve",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5080",
+      "name": "openobserve :5080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5081",
+      "name": "openobserve :5081",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2809:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2810",
+      "name": "CT 2810 \u00b7 homelable",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2810:docker",
+      "name": "Docker",
+      "kind": "docker"
+    },
+    {
+      "id": "192.168.88.3:2810:docker:homelable-backend-1",
+      "name": "homelable-backend-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:2810:docker:homelable-mcp-1",
+      "name": "homelable-mcp-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:2810:docker:homelable-frontend-1",
+      "name": "homelable-frontend-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:8001",
+      "name": "docker-proxy :8001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2812",
+      "name": "CT 2812 \u00b7 stratum",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2812:docker",
+      "name": "Docker",
+      "kind": "docker"
+    },
+    {
+      "id": "192.168.88.3:2812:docker:stratum-backend-1",
+      "name": "stratum-backend-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:2812:docker:stratum-frontend-1",
+      "name": "stratum-frontend-1",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:2812:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2812:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:3004",
+      "name": "CT 3004 \u00b7 homepage",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:3004:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:3004:app:svc-3000:3000",
+      "name": "svc-3000 :3000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:3211",
+      "name": "CT 3211 \u00b7 gitea-mirror",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:3603",
+      "name": "CT 3603 \u00b7 n8n",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:3802",
+      "name": "CT 3802 \u00b7 kavita",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:4205",
+      "name": "CT 4205 \u00b7 audiobookshelf",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:4607",
+      "name": "CT 4607 \u00b7 qbittorrent",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:5004",
+      "name": "CT 5004 \u00b7 bichon",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:5208",
+      "name": "CT 5208 \u00b7 home-assistant",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6403",
+      "name": "CT 6403 \u00b7 koillection",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6501",
+      "name": "CT 6501 \u00b7 vikunja",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6606",
+      "name": "CT 6606 \u00b7 actual",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6803",
+      "name": "CT 6803 \u00b7 homebox",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:6803:app:homebox:7745",
+      "name": "homebox :7745",
+      "kind": "app"
+    },
+    {
       "id": "area:office",
       "name": "Office",
       "kind": "room",
@@ -55,11 +560,451 @@
       "kind": "device"
     },
     {
+      "id": "pve-desktop-lab:pve",
+      "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
+      "kind": "hypervisor"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2009",
+      "name": "CT 2009 \u00b7 meshcentral",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2203",
+      "name": "CT 2203 \u00b7 gokapi",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2401",
+      "name": "CT 2401 \u00b7 neo4j",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2802",
+      "name": "CT 2802 \u00b7 umami",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3001",
+      "name": "CT 3001 \u00b7 metabase",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3212",
+      "name": "CT 3212 \u00b7 gitea",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3406",
+      "name": "CT 3406 \u00b7 litellm",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3407",
+      "name": "CT 3407 \u00b7 ai-memory",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3806",
+      "name": "CT 3806 \u00b7 apache-tika",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4003",
+      "name": "CT 4003 \u00b7 immich",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4410",
+      "name": "CT 4410 \u00b7 jellyfin",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4805",
+      "name": "CT 4805 \u00b7 rsshub",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4809",
+      "name": "CT 4809 \u00b7 freshrss",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5001",
+      "name": "CT 5001 \u00b7 conduit",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5010",
+      "name": "CT 5010 \u00b7 stalwart-mail",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5203",
+      "name": "CT 5203 \u00b7 inventree",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5406",
+      "name": "CT 5406 \u00b7 wger",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5610",
+      "name": "CT 5610 \u00b7 twitch-drops-miner",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5612",
+      "name": "CT 5612 \u00b7 lootbunny",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5801",
+      "name": "CT 5801 \u00b7 gotosocial",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5802",
+      "name": "CT 5802 \u00b7 mixpost",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6004",
+      "name": "CT 6004 \u00b7 trek",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6006",
+      "name": "CT 6006 \u00b7 reitti",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6401",
+      "name": "CT 6401 \u00b7 baikal",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6408",
+      "name": "CT 6408 \u00b7 activitywatch",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6409",
+      "name": "CT 6409 \u00b7 docling-serve",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6605",
+      "name": "CT 6605 \u00b7 investbrain",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6802",
+      "name": "CT 6802 \u00b7 odoo",
+      "kind": "lxc"
+    },
+    {
       "id": "area:living_room",
       "name": "Living Room",
       "kind": "room",
       "ha_area_id": "living_room",
       "ha_floor_id": "ground"
+    },
+    {
+      "id": "ingress:activitywatch.stuartjatkinson.co.uk",
+      "name": "activitywatch.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:actual.stuartjatkinson.co.uk",
+      "name": "actual.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:adguard.stuartjatkinson.co.uk",
+      "name": "adguard.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:ai-memory.stuartjatkinson.co.uk",
+      "name": "ai-memory.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:apache-tika.stuartjatkinson.co.uk",
+      "name": "apache-tika.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:audiobookshelf.stuartjatkinson.co.uk",
+      "name": "audiobookshelf.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:authelia.stuartjatkinson.co.uk",
+      "name": "authelia.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:backrest.stuartjatkinson.co.uk",
+      "name": "backrest.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:baikal.stuartjatkinson.co.uk",
+      "name": "baikal.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:beszel.stuartjatkinson.co.uk",
+      "name": "beszel.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:bichon.stuartjatkinson.co.uk",
+      "name": "bichon.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:conduit.stuartjatkinson.co.uk",
+      "name": "conduit.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:docling.stuartjatkinson.co.uk",
+      "name": "docling.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:freshrss.stuartjatkinson.co.uk",
+      "name": "freshrss.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:gitea.stuartjatkinson.co.uk",
+      "name": "gitea.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:go.stuartjatkinson.co.uk",
+      "name": "go.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:gokapi.stuartjatkinson.co.uk",
+      "name": "gokapi.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:gotosocial.stuartjatkinson.co.uk",
+      "name": "gotosocial.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:home-assistant.stuartjatkinson.co.uk",
+      "name": "home-assistant.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:homebox.stuartjatkinson.co.uk",
+      "name": "homebox.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:homelable.stuartjatkinson.co.uk",
+      "name": "homelable.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:homepage.stuartjatkinson.co.uk",
+      "name": "homepage.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:immich.stuartjatkinson.co.uk",
+      "name": "immich.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:infisical.stuartjatkinson.co.uk",
+      "name": "infisical.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:inventree.stuartjatkinson.co.uk",
+      "name": "inventree.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:investbrain.stuartjatkinson.co.uk",
+      "name": "investbrain.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:jellyfin.stuartjatkinson.co.uk",
+      "name": "jellyfin.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:kavita.stuartjatkinson.co.uk",
+      "name": "kavita.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:koillection.stuartjatkinson.co.uk",
+      "name": "koillection.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:litellm.stuartjatkinson.co.uk",
+      "name": "litellm.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:lldap.stuartjatkinson.co.uk",
+      "name": "lldap.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:lootbunny.stuartjatkinson.co.uk",
+      "name": "lootbunny.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:meshcentral.stuartjatkinson.co.uk",
+      "name": "meshcentral.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:metabase.stuartjatkinson.co.uk",
+      "name": "metabase.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:mixpost.stuartjatkinson.co.uk",
+      "name": "mixpost.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:n8n.stuartjatkinson.co.uk",
+      "name": "n8n.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:neo4j.stuartjatkinson.co.uk",
+      "name": "neo4j.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:netbox.stuartjatkinson.co.uk",
+      "name": "netbox.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:odoo.stuartjatkinson.co.uk",
+      "name": "odoo.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:openobserve.stuartjatkinson.co.uk",
+      "name": "openobserve.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:qbittorrent.stuartjatkinson.co.uk",
+      "name": "qbittorrent.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:rancher.stuartjatkinson.co.uk",
+      "name": "rancher.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:reitti.stuartjatkinson.co.uk",
+      "name": "reitti.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:rsshub.stuartjatkinson.co.uk",
+      "name": "rsshub.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:scanopy.stuartjatkinson.co.uk",
+      "name": "scanopy.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:stalwart-mail.stuartjatkinson.co.uk",
+      "name": "stalwart-mail.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:stratum.stuartjatkinson.co.uk",
+      "name": "stratum.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:traefik.stuartjatkinson.co.uk",
+      "name": "traefik.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:trek.stuartjatkinson.co.uk",
+      "name": "trek.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:twitch-drops-miner.stuartjatkinson.co.uk",
+      "name": "twitch-drops-miner.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:umami.stuartjatkinson.co.uk",
+      "name": "umami.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:vault.stuartjatkinson.co.uk",
+      "name": "vault.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:vikunja.stuartjatkinson.co.uk",
+      "name": "vikunja.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:wake-api",
+      "name": "wake-api",
+      "kind": "ingress"
+    },
+    {
+      "id": "ingress:wger.stuartjatkinson.co.uk",
+      "name": "wger.stuartjatkinson.co.uk",
+      "kind": "ingress"
+    },
+    {
+      "id": "internet",
+      "name": "Internet",
+      "kind": "internet"
     }
   ],
   "edges": [
@@ -89,6 +1034,511 @@
       "type": "contains"
     },
     {
+      "a": "dev-nas",
+      "b": "pve-sja-nas:pve",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:102",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1201",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1201",
+      "b": "192.168.88.3:1201:app:gunicorn:8001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1201",
+      "b": "192.168.88.3:1201:app:redis-server:6379",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1201",
+      "b": "192.168.88.3:1201:app:postgres:5432",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1201",
+      "b": "192.168.88.3:1201:app:apache2:80",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1201",
+      "b": "192.168.88.3:1201:app:apache2:443",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1203",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1203",
+      "b": "192.168.88.3:1203:app:caddy:2019",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1203",
+      "b": "192.168.88.3:1203:app:caddy:443",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1203",
+      "b": "192.168.88.3:1203:app:caddy:80",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1203",
+      "b": "192.168.88.3:1203:app:node:3000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1207",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1208",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1209",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1209",
+      "b": "192.168.88.3:1209:app:cloudflared:20241",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1209",
+      "b": "192.168.88.3:1209:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1211",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1211",
+      "b": "192.168.88.3:1211:app:unbound:5335",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1211",
+      "b": "192.168.88.3:1211:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1212",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1212",
+      "b": "192.168.88.3:1212:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1213",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1213",
+      "b": "192.168.88.3:1213:docker",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:1213:docker",
+      "b": "192.168.88.3:1213:docker:netbird-server-1",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:1213:docker",
+      "b": "192.168.88.3:1213:docker:netbird-dashboard-1",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:1213:docker",
+      "b": "192.168.88.3:1213:docker:netbird-postgres-1",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1213",
+      "b": "192.168.88.3:1213:app:docker-proxy:8080",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1213",
+      "b": "192.168.88.3:1213:app:netbird:53",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1213",
+      "b": "192.168.88.3:1213:app:docker-proxy:3000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1213",
+      "b": "192.168.88.3:1213:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1215",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1215",
+      "b": "192.168.88.3:1215:app:scanopy-daemon:60073",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1215",
+      "b": "192.168.88.3:1215:app:scanopy-server:60072",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1215",
+      "b": "192.168.88.3:1215:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1401",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1401",
+      "b": "192.168.88.3:1401:podman",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:1401:podman",
+      "b": "192.168.88.3:1401:podman:sablier",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1401",
+      "b": "192.168.88.3:1401:app:python3:10001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1401",
+      "b": "192.168.88.3:1401:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1401",
+      "b": "192.168.88.3:1401:app:sablier:10000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1603",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1603",
+      "b": "192.168.88.3:1603:app:authelia:9091",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1603",
+      "b": "192.168.88.3:1603:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1604",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1604",
+      "b": "192.168.88.3:1604:podman",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:1604:podman",
+      "b": "192.168.88.3:1604:podman:vaultwarden",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1604",
+      "b": "192.168.88.3:1604:app:vaultwarden:8000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1604",
+      "b": "192.168.88.3:1604:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1606",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1606",
+      "b": "192.168.88.3:1606:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1606",
+      "b": "192.168.88.3:1606:app:lldap:17170",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1606",
+      "b": "192.168.88.3:1606:app:lldap:3890",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:1810",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1810",
+      "b": "192.168.88.3:1810:app:node-MainThread:8080",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1810",
+      "b": "192.168.88.3:1810:app:postgres:5432",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1810",
+      "b": "192.168.88.3:1810:app:redis-server:6379",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:1810",
+      "b": "192.168.88.3:1810:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2405",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2407",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2407",
+      "b": "192.168.88.3:2407:app:postgres:5432",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2407",
+      "b": "192.168.88.3:2407:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2601",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2601",
+      "b": "192.168.88.3:2601:app:backrest:9898",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2601",
+      "b": "192.168.88.3:2601:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2806",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2806",
+      "b": "192.168.88.3:2806:app:beszel:8090",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2809",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2809",
+      "b": "192.168.88.3:2809:app:openobserve:5080",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2809",
+      "b": "192.168.88.3:2809:app:openobserve:5081",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2809",
+      "b": "192.168.88.3:2809:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2810",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2810",
+      "b": "192.168.88.3:2810:docker",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:2810:docker",
+      "b": "192.168.88.3:2810:docker:homelable-backend-1",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:2810:docker",
+      "b": "192.168.88.3:2810:docker:homelable-mcp-1",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:2810:docker",
+      "b": "192.168.88.3:2810:docker:homelable-frontend-1",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2810",
+      "b": "192.168.88.3:2810:app:docker-proxy:8001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2810",
+      "b": "192.168.88.3:2810:app:docker-proxy:3000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2810",
+      "b": "192.168.88.3:2810:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2812",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2812",
+      "b": "192.168.88.3:2812:docker",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:2812:docker",
+      "b": "192.168.88.3:2812:docker:stratum-backend-1",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:2812:docker",
+      "b": "192.168.88.3:2812:docker:stratum-frontend-1",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2812",
+      "b": "192.168.88.3:2812:app:docker-proxy:8080",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2812",
+      "b": "192.168.88.3:2812:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:3004",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:3004",
+      "b": "192.168.88.3:3004:app:beszel-agent:45876",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:3004",
+      "b": "192.168.88.3:3004:app:svc-3000:3000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:3211",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:3603",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:3802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:4205",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:4607",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:5004",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:5208",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:6403",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:6501",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:6606",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:6803",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:6803",
+      "b": "192.168.88.3:6803:app:homebox:7745",
+      "type": "contains"
+    },
+    {
       "a": "house-root",
       "b": "area:office",
       "type": "contains"
@@ -109,9 +1559,444 @@
       "type": "contains"
     },
     {
+      "a": "dev-desktop",
+      "b": "pve-desktop-lab:pve",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2009",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2203",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2401",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3212",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3406",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3407",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3806",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4003",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4410",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4805",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4809",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5010",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5203",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5406",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5610",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5612",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5801",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6004",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6006",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6401",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6408",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6409",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6605",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6802",
+      "type": "contains"
+    },
+    {
       "a": "house-root",
       "b": "area:living_room",
       "type": "contains"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:activitywatch.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:actual.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:adguard.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:ai-memory.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:apache-tika.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:audiobookshelf.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:authelia.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:backrest.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:baikal.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:beszel.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:bichon.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:conduit.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:docling.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:freshrss.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:gitea.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:go.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:gokapi.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:gotosocial.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:home-assistant.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:homebox.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:homelable.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:homepage.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:immich.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:infisical.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:inventree.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:investbrain.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:jellyfin.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:kavita.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:koillection.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:litellm.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:lldap.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:lootbunny.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:meshcentral.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:metabase.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:mixpost.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:n8n.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:neo4j.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:netbird.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:netbird.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:netbird.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:netbox.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:odoo.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:openobserve.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:qbittorrent.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:rancher.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:reitti.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:rsshub.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:scanopy.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:stalwart-mail.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:stratum.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:traefik.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:trek.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:twitch-drops-miner.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:umami.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:vault.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:vikunja.stuartjatkinson.co.uk",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:wake-api",
+      "type": "ingress"
+    },
+    {
+      "a": "internet",
+      "b": "ingress:wger.stuartjatkinson.co.uk",
+      "type": "ingress"
     }
   ],
   "ha_export": {
@@ -145,5 +2030,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-23T22:53:32.208756+00:00"
+  "updated_at": "2026-12-24T11:51:25.712562+00:00"
 }

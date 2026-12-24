@@ -1,5 +1,1524 @@
 {
-  "tree": [],
-  "ingress": [],
-  "updated_at": "2026-12-23T22:53:32.207934+00:00"
+  "tree": [
+    {
+      "id": "pve-sja-nas",
+      "name": "pve-sja-nas",
+      "ip": "192.168.88.3",
+      "kind": "device",
+      "children": [
+        {
+          "id": "pve-sja-nas:pve",
+          "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
+          "kind": "hypervisor",
+          "children": [
+            {
+              "id": "pve-sja-nas:ct:102",
+              "name": "CT 102 \u00b7 data",
+              "kind": "lxc",
+              "ctid": 102,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:1201",
+              "name": "CT 1201 \u00b7 netbox",
+              "kind": "lxc",
+              "ctid": 1201,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1201:app:gunicorn:8001",
+                  "name": "gunicorn :8001",
+                  "kind": "app",
+                  "port": 8001,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1201:app:redis-server:6379",
+                  "name": "redis-server :6379",
+                  "kind": "app",
+                  "port": 6379,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1201:app:postgres:5432",
+                  "name": "postgres :5432",
+                  "kind": "app",
+                  "port": 5432,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1201:app:apache2:80",
+                  "name": "apache2 :80",
+                  "kind": "app",
+                  "port": 80,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1201:app:apache2:443",
+                  "name": "apache2 :443",
+                  "kind": "app",
+                  "port": 443,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1203",
+              "name": "CT 1203 \u00b7 kutt",
+              "kind": "lxc",
+              "ctid": 1203,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1203:app:caddy:2019",
+                  "name": "caddy :2019",
+                  "kind": "app",
+                  "port": 2019,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1203:app:caddy:443",
+                  "name": "caddy :443",
+                  "kind": "app",
+                  "port": 443,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1203:app:caddy:80",
+                  "name": "caddy :80",
+                  "kind": "app",
+                  "port": 80,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1203:app:node:3000",
+                  "name": "node :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1207",
+              "name": "CT 1207 \u00b7 traefik",
+              "kind": "lxc",
+              "ctid": 1207,
+              "status": "running",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:1208",
+              "name": "CT 1208 \u00b7 adguard",
+              "kind": "lxc",
+              "ctid": 1208,
+              "status": "running",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:1209",
+              "name": "CT 1209 \u00b7 cloudflared",
+              "kind": "lxc",
+              "ctid": 1209,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1209:app:cloudflared:20241",
+                  "name": "cloudflared :20241",
+                  "kind": "app",
+                  "port": 20241,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1209:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1211",
+              "name": "CT 1211 \u00b7 unbound",
+              "kind": "lxc",
+              "ctid": 1211,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1211:app:unbound:5335",
+                  "name": "unbound :5335",
+                  "kind": "app",
+                  "port": 5335,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1211:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1212",
+              "name": "CT 1212 \u00b7 ddclient",
+              "kind": "lxc",
+              "ctid": 1212,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1212:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1213",
+              "name": "CT 1213 \u00b7 netbird",
+              "kind": "lxc",
+              "ctid": 1213,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1213:docker",
+                  "name": "Docker",
+                  "kind": "docker",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:1213:docker:netbird-server-1",
+                      "name": "netbird-server-1",
+                      "kind": "container",
+                      "children": []
+                    },
+                    {
+                      "id": "192.168.88.3:1213:docker:netbird-dashboard-1",
+                      "name": "netbird-dashboard-1",
+                      "kind": "container",
+                      "children": []
+                    },
+                    {
+                      "id": "192.168.88.3:1213:docker:netbird-postgres-1",
+                      "name": "netbird-postgres-1",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:1213:app:docker-proxy:8080",
+                  "name": "docker-proxy :8080",
+                  "kind": "app",
+                  "port": 8080,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1213:app:netbird:53",
+                  "name": "netbird :53",
+                  "kind": "app",
+                  "port": 53,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1213:app:docker-proxy:3000",
+                  "name": "docker-proxy :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1213:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1215",
+              "name": "CT 1215 \u00b7 scanopy",
+              "kind": "lxc",
+              "ctid": 1215,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
+                  "name": "scanopy-daemon :60073",
+                  "kind": "app",
+                  "port": 60073,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1215:app:scanopy-server:60072",
+                  "name": "scanopy-server :60072",
+                  "kind": "app",
+                  "port": 60072,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1215:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1401",
+              "name": "CT 1401 \u00b7 sablier",
+              "kind": "lxc",
+              "ctid": 1401,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1401:podman",
+                  "name": "Podman",
+                  "kind": "podman",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:1401:podman:sablier",
+                      "name": "sablier",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:1401:app:python3:10001",
+                  "name": "python3 :10001",
+                  "kind": "app",
+                  "port": 10001,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1401:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1401:app:sablier:10000",
+                  "name": "sablier :10000",
+                  "kind": "app",
+                  "port": 10000,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1603",
+              "name": "CT 1603 \u00b7 authelia",
+              "kind": "lxc",
+              "ctid": 1603,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1603:app:authelia:9091",
+                  "name": "authelia :9091",
+                  "kind": "app",
+                  "port": 9091,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1603:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1604",
+              "name": "CT 1604 \u00b7 vaultwarden",
+              "kind": "lxc",
+              "ctid": 1604,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1604:podman",
+                  "name": "Podman",
+                  "kind": "podman",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:1604:podman:vaultwarden",
+                      "name": "vaultwarden",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:1604:app:vaultwarden:8000",
+                  "name": "vaultwarden :8000",
+                  "kind": "app",
+                  "port": 8000,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1604:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1606",
+              "name": "CT 1606 \u00b7 lldap",
+              "kind": "lxc",
+              "ctid": 1606,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1606:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1606:app:lldap:17170",
+                  "name": "lldap :17170",
+                  "kind": "app",
+                  "port": 17170,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1606:app:lldap:3890",
+                  "name": "lldap :3890",
+                  "kind": "app",
+                  "port": 3890,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:1810",
+              "name": "CT 1810 \u00b7 infisical",
+              "kind": "lxc",
+              "ctid": 1810,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:1810:app:node-MainThread:8080",
+                  "name": "node-MainThread :8080",
+                  "kind": "app",
+                  "port": 8080,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1810:app:postgres:5432",
+                  "name": "postgres :5432",
+                  "kind": "app",
+                  "port": 5432,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1810:app:redis-server:6379",
+                  "name": "redis-server :6379",
+                  "kind": "app",
+                  "port": 6379,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:1810:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2405",
+              "name": "CT 2405 \u00b7 redis",
+              "kind": "lxc",
+              "ctid": 2405,
+              "status": "running",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:2407",
+              "name": "CT 2407 \u00b7 postgresql",
+              "kind": "lxc",
+              "ctid": 2407,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2407:app:postgres:5432",
+                  "name": "postgres :5432",
+                  "kind": "app",
+                  "port": 5432,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2407:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2601",
+              "name": "CT 2601 \u00b7 backrest",
+              "kind": "lxc",
+              "ctid": 2601,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2601:app:backrest:9898",
+                  "name": "backrest :9898",
+                  "kind": "app",
+                  "port": 9898,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2601:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2806",
+              "name": "CT 2806 \u00b7 beszel",
+              "kind": "lxc",
+              "ctid": 2806,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2806:app:beszel:8090",
+                  "name": "beszel :8090",
+                  "kind": "app",
+                  "port": 8090,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2809",
+              "name": "CT 2809 \u00b7 openobserve",
+              "kind": "lxc",
+              "ctid": 2809,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2809:app:openobserve:5080",
+                  "name": "openobserve :5080",
+                  "kind": "app",
+                  "port": 5080,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2809:app:openobserve:5081",
+                  "name": "openobserve :5081",
+                  "kind": "app",
+                  "port": 5081,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2809:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2810",
+              "name": "CT 2810 \u00b7 homelable",
+              "kind": "lxc",
+              "ctid": 2810,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2810:docker",
+                  "name": "Docker",
+                  "kind": "docker",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:2810:docker:homelable-backend-1",
+                      "name": "homelable-backend-1",
+                      "kind": "container",
+                      "children": []
+                    },
+                    {
+                      "id": "192.168.88.3:2810:docker:homelable-mcp-1",
+                      "name": "homelable-mcp-1",
+                      "kind": "container",
+                      "children": []
+                    },
+                    {
+                      "id": "192.168.88.3:2810:docker:homelable-frontend-1",
+                      "name": "homelable-frontend-1",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:2810:app:docker-proxy:8001",
+                  "name": "docker-proxy :8001",
+                  "kind": "app",
+                  "port": 8001,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2810:app:docker-proxy:3000",
+                  "name": "docker-proxy :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2810:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:2812",
+              "name": "CT 2812 \u00b7 stratum",
+              "kind": "lxc",
+              "ctid": 2812,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2812:docker",
+                  "name": "Docker",
+                  "kind": "docker",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:2812:docker:stratum-backend-1",
+                      "name": "stratum-backend-1",
+                      "kind": "container",
+                      "children": []
+                    },
+                    {
+                      "id": "192.168.88.3:2812:docker:stratum-frontend-1",
+                      "name": "stratum-frontend-1",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:2812:app:docker-proxy:8080",
+                  "name": "docker-proxy :8080",
+                  "kind": "app",
+                  "port": 8080,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2812:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:3004",
+              "name": "CT 3004 \u00b7 homepage",
+              "kind": "lxc",
+              "ctid": 3004,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:3004:app:beszel-agent:45876",
+                  "name": "beszel-agent :45876",
+                  "kind": "app",
+                  "port": 45876,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:3004:app:svc-3000:3000",
+                  "name": "svc-3000 :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                }
+              ]
+            },
+            {
+              "id": "pve-sja-nas:ct:3211",
+              "name": "CT 3211 \u00b7 gitea-mirror",
+              "kind": "lxc",
+              "ctid": 3211,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:3603",
+              "name": "CT 3603 \u00b7 n8n",
+              "kind": "lxc",
+              "ctid": 3603,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:3802",
+              "name": "CT 3802 \u00b7 kavita",
+              "kind": "lxc",
+              "ctid": 3802,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:4205",
+              "name": "CT 4205 \u00b7 audiobookshelf",
+              "kind": "lxc",
+              "ctid": 4205,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:4607",
+              "name": "CT 4607 \u00b7 qbittorrent",
+              "kind": "lxc",
+              "ctid": 4607,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:5004",
+              "name": "CT 5004 \u00b7 bichon",
+              "kind": "lxc",
+              "ctid": 5004,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:5208",
+              "name": "CT 5208 \u00b7 home-assistant",
+              "kind": "lxc",
+              "ctid": 5208,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:6403",
+              "name": "CT 6403 \u00b7 koillection",
+              "kind": "lxc",
+              "ctid": 6403,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:6501",
+              "name": "CT 6501 \u00b7 vikunja",
+              "kind": "lxc",
+              "ctid": 6501,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:6606",
+              "name": "CT 6606 \u00b7 actual",
+              "kind": "lxc",
+              "ctid": 6606,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:6803",
+              "name": "CT 6803 \u00b7 homebox",
+              "kind": "lxc",
+              "ctid": 6803,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:6803:app:homebox:7745",
+                  "name": "homebox :7745",
+                  "kind": "app",
+                  "port": 7745,
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pve-desktop-lab",
+      "name": "pve-desktop-lab",
+      "ip": "192.168.88.4",
+      "kind": "device",
+      "children": [
+        {
+          "id": "pve-desktop-lab:pve",
+          "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
+          "kind": "hypervisor",
+          "children": [
+            {
+              "id": "pve-desktop-lab:ct:2009",
+              "name": "CT 2009 \u00b7 meshcentral",
+              "kind": "lxc",
+              "ctid": 2009,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:2203",
+              "name": "CT 2203 \u00b7 gokapi",
+              "kind": "lxc",
+              "ctid": 2203,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:2401",
+              "name": "CT 2401 \u00b7 neo4j",
+              "kind": "lxc",
+              "ctid": 2401,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:2802",
+              "name": "CT 2802 \u00b7 umami",
+              "kind": "lxc",
+              "ctid": 2802,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:3001",
+              "name": "CT 3001 \u00b7 metabase",
+              "kind": "lxc",
+              "ctid": 3001,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:3212",
+              "name": "CT 3212 \u00b7 gitea",
+              "kind": "lxc",
+              "ctid": 3212,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:3406",
+              "name": "CT 3406 \u00b7 litellm",
+              "kind": "lxc",
+              "ctid": 3406,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:3407",
+              "name": "CT 3407 \u00b7 ai-memory",
+              "kind": "lxc",
+              "ctid": 3407,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:3806",
+              "name": "CT 3806 \u00b7 apache-tika",
+              "kind": "lxc",
+              "ctid": 3806,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:4003",
+              "name": "CT 4003 \u00b7 immich",
+              "kind": "lxc",
+              "ctid": 4003,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:4410",
+              "name": "CT 4410 \u00b7 jellyfin",
+              "kind": "lxc",
+              "ctid": 4410,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:4805",
+              "name": "CT 4805 \u00b7 rsshub",
+              "kind": "lxc",
+              "ctid": 4805,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:4809",
+              "name": "CT 4809 \u00b7 freshrss",
+              "kind": "lxc",
+              "ctid": 4809,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5001",
+              "name": "CT 5001 \u00b7 conduit",
+              "kind": "lxc",
+              "ctid": 5001,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5010",
+              "name": "CT 5010 \u00b7 stalwart-mail",
+              "kind": "lxc",
+              "ctid": 5010,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5203",
+              "name": "CT 5203 \u00b7 inventree",
+              "kind": "lxc",
+              "ctid": 5203,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5406",
+              "name": "CT 5406 \u00b7 wger",
+              "kind": "lxc",
+              "ctid": 5406,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5610",
+              "name": "CT 5610 \u00b7 twitch-drops-miner",
+              "kind": "lxc",
+              "ctid": 5610,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5612",
+              "name": "CT 5612 \u00b7 lootbunny",
+              "kind": "lxc",
+              "ctid": 5612,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5801",
+              "name": "CT 5801 \u00b7 gotosocial",
+              "kind": "lxc",
+              "ctid": 5801,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:5802",
+              "name": "CT 5802 \u00b7 mixpost",
+              "kind": "lxc",
+              "ctid": 5802,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6004",
+              "name": "CT 6004 \u00b7 trek",
+              "kind": "lxc",
+              "ctid": 6004,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6006",
+              "name": "CT 6006 \u00b7 reitti",
+              "kind": "lxc",
+              "ctid": 6006,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6401",
+              "name": "CT 6401 \u00b7 baikal",
+              "kind": "lxc",
+              "ctid": 6401,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6408",
+              "name": "CT 6408 \u00b7 activitywatch",
+              "kind": "lxc",
+              "ctid": 6408,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6409",
+              "name": "CT 6409 \u00b7 docling-serve",
+              "kind": "lxc",
+              "ctid": 6409,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6605",
+              "name": "CT 6605 \u00b7 investbrain",
+              "kind": "lxc",
+              "ctid": 6605,
+              "status": "stopped",
+              "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:6802",
+              "name": "CT 6802 \u00b7 odoo",
+              "kind": "lxc",
+              "ctid": 6802,
+              "status": "stopped",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lan-discovered",
+      "name": "Discovered LAN Devices",
+      "kind": "network",
+      "children": [
+        {
+          "id": "lan:192.168.88.195",
+          "name": "192.168.88.195 (2c:f0:5d:d1:4b:2e)",
+          "ip": "192.168.88.195",
+          "mac": "2c:f0:5d:d1:4b:2e",
+          "kind": "workstation",
+          "open_ports": [
+            22,
+            445,
+            3389
+          ],
+          "children": [
+            {
+              "id": "lan:192.168.88.195:p22",
+              "name": "tcp :22",
+              "kind": "app",
+              "port": 22,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.195:p445",
+              "name": "tcp :445",
+              "kind": "app",
+              "port": 445,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.195:p3389",
+              "name": "tcp :3389",
+              "kind": "app",
+              "port": 3389,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lan:192.168.88.2",
+          "name": "192.168.88.2 (c0:06:c3:38:0e:a0)",
+          "ip": "192.168.88.2",
+          "mac": "c0:06:c3:38:0e:a0",
+          "kind": "lan_device",
+          "open_ports": [
+            80,
+            443
+          ],
+          "children": [
+            {
+              "id": "lan:192.168.88.2:p80",
+              "name": "tcp :80",
+              "kind": "app",
+              "port": 80,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.2:p443",
+              "name": "tcp :443",
+              "kind": "app",
+              "port": 443,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lan:192.168.88.181",
+          "name": "192.168.88.181 (e4:42:a6:36:e7:eb)",
+          "ip": "192.168.88.181",
+          "mac": "e4:42:a6:36:e7:eb",
+          "kind": "workstation",
+          "open_ports": [
+            445,
+            3389
+          ],
+          "children": [
+            {
+              "id": "lan:192.168.88.181:p445",
+              "name": "tcp :445",
+              "kind": "app",
+              "port": 445,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.181:p3389",
+              "name": "tcp :3389",
+              "kind": "app",
+              "port": 3389,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lan:192.168.88.180",
+          "name": "192.168.88.180 (4c:b0:4a:d3:b7:f6)",
+          "ip": "192.168.88.180",
+          "mac": "4c:b0:4a:d3:b7:f6",
+          "kind": "lan_device",
+          "open_ports": [],
+          "children": []
+        },
+        {
+          "id": "lan:192.168.88.208",
+          "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
+          "ip": "192.168.88.208",
+          "mac": "34:c9:3d:44:d6:fd",
+          "kind": "workstation",
+          "open_ports": [
+            3389
+          ],
+          "children": [
+            {
+              "id": "lan:192.168.88.208:p3389",
+              "name": "tcp :3389",
+              "kind": "app",
+              "port": 3389,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lan:192.168.88.245",
+          "name": "192.168.88.245 (48:b0:2d:13:62:63)",
+          "ip": "192.168.88.245",
+          "mac": "48:b0:2d:13:62:63",
+          "kind": "workstation",
+          "open_ports": [
+            445,
+            8008
+          ],
+          "children": [
+            {
+              "id": "lan:192.168.88.245:p445",
+              "name": "tcp :445",
+              "kind": "app",
+              "port": 445,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.245:p8008",
+              "name": "tcp :8008",
+              "kind": "app",
+              "port": 8008,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "lan:192.168.88.222",
+          "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
+          "ip": "192.168.88.222",
+          "mac": "e8:fb:1c:43:dd:bb",
+          "kind": "lan_device",
+          "open_ports": [],
+          "children": []
+        }
+      ]
+    }
+  ],
+  "ingress": [
+    {
+      "router": "activitywatch",
+      "host": "activitywatch.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.64.8:5600"
+    },
+    {
+      "router": "actual",
+      "host": "actual.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "https://192.168.66.6:5006"
+    },
+    {
+      "router": "adguard",
+      "host": "adguard.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.8:80"
+    },
+    {
+      "router": "ai-memory",
+      "host": "ai-memory.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.34.7:49374"
+    },
+    {
+      "router": "apache-tika",
+      "host": "apache-tika.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.38.6:9998"
+    },
+    {
+      "router": "audiobookshelf",
+      "host": "audiobookshelf.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.42.5:13378"
+    },
+    {
+      "router": "authelia",
+      "host": "authelia.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.16.3:9091"
+    },
+    {
+      "router": "backrest",
+      "host": "backrest.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.26.1:9898"
+    },
+    {
+      "router": "baikal",
+      "host": "baikal.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.64.1:80"
+    },
+    {
+      "router": "beszel",
+      "host": "beszel.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.28.6:8090"
+    },
+    {
+      "router": "bichon",
+      "host": "bichon.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.50.4:15630"
+    },
+    {
+      "router": "conduit",
+      "host": "conduit.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.50.1:6167"
+    },
+    {
+      "router": "docling",
+      "host": "docling.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.64.9:5001"
+    },
+    {
+      "router": "freshrss",
+      "host": "freshrss.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.48.9:80"
+    },
+    {
+      "router": "gitea",
+      "host": "gitea.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.32.12:3000"
+    },
+    {
+      "router": "kutt",
+      "host": "go.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.3:3000"
+    },
+    {
+      "router": "gokapi",
+      "host": "gokapi.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.22.3:53842"
+    },
+    {
+      "router": "gotosocial",
+      "host": "gotosocial.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.58.1:8080"
+    },
+    {
+      "router": "home-assistant",
+      "host": "home-assistant.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.52.8:8123"
+    },
+    {
+      "router": "homebox",
+      "host": "homebox.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.68.3:7745"
+    },
+    {
+      "router": "homelable",
+      "host": "homelable.stuartjatkinson.co.uk",
+      "authelia": true,
+      "target": "http://192.168.28.10:3000"
+    },
+    {
+      "router": "homepage",
+      "host": "homepage.stuartjatkinson.co.uk",
+      "authelia": true,
+      "target": "http://192.168.30.4:3000"
+    },
+    {
+      "router": "immich",
+      "host": "immich.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.40.3:2283"
+    },
+    {
+      "router": "infisical",
+      "host": "infisical.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.18.10:8080"
+    },
+    {
+      "router": "inventree",
+      "host": "inventree.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.52.3:8000"
+    },
+    {
+      "router": "investbrain",
+      "host": "investbrain.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.66.5:8000"
+    },
+    {
+      "router": "jellyfin",
+      "host": "jellyfin.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.44.10:8096"
+    },
+    {
+      "router": "kavita",
+      "host": "kavita.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.38.2:5000"
+    },
+    {
+      "router": "koillection",
+      "host": "koillection.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.64.3:80"
+    },
+    {
+      "router": "litellm",
+      "host": "litellm.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.34.6:4000"
+    },
+    {
+      "router": "lldap",
+      "host": "lldap.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.16.6:17170"
+    },
+    {
+      "router": "lootbunny",
+      "host": "lootbunny.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.56.12:8080"
+    },
+    {
+      "router": "meshcentral",
+      "host": "meshcentral.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.20.9:80"
+    },
+    {
+      "router": "metabase",
+      "host": "metabase.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.30.1:3000"
+    },
+    {
+      "router": "mixpost",
+      "host": "mixpost.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.58.2:80"
+    },
+    {
+      "router": "n8n",
+      "host": "n8n.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.36.3:5678"
+    },
+    {
+      "router": "neo4j",
+      "host": "neo4j.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.24.1:7474"
+    },
+    {
+      "router": "netbird-server-grpc",
+      "host": "netbird.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "h2c://192.168.12.13:8080"
+    },
+    {
+      "router": "netbird-server-backend",
+      "host": "netbird.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.13:8080"
+    },
+    {
+      "router": "netbird-server-dashboard",
+      "host": "netbird.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.13:3000"
+    },
+    {
+      "router": "netbox",
+      "host": "netbox.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.1:80"
+    },
+    {
+      "router": "odoo",
+      "host": "odoo.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.68.2:8069"
+    },
+    {
+      "router": "openobserve",
+      "host": "openobserve.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.28.9:5080"
+    },
+    {
+      "router": "qbittorrent",
+      "host": "qbittorrent.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.46.7:8090"
+    },
+    {
+      "router": "rancher",
+      "host": "rancher.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "https://192.168.14.9:443"
+    },
+    {
+      "router": "reitti",
+      "host": "reitti.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.60.6:8080"
+    },
+    {
+      "router": "rsshub",
+      "host": "rsshub.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.48.5:1200"
+    },
+    {
+      "router": "scanopy",
+      "host": "scanopy.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.15:60072"
+    },
+    {
+      "router": "stalwart-mail",
+      "host": "stalwart-mail.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.50.10:8080"
+    },
+    {
+      "router": "stratum",
+      "host": "stratum.stuartjatkinson.co.uk",
+      "authelia": true,
+      "target": "http://192.168.28.12:8080"
+    },
+    {
+      "router": "traefik-dashboard",
+      "host": "traefik.stuartjatkinson.co.uk",
+      "authelia": true,
+      "target": ""
+    },
+    {
+      "router": "trek",
+      "host": "trek.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.60.4:3000"
+    },
+    {
+      "router": "twitch-drops-miner",
+      "host": "twitch-drops-miner.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.56.10:5800"
+    },
+    {
+      "router": "umami",
+      "host": "umami.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.28.2:3000"
+    },
+    {
+      "router": "vault",
+      "host": "vault.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.16.4:8000"
+    },
+    {
+      "router": "vikunja",
+      "host": "vikunja.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.65.1:3456"
+    },
+    {
+      "router": "wake-api",
+      "host": "wake-api",
+      "authelia": false,
+      "target": "http://192.168.14.1:10001"
+    },
+    {
+      "router": "wger",
+      "host": "wger.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.54.6:8000"
+    }
+  ],
+  "log": [
+    "[OK] pve-sja-nas (192.168.88.3) -> pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
+    "  [192.168.88.3 CT 1213] docker -> 3",
+    "  [192.168.88.3 CT 1401] podman -> 1",
+    "  [192.168.88.3 CT 1604] podman -> 1",
+    "  [192.168.88.3 CT 2810] docker -> 3",
+    "  [192.168.88.3 CT 2812] docker -> 2",
+    "[OK] pve-desktop-lab (192.168.88.4) -> pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
+    "[OK] Traefik CT 1207 -> 58 ingress routes",
+    "[OK] LAN ARP/port sweep -> 7 additional LAN devices"
+  ],
+  "updated_at": "2026-12-24T11:51:25.710322+00:00"
 }
