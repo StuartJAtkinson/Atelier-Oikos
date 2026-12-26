@@ -289,7 +289,7 @@ def schema_rules() -> dict[str, Any]:
         "edges": edges,
         "containment": containment,
         "edge_rules": edge_rules,
-        "utility_edges": data.get("utility_edges") or default["utility_edges"],
+        "utility_edges": list(dict.fromkeys((data.get("utility_edges") or []) + default["utility_edges"])),
     }
 
 

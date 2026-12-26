@@ -90,6 +90,9 @@ function page() {
     go(k) {
       this.step = k;
       history.replaceState({}, '', '/' + k);
+      this.detailNode = null;
+      this.pendingLink = null;
+      this.addChild = null;
     },
 
     actionLabel() {

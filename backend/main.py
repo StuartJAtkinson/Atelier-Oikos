@@ -1,5 +1,7 @@
 """FastAPI app for Atelier-Twin — 6-step deterministic house twin & shell mapper."""
 
+import random
+import string
 from pathlib import Path
 from typing import Any
 
@@ -457,7 +459,6 @@ class ChildCreate(BaseModel):
 
 
 def _make_node_id(name: str) -> str:
-    import random, string
     suffix = ''.join(random.choices(string.ascii_lowercase + string.digits, k=4))
     slug = name.strip().lower()[:24].replace(' ', '-').replace('/', '-')
     return ''.join(c for c in slug if c.isalnum() or c == '-') + '-' + suffix
