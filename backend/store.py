@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -15,6 +17,7 @@ DAEMONS_FILE = DATA_DIR / "daemons.json"
 SCANS_FILE = DATA_DIR / "scans.json"
 SYNTHESIS_FILE = DATA_DIR / "synthesis.json"
 HOUSE_FILE = DATA_DIR / "house.json"
+SCHEMA_FILE = DATA_DIR / "schema.json"
 
 DEFAULT_ACCESS = {
     "updated_at": None,
@@ -30,25 +33,32 @@ DEFAULT_HOUSE = {
     "updated_at": None,
     "ha_schema_version": "1.0",
     "house_name": "Home",
+    "location": {"id": "loc-home", "name": "Home Address (Earth)", "kind": "location"},
+    "building": {"id": "bldg-main", "name": "Main House", "kind": "building"},
     "floors": [
         {"floor_id": "ground", "name": "Ground Floor", "level": 0},
         {"floor_id": "first", "name": "First Floor", "level": 1},
     ],
     "areas": [
         {
-            "area_id": "server_cupboard",
+            "area_id": "hallway",
             "floor_id": "ground",
-            "name": "Server Cupboard",
+            "name": "Hallway",
             "shells": [
                 {
-                    "id": "rack-main",
-                    "name": "Network Shelf",
+                    "id": "cupboard-server",
+                    "name": "Server Cupboard",
                     "kind": "furniture",
                     "children": [
-                        {"id": "shelf-top", "name": "Top Surface", "kind": "surface", "children": [
-                            {"id": "dev-router", "name": "MikroTik Router", "kind": "device", "device_ref": "router", "children": []},
-                            {"id": "dev-nas", "name": "pve-sja-nas (Beelink N150)", "kind": "device", "device_ref": "pve-sja-nas", "children": []},
-                        ]},
+                        {
+                            "id": "rack-main",
+                            "name": "Network Shelf",
+                            "kind": "surface",
+                            "children": [
+                                {"id": "dev-router", "name": "MikroTik Router", "kind": "device", "device_ref": "router", "children": []},
+                                {"id": "dev-nas", "name": "pve-sja-nas (Beelink N150)", "kind": "device", "device_ref": "pve-sja-nas", "children": []},
+                            ],
+                        },
                     ],
                 },
             ],
@@ -63,7 +73,7 @@ DEFAULT_HOUSE = {
                     "name": "Main Desk",
                     "kind": "furniture",
                     "children": [
-                        {"id": "desk-under", "name": "Under-Desk Floor", "kind": "surface", "children": [
+                        {"id": "desk-under", "name": "Under-Desk Floor", "kind": "floor", "children": [
                             {"id": "dev-desktop", "name": "AlphaBeta Desktop (pve-desktop-lab)", "kind": "device", "device_ref": "pve-desktop-lab", "children": []},
                         ]},
                     ],
@@ -75,11 +85,233 @@ DEFAULT_HOUSE = {
 }
 
 
+# BFO distinction:
+#   P361 / P527 (part_of / has_part) — mereological: constitutive parts that cannot be removed
+#     without changing the entity (walls, floor surface, ceiling are parts_of a room)
+#   P276 (located_in) — spatial occupancy: independent material entities that happen to be
+#     inside the site (furniture, devices are located_in a room)
+#   P2789 (connects_with) — physical adjacency or support (furniture connects_with floor surface)
+#   P2283 (powered_by/uses) — utility dependency
+
+PHYSICAL_SLOTS = ("room", "furniture", "floor", "surface", "container", "boundary", "wall")
+COMPUTE_SLOTS = ("device", "workstation", "iot", "lan_device", "hypervisor", "os", "vm", "lxc", "podman", "docker")
+
+# BFO mereological occupants — located_in (P276) hosts, NOT mereological parts
+SPATIAL_OCCUPANCY_HOSTS = ("room", "building", "boundary", "wall", "surface", "floor", "container")
+
+ALLOWED_PARENTS: dict[str, set[str]] = {
+    # Mereological parts (P361): constitutive, inseparable from their whole
+    "boundary": {"room", "building", "furniture"},      # floor_surface/ceiling/etc. are parts of room
+    "wall": {"room", "building"},                        # wall is a part of room/building
+    "floor": {"room", "building"},                       # floor zone is a part of room
+    "surface": set(PHYSICAL_SLOTS),
+    # Spatial occupants (P276): independent, removable from their host site
+    "furniture": {"room", "boundary", "floor", "surface", "container"},
+    "container": set(PHYSICAL_SLOTS),
+    "object": set(PHYSICAL_SLOTS),
+    "item": set(PHYSICAL_SLOTS),
+    # Utility infrastructure — parts of their host (P361)
+    "electrical": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "electrical"},
+    "water": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "water"},
+    "network": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "network", "device", "router"},
+    # Network/compute devices — located_in (P276) their physical host
+    "router": set(PHYSICAL_SLOTS) | {"network"},
+    "device": set(PHYSICAL_SLOTS) | {"network"},
+    "workstation": set(PHYSICAL_SLOTS) | {"network"},
+    "iot": set(PHYSICAL_SLOTS) | {"network"},
+    "lan_device": set(PHYSICAL_SLOTS) | {"network"},
+    # Compute hierarchy — part_of (P361) their host OS/hypervisor
+    "hypervisor": {"device", "workstation", "iot", "lan_device", "os"},
+    "os": {"device", "workstation", "iot", "lan_device", "hypervisor", "vm", "lxc"},
+    "vm": {"device", "workstation", "hypervisor", "os"},
+    "lxc": {"device", "workstation", "hypervisor", "os"},
+    "podman": {"os", "vm", "lxc", "device", "workstation"},
+    "docker": {"os", "vm", "lxc", "device", "workstation"},
+    "app": set(COMPUTE_SLOTS),
+}
+
+UTILITY_EDGE_TYPES = ("P2283", "P2789", "P276", "P361", "P527")
+
+WIKIDATA_EDGES: dict[str, dict[str, str]] = {
+    # Mereological (constitutive parts, inseparable)
+    "P361": {"label": "part of", "domain": "structure", "direction": "incoming",
+             "bfo": "BFO:0000050", "note": "mereological — child IS a constitutive part of parent"},
+    "P527": {"label": "has part", "domain": "structure", "direction": "outgoing",
+             "bfo": "BFO:0000051", "note": "inverse of P361 — parent structurally contains child"},
+    # Spatial occupancy (independent, removable)
+    "P276": {"label": "located in", "domain": "structure", "direction": "incoming",
+             "bfo": "RO:0001025", "note": "spatial occupancy — child occupies the site of parent"},
+    # Physical connectivity
+    "P2789": {"label": "connects with", "domain": "network", "direction": "both",
+              "bfo": "RO:0002220", "note": "physical adjacency or support"},
+    # Utility dependency
+    "P2283": {"label": "powered by / uses", "domain": "electrical", "direction": "incoming",
+              "bfo": "RO:0000053", "note": "utility dependency — child depends on parent for supply"},
+}
+
+WIKIDATA_CLASSES: dict[str, dict[str, str]] = {
+    "location": {"qid": "Q2221906", "label": "Geographic location", "domain": "structure",
+                 "bfo": "BFO:0000029", "note": "site — a spatial region that can be occupied"},
+    "building": {"qid": "Q41176", "label": "Building", "domain": "structure",
+                 "bfo": "BFO:0000040", "note": "material entity containing rooms"},
+    "room": {"qid": "Q180516", "label": "Room", "domain": "structure",
+             "bfo": "BFO:0000029", "note": "site — bounded space occupied by furniture/devices"},
+    # BFO:0000140 material boundary — constitutive surface of a room/building
+    "boundary": {"qid": "Q4917288", "label": "Material boundary (floor/ceiling/surface)", "domain": "structure",
+                 "bfo": "BFO:0000140", "note": "mereological part — constitutive surface that bounds a site"},
+    "wall": {"qid": "Q35702", "label": "Wall", "domain": "structure",
+             "bfo": "BFO:0000140", "note": "vertical material boundary — part of room or building"},
+    "furniture": {"qid": "Q14745", "label": "Furniture", "domain": "product",
+                  "bfo": "BFO:0000040", "note": "independent material entity — located_in room, not part_of it"},
+    "floor": {"qid": "Q217164", "label": "Floor zone", "domain": "structure",
+              "bfo": "BFO:0000006", "note": "spatial zone at base of room"},
+    "surface": {"qid": "Q484298", "label": "Surface", "domain": "structure",
+                "bfo": "BFO:0000140"},
+    "container": {"qid": "Q987767", "label": "Container", "domain": "product", "bfo": "BFO:0000040"},
+    "object": {"qid": "Q488383", "label": "Physical object", "domain": "product", "bfo": "BFO:0000040"},
+    "item": {"qid": "Q488383", "label": "Physical item", "domain": "product", "bfo": "BFO:0000040"},
+    "device": {"qid": "Q68", "label": "Computer / device", "domain": "product", "bfo": "BFO:0000040"},
+    "router": {"qid": "Q5318", "label": "Router", "domain": "network", "bfo": "BFO:0000040"},
+    "network": {"qid": "Q1301371", "label": "Computer network", "domain": "network", "bfo": "BFO:0000029"},
+    "workstation": {"qid": "Q192521", "label": "Workstation", "domain": "network", "bfo": "BFO:0000040"},
+    "iot": {"qid": "Q193040", "label": "Embedded / IoT system", "domain": "network", "bfo": "BFO:0000040"},
+    "lan_device": {"qid": "Q68", "label": "LAN device", "domain": "network", "bfo": "BFO:0000040"},
+    "hypervisor": {"qid": "Q1074299", "label": "Hypervisor", "domain": "compute", "bfo": "BFO:0000040"},
+    "os": {"qid": "Q9135", "label": "Operating system", "domain": "compute", "bfo": "BFO:0000031"},
+    "vm": {"qid": "Q192724", "label": "Virtual machine", "domain": "compute", "bfo": "BFO:0000040"},
+    "lxc": {"qid": "Q17008074", "label": "OS-level container (LXC)", "domain": "compute", "bfo": "BFO:0000040"},
+    "podman": {"qid": "Q17008074", "label": "Container runtime (Podman)", "domain": "compute", "bfo": "BFO:0000040"},
+    "docker": {"qid": "Q17008074", "label": "Container runtime (Docker)", "domain": "compute", "bfo": "BFO:0000040"},
+    "app": {"qid": "Q166142", "label": "Application software", "domain": "compute", "bfo": "BFO:0000031"},
+    "electrical": {"qid": "Q189210", "label": "Electrical wiring / circuit", "domain": "electrical", "bfo": "BFO:0000040"},
+    "water": {"qid": "Q159719", "label": "Plumbing / water system", "domain": "water", "bfo": "BFO:0000040"},
+}
+
+# Room constituent parts created by default via add-constituents:
+ROOM_CONSTITUENTS = [
+    {"suffix": "floor-sfc", "name": "Floor Surface", "kind": "boundary",
+     "note": "BFO:0000140 — lower horizontal boundary of room site"},
+    {"suffix": "ceiling", "name": "Ceiling", "kind": "boundary",
+     "note": "BFO:0000140 — upper horizontal boundary of room site"},
+    {"suffix": "wall-n", "name": "Wall North", "kind": "wall"},
+    {"suffix": "wall-s", "name": "Wall South", "kind": "wall"},
+    {"suffix": "wall-e", "name": "Wall East", "kind": "wall"},
+    {"suffix": "wall-w", "name": "Wall West", "kind": "wall"},
+]
+
+
+def _default_edge_rules(containment: dict[str, list[str]]) -> dict[str, dict[str, list[str]]]:
+    out: dict[str, dict[str, list[str]]] = {}
+    for kind, parents in containment.items():
+        is_compute = kind in COMPUTE_SLOTS or kind in ("hypervisor", "os", "vm", "lxc", "podman", "docker", "app")
+        is_boundary = kind in ("boundary", "wall", "floor", "surface", "electrical", "water")
+        # P276 (located_in): for independent material entities occupying a site.
+        #   NOT for mereological parts (boundary/wall are part_of room, not located_in it)
+        #   NOT for compute hierarchy (they use P361)
+        p276 = [] if (is_compute and kind not in ("device", "workstation", "iot", "lan_device")) or is_boundary \
+               else list(parents)
+        # P361 (part_of): for constitutive/mereological parts that are inseparable from their whole.
+        #   furniture is NOT a mereological part — it is located_in (P276); exclude it from P361.
+        p361 = list(parents) if is_compute or kind in ("boundary", "wall", "floor", "surface",
+                                                         "electrical", "water", "network") else []
+        out[kind] = {
+            "P276": p276,
+            "P361": p361,
+            "P2789": ["network", "router", "device", "workstation", "iot", "water", "boundary", "wall", "floor"]
+                     if kind in ("device", "workstation", "iot", "router", "network", "water",
+                                 "boundary", "wall", "floor", "furniture") else [],
+            "P2283": ["electrical", "boundary", "wall"]
+                     if kind in ("device", "workstation", "iot", "router", "network", "furniture",
+                                 "boundary", "wall") else [],
+            "P527": [],  # filled below via inverse of P361
+        }
+
+    # P527 (has_part) = inverse of P361: for each child that declares P361 parents,
+    # add the child kind to each parent's P527 list (parent has_part child)
+    for child_kind, edges in list(out.items()):
+        for parent_kind in edges.get("P361", []):
+            out.setdefault(parent_kind, {k: [] for k in ("P276", "P361", "P2789", "P2283", "P527")})
+            if child_kind not in out[parent_kind].get("P527", []):
+                out[parent_kind].setdefault("P527", []).append(child_kind)
+
+    return out
+
+
+def schema_rules() -> dict[str, Any]:
+    base_containment = {k: sorted(v) for k, v in ALLOWED_PARENTS.items()}
+    default = {
+        "updated_at": None,
+        "types": WIKIDATA_CLASSES,
+        "edges": WIKIDATA_EDGES,
+        "containment": base_containment,
+        "edge_rules": _default_edge_rules(base_containment),
+        "utility_edges": list(UTILITY_EDGE_TYPES),
+    }
+    data = load_json(SCHEMA_FILE, default)
+
+    # Merge: always include built-in types/edges from constants (handles stale schema.json)
+    types: dict = dict(data.get("types") or {})
+    for k, v in WIKIDATA_CLASSES.items():
+        types.setdefault(k, v)                     # add new built-in kinds
+        types[k] = {**v, **types[k]}               # ensure new built-in fields are present
+
+    raw_edges: dict = dict(data.get("edges") or {})
+    for k, v in WIKIDATA_EDGES.items():
+        raw_edges.setdefault(k, v)
+        raw_edges[k] = {**v, **raw_edges[k]}       # ensure direction/bfo fields present
+    edges = {}
+    for k, v in raw_edges.items():
+        entry = dict(v) if isinstance(v, dict) else {"label": str(v), "domain": "structure"}
+        if k in WIKIDATA_EDGES and "direction" not in entry:
+            entry["direction"] = WIKIDATA_EDGES[k].get("direction", "incoming")
+        edges[k] = entry
+
+    # Merge containment: add any new built-in kinds
+    containment: dict = dict(data.get("containment") or base_containment)
+    for k, v in base_containment.items():
+        containment.setdefault(k, v)
+
+    # Merge edge_rules: regenerate built-in entries then overlay user customisations on top
+    built_rules = _default_edge_rules(containment)
+    edge_rules: dict = dict(data.get("edge_rules") or {})
+    for kind, rule in built_rules.items():
+        if kind not in edge_rules:
+            edge_rules[kind] = rule
+        else:
+            # Overlay each edge property: merge lists (deduplicate), keep user additions
+            for edge_id, targets in rule.items():
+                existing = edge_rules[kind].get(edge_id, [])
+                merged = list(dict.fromkeys(existing + [t for t in targets if t not in existing]))
+                edge_rules[kind][edge_id] = merged
+
+    return {
+        "types": types,
+        "edges": edges,
+        "containment": containment,
+        "edge_rules": edge_rules,
+        "utility_edges": data.get("utility_edges") or default["utility_edges"],
+    }
+
+
+def save_schema_rules(containment: dict[str, list[str]], edge_rules: dict[str, dict[str, list[str]]] | None = None, types: dict[str, dict[str, str]] | None = None, edges: dict[str, dict[str, str]] | None = None) -> dict[str, Any]:
+    cur = schema_rules()
+    cur["containment"] = {k: sorted(set(v)) for k, v in containment.items()}
+    if edge_rules is not None:
+        cur["edge_rules"] = edge_rules
+    if types is not None:
+        cur["types"] = types
+    if edges is not None:
+        cur["edges"] = edges
+    save_json(SCHEMA_FILE, cur)
+    return cur
+
+
 def load_json(path: Path, default: Any) -> Any:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if not path.exists():
-        save_json(path, default)
-        return json.loads(json.dumps(default))
+        copy = json.loads(json.dumps(default))
+        save_json(path, copy)
+        return copy
     return json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -87,34 +319,55 @@ def save_json(path: Path, data: Any) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     if isinstance(data, dict):
         data["updated_at"] = datetime.now(timezone.utc).isoformat()
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-    tmp.replace(path)
+    payload = json.dumps(data, indent=2)
+    fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.stem}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(payload)
+        os.replace(tmp_name, path)
+    except BaseException:
+        if os.path.exists(tmp_name):
+            os.unlink(tmp_name)
+        raise
 
 
 def progress() -> dict[str, Any]:
     acc = load_json(ACCESS_FILE, DEFAULT_ACCESS)
     dae = load_json(DAEMONS_FILE, {"updated_at": None, "items": []})
-    scn = load_json(SCANS_FILE, {"updated_at": None, "tree": [], "ingress": [], "log": []})
+    scn = load_json(SCANS_FILE, {"updated_at": None, "tree": [], "egress": [], "log": []})
     syn = load_json(SYNTHESIS_FILE, {"updated_at": None, "nodes": [], "edges": []})
     hou = load_json(HOUSE_FILE, DEFAULT_HOUSE)
 
     devs = acc.get("devices") or []
     acc_ok = sum(1 for d in devs if d.get("reachable") is True)
     acc_pct = round(100 * acc_ok / len(devs)) if devs else 0
-    dae_pct = 100 if dae.get("items") else 0
-    scn_pct = 100 if scn.get("tree") else 0
-    syn_pct = 100 if syn.get("nodes") else 0
-    dag_pct = 100 if syn.get("edges") else 0
+
+    dae_items = dae.get("items") or []
+    dae_ok = sum(1 for x in dae_items if x.get("status") == "ready")
+    dae_pct = min(100, round(100 * dae_ok / len(devs))) if devs else (100 if dae_items and dae_ok == len(dae_items) else 0)
+
+    pve_devs = [d for d in devs if d.get("kind") == "proxmox"]
+    scn_ids = {n.get("id") for n in (scn.get("tree") or [])}
+    scn_pct = round(100 * sum(1 for d in pve_devs if d.get("id") in scn_ids) / len(pve_devs)) if pve_devs else (100 if scn.get("tree") else 0)
+
+    syn_nodes = syn.get("nodes") or []
+    syn_pct = 100 if (syn_nodes and syn.get("ha_export")) else (50 if syn_nodes else 0)
+
+    syn_edges = syn.get("edges") or []
+    has_contains = any(e.get("type") == "contains" for e in syn_edges)
+    has_egress = any(e.get("type") in ("egress", "ingress") for e in syn_edges) or not (scn.get("egress") or scn.get("ingress"))
+    dag_pct = 100 if (has_contains and has_egress) else (50 if syn_edges else 0)
+
     areas = hou.get("areas") or []
-    hou_pct = 100 if any(a.get("shells") for a in areas) else 0
+    hou_mapped = sum(1 for a in areas if a.get("shells"))
+    hou_pct = round(100 * hou_mapped / len(areas)) if areas else 0
 
     steps = [
-        {"key": "access",     "label": "Access",     "href": "/access",     "pct": acc_pct, "last_completed": acc.get("updated_at")},
-        {"key": "daemons",    "label": "Daemons",    "href": "/daemons",    "pct": dae_pct, "last_completed": dae.get("updated_at")},
-        {"key": "scans",      "label": "Scans",      "href": "/scans",      "pct": scn_pct, "last_completed": scn.get("updated_at")},
-        {"key": "synthesize", "label": "Synthesize", "href": "/synthesize", "pct": syn_pct, "last_completed": syn.get("updated_at")},
-        {"key": "dag",        "label": "DAG",        "href": "/dag",        "pct": dag_pct, "last_completed": syn.get("updated_at")},
-        {"key": "house",      "label": "House",      "href": "/house",      "pct": hou_pct, "last_completed": hou.get("updated_at")},
+        {"key": "access",     "label": "Connect",  "href": "/access",     "pct": acc_pct, "last_completed": acc.get("updated_at")},
+        {"key": "daemons",    "label": "Prepare",  "href": "/daemons",    "pct": dae_pct, "last_completed": dae.get("updated_at")},
+        {"key": "scans",      "label": "Discover", "href": "/scans",      "pct": scn_pct, "last_completed": scn.get("updated_at")},
+        {"key": "synthesize", "label": "Map",      "href": "/synthesize", "pct": syn_pct, "last_completed": syn.get("updated_at")},
+        {"key": "dag",        "label": "Graph",    "href": "/dag",        "pct": dag_pct, "last_completed": syn.get("updated_at")},
+        {"key": "house",      "label": "Oikos",    "href": "/house",      "pct": hou_pct, "last_completed": hou.get("updated_at")},
     ]
     return {"steps": steps}

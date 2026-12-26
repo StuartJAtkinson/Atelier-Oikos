@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-23T22:53:32.207217+00:00",
+  "updated_at": "2026-12-25T01:58:09.892205+00:00",
   "ha_schema_version": "1.0",
   "house_name": "Home",
+  "location": {
+    "id": "loc-home",
+    "name": "Home Address (Earth)",
+    "kind": "location"
+  },
+  "building": {
+    "id": "bldg-main",
+    "name": "Main House",
+    "kind": "building"
+  },
   "floors": [
     {
       "floor_id": "ground",
@@ -16,18 +26,46 @@
   ],
   "areas": [
     {
-      "area_id": "server_cupboard",
-      "floor_id": "ground",
-      "name": "Server Cupboard",
+      "area_id": "office",
+      "floor_id": "first",
+      "name": "Office",
       "shells": [
         {
-          "id": "rack-main",
-          "name": "Network Shelf",
+          "id": "desk-main",
+          "name": "Main Desk",
           "kind": "furniture",
           "children": [
             {
-              "id": "shelf-top",
-              "name": "Top Surface",
+              "id": "desk-under",
+              "name": "Under-Desk Floor",
+              "kind": "floor",
+              "children": [
+                {
+                  "id": "dev-desktop",
+                  "name": "AlphaBeta Desktop (pve-desktop-lab)",
+                  "kind": "device",
+                  "device_ref": "pve-desktop-lab",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "area_id": "living_room",
+      "floor_id": "ground",
+      "name": "Living Room",
+      "shells": [
+        {
+          "id": "cupboard-server",
+          "name": "Server Cupboard",
+          "kind": "furniture",
+          "children": [
+            {
+              "id": "rack-main",
+              "name": "Network Shelf",
               "kind": "surface",
               "children": [
                 {
@@ -49,40 +87,7 @@
           ]
         }
       ]
-    },
-    {
-      "area_id": "office",
-      "floor_id": "first",
-      "name": "Office",
-      "shells": [
-        {
-          "id": "desk-main",
-          "name": "Main Desk",
-          "kind": "furniture",
-          "children": [
-            {
-              "id": "desk-under",
-              "name": "Under-Desk Floor",
-              "kind": "surface",
-              "children": [
-                {
-                  "id": "dev-desktop",
-                  "name": "AlphaBeta Desktop (pve-desktop-lab)",
-                  "kind": "device",
-                  "device_ref": "pve-desktop-lab",
-                  "children": []
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "area_id": "living_room",
-      "floor_id": "ground",
-      "name": "Living Room",
-      "shells": []
     }
-  ]
+  ],
+  "links": []
 }

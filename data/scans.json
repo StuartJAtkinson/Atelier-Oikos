@@ -186,31 +186,6 @@
               "status": "running",
               "children": [
                 {
-                  "id": "192.168.88.3:1213:docker",
-                  "name": "Docker",
-                  "kind": "docker",
-                  "children": [
-                    {
-                      "id": "192.168.88.3:1213:docker:netbird-server-1",
-                      "name": "netbird-server-1",
-                      "kind": "container",
-                      "children": []
-                    },
-                    {
-                      "id": "192.168.88.3:1213:docker:netbird-dashboard-1",
-                      "name": "netbird-dashboard-1",
-                      "kind": "container",
-                      "children": []
-                    },
-                    {
-                      "id": "192.168.88.3:1213:docker:netbird-postgres-1",
-                      "name": "netbird-postgres-1",
-                      "kind": "container",
-                      "children": []
-                    }
-                  ]
-                },
-                {
                   "id": "192.168.88.3:1213:app:docker-proxy:8080",
                   "name": "docker-proxy :8080",
                   "kind": "app",
@@ -547,31 +522,6 @@
               "status": "running",
               "children": [
                 {
-                  "id": "192.168.88.3:2810:docker",
-                  "name": "Docker",
-                  "kind": "docker",
-                  "children": [
-                    {
-                      "id": "192.168.88.3:2810:docker:homelable-backend-1",
-                      "name": "homelable-backend-1",
-                      "kind": "container",
-                      "children": []
-                    },
-                    {
-                      "id": "192.168.88.3:2810:docker:homelable-mcp-1",
-                      "name": "homelable-mcp-1",
-                      "kind": "container",
-                      "children": []
-                    },
-                    {
-                      "id": "192.168.88.3:2810:docker:homelable-frontend-1",
-                      "name": "homelable-frontend-1",
-                      "kind": "container",
-                      "children": []
-                    }
-                  ]
-                },
-                {
                   "id": "192.168.88.3:2810:app:docker-proxy:8001",
                   "name": "docker-proxy :8001",
                   "kind": "app",
@@ -601,25 +551,6 @@
               "ctid": 2812,
               "status": "running",
               "children": [
-                {
-                  "id": "192.168.88.3:2812:docker",
-                  "name": "Docker",
-                  "kind": "docker",
-                  "children": [
-                    {
-                      "id": "192.168.88.3:2812:docker:stratum-backend-1",
-                      "name": "stratum-backend-1",
-                      "kind": "container",
-                      "children": []
-                    },
-                    {
-                      "id": "192.168.88.3:2812:docker:stratum-frontend-1",
-                      "name": "stratum-frontend-1",
-                      "kind": "container",
-                      "children": []
-                    }
-                  ]
-                },
                 {
                   "id": "192.168.88.3:2812:app:docker-proxy:8080",
                   "name": "docker-proxy :8080",
@@ -712,8 +643,43 @@
               "name": "CT 5208 \u00b7 home-assistant",
               "kind": "lxc",
               "ctid": 5208,
-              "status": "stopped",
-              "children": []
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:5208:podman",
+                  "name": "Podman",
+                  "kind": "podman",
+                  "children": [
+                    {
+                      "id": "192.168.88.3:5208:podman:homeassistant",
+                      "name": "homeassistant",
+                      "kind": "container",
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "192.168.88.3:5208:app:python3:8123",
+                  "name": "python3 :8123",
+                  "kind": "app",
+                  "port": 8123,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:5208:app:go2rtc:18554",
+                  "name": "go2rtc :18554",
+                  "kind": "app",
+                  "port": 18554,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:5208:app:go2rtc:18555",
+                  "name": "go2rtc :18555",
+                  "kind": "app",
+                  "port": 18555,
+                  "children": []
+                }
+              ]
             },
             {
               "id": "pve-sja-nas:ct:6403",
@@ -1511,14 +1477,12 @@
   ],
   "log": [
     "[OK] pve-sja-nas (192.168.88.3) -> pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
-    "  [192.168.88.3 CT 1213] docker -> 3",
     "  [192.168.88.3 CT 1401] podman -> 1",
     "  [192.168.88.3 CT 1604] podman -> 1",
-    "  [192.168.88.3 CT 2810] docker -> 3",
-    "  [192.168.88.3 CT 2812] docker -> 2",
+    "  [192.168.88.3 CT 5208] podman -> 1",
     "[OK] pve-desktop-lab (192.168.88.4) -> pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
     "[OK] Traefik CT 1207 -> 58 ingress routes",
     "[OK] LAN ARP/port sweep -> 7 additional LAN devices"
   ],
-  "updated_at": "2026-12-24T11:51:25.710322+00:00"
+  "updated_at": "2026-12-24T14:22:33.256520+00:00"
 }

@@ -1,1035 +1,1432 @@
 {
   "nodes": [
     {
-      "id": "house-root",
-      "name": "Home",
-      "kind": "house"
-    },
-    {
-      "id": "area:server_cupboard",
-      "name": "Server Cupboard",
-      "kind": "room",
-      "ha_area_id": "server_cupboard",
-      "ha_floor_id": "ground"
-    },
-    {
-      "id": "rack-main",
-      "name": "Network Shelf",
-      "kind": "furniture"
-    },
-    {
-      "id": "shelf-top",
-      "name": "Top Surface",
-      "kind": "surface"
-    },
-    {
-      "id": "dev-router",
-      "name": "MikroTik Router",
-      "kind": "device"
-    },
-    {
-      "id": "dev-nas",
-      "name": "pve-sja-nas (Beelink N150)",
-      "kind": "device"
-    },
-    {
-      "id": "pve-sja-nas:pve",
-      "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
-      "kind": "hypervisor"
-    },
-    {
-      "id": "pve-sja-nas:ct:102",
-      "name": "CT 102 \u00b7 data",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:1201",
-      "name": "CT 1201 \u00b7 netbox",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1201:app:gunicorn:8001",
-      "name": "gunicorn :8001",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1201:app:redis-server:6379",
-      "name": "redis-server :6379",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1201:app:postgres:5432",
-      "name": "postgres :5432",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1201:app:apache2:80",
-      "name": "apache2 :80",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1201:app:apache2:443",
-      "name": "apache2 :443",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1203",
-      "name": "CT 1203 \u00b7 kutt",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1203:app:caddy:2019",
-      "name": "caddy :2019",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1203:app:caddy:443",
-      "name": "caddy :443",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1203:app:caddy:80",
-      "name": "caddy :80",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1203:app:node:3000",
-      "name": "node :3000",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1207",
-      "name": "CT 1207 \u00b7 traefik",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:1208",
-      "name": "CT 1208 \u00b7 adguard",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:1209",
-      "name": "CT 1209 \u00b7 cloudflared",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1209:app:cloudflared:20241",
-      "name": "cloudflared :20241",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1209:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1211",
-      "name": "CT 1211 \u00b7 unbound",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1211:app:unbound:5335",
-      "name": "unbound :5335",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1211:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1212",
-      "name": "CT 1212 \u00b7 ddclient",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1212:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1213",
-      "name": "CT 1213 \u00b7 netbird",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1213:docker",
-      "name": "Docker",
-      "kind": "docker"
-    },
-    {
-      "id": "192.168.88.3:1213:docker:netbird-server-1",
-      "name": "netbird-server-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:1213:docker:netbird-dashboard-1",
-      "name": "netbird-dashboard-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:1213:docker:netbird-postgres-1",
-      "name": "netbird-postgres-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:1213:app:docker-proxy:8080",
-      "name": "docker-proxy :8080",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1213:app:netbird:53",
-      "name": "netbird :53",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1213:app:docker-proxy:3000",
-      "name": "docker-proxy :3000",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1213:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1215",
-      "name": "CT 1215 \u00b7 scanopy",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
-      "name": "scanopy-daemon :60073",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1215:app:scanopy-server:60072",
-      "name": "scanopy-server :60072",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1215:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1401",
-      "name": "CT 1401 \u00b7 sablier",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1401:podman",
-      "name": "Podman",
-      "kind": "podman"
-    },
-    {
-      "id": "192.168.88.3:1401:podman:sablier",
-      "name": "sablier",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:1401:app:python3:10001",
-      "name": "python3 :10001",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1401:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1401:app:sablier:10000",
-      "name": "sablier :10000",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1603",
-      "name": "CT 1603 \u00b7 authelia",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1603:app:authelia:9091",
-      "name": "authelia :9091",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1603:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1604",
-      "name": "CT 1604 \u00b7 vaultwarden",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1604:podman",
-      "name": "Podman",
-      "kind": "podman"
-    },
-    {
-      "id": "192.168.88.3:1604:podman:vaultwarden",
-      "name": "vaultwarden",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:1604:app:vaultwarden:8000",
-      "name": "vaultwarden :8000",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1604:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1606",
-      "name": "CT 1606 \u00b7 lldap",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1606:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1606:app:lldap:17170",
-      "name": "lldap :17170",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1606:app:lldap:3890",
-      "name": "lldap :3890",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:1810",
-      "name": "CT 1810 \u00b7 infisical",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:1810:app:node-MainThread:8080",
-      "name": "node-MainThread :8080",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1810:app:postgres:5432",
-      "name": "postgres :5432",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1810:app:redis-server:6379",
-      "name": "redis-server :6379",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:1810:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2405",
-      "name": "CT 2405 \u00b7 redis",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:2407",
-      "name": "CT 2407 \u00b7 postgresql",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2407:app:postgres:5432",
-      "name": "postgres :5432",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2407:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2601",
-      "name": "CT 2601 \u00b7 backrest",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2601:app:backrest:9898",
-      "name": "backrest :9898",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2601:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2806",
-      "name": "CT 2806 \u00b7 beszel",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2806:app:beszel:8090",
-      "name": "beszel :8090",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2809",
-      "name": "CT 2809 \u00b7 openobserve",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2809:app:openobserve:5080",
-      "name": "openobserve :5080",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2809:app:openobserve:5081",
-      "name": "openobserve :5081",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2809:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2810",
-      "name": "CT 2810 \u00b7 homelable",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2810:docker",
-      "name": "Docker",
-      "kind": "docker"
-    },
-    {
-      "id": "192.168.88.3:2810:docker:homelable-backend-1",
-      "name": "homelable-backend-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:2810:docker:homelable-mcp-1",
-      "name": "homelable-mcp-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:2810:docker:homelable-frontend-1",
-      "name": "homelable-frontend-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:2810:app:docker-proxy:8001",
-      "name": "docker-proxy :8001",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2810:app:docker-proxy:3000",
-      "name": "docker-proxy :3000",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2810:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:2812",
-      "name": "CT 2812 \u00b7 stratum",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:2812:docker",
-      "name": "Docker",
-      "kind": "docker"
-    },
-    {
-      "id": "192.168.88.3:2812:docker:stratum-backend-1",
-      "name": "stratum-backend-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:2812:docker:stratum-frontend-1",
-      "name": "stratum-frontend-1",
-      "kind": "container"
-    },
-    {
-      "id": "192.168.88.3:2812:app:docker-proxy:8080",
-      "name": "docker-proxy :8080",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:2812:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:3004",
-      "name": "CT 3004 \u00b7 homepage",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:3004:app:beszel-agent:45876",
-      "name": "beszel-agent :45876",
-      "kind": "app"
-    },
-    {
-      "id": "192.168.88.3:3004:app:svc-3000:3000",
-      "name": "svc-3000 :3000",
-      "kind": "app"
-    },
-    {
-      "id": "pve-sja-nas:ct:3211",
-      "name": "CT 3211 \u00b7 gitea-mirror",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:3603",
-      "name": "CT 3603 \u00b7 n8n",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:3802",
-      "name": "CT 3802 \u00b7 kavita",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:4205",
-      "name": "CT 4205 \u00b7 audiobookshelf",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:4607",
-      "name": "CT 4607 \u00b7 qbittorrent",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:5004",
-      "name": "CT 5004 \u00b7 bichon",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:5208",
-      "name": "CT 5208 \u00b7 home-assistant",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:6403",
-      "name": "CT 6403 \u00b7 koillection",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:6501",
-      "name": "CT 6501 \u00b7 vikunja",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:6606",
-      "name": "CT 6606 \u00b7 actual",
-      "kind": "lxc"
-    },
-    {
-      "id": "pve-sja-nas:ct:6803",
-      "name": "CT 6803 \u00b7 homebox",
-      "kind": "lxc"
-    },
-    {
-      "id": "192.168.88.3:6803:app:homebox:7745",
-      "name": "homebox :7745",
-      "kind": "app"
+      "id": "loc-home",
+      "name": "Home Address (Earth)",
+      "kind": "location",
+      "source": "manual"
+    },
+    {
+      "id": "bldg-main",
+      "name": "Main House",
+      "kind": "building",
+      "source": "manual"
     },
     {
       "id": "area:office",
       "name": "Office",
       "kind": "room",
+      "source": "manual",
       "ha_area_id": "office",
       "ha_floor_id": "first"
     },
     {
       "id": "desk-main",
       "name": "Main Desk",
-      "kind": "furniture"
+      "kind": "furniture",
+      "source": "manual"
     },
     {
       "id": "desk-under",
       "name": "Under-Desk Floor",
-      "kind": "surface"
+      "kind": "floor",
+      "source": "manual"
     },
     {
       "id": "dev-desktop",
       "name": "AlphaBeta Desktop (pve-desktop-lab)",
-      "kind": "device"
+      "kind": "device",
+      "source": "manual",
+      "ip": "192.168.88.4"
     },
     {
       "id": "pve-desktop-lab:pve",
       "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
-      "kind": "hypervisor"
+      "kind": "hypervisor",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:2009",
       "name": "CT 2009 \u00b7 meshcentral",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:2203",
       "name": "CT 2203 \u00b7 gokapi",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:2401",
       "name": "CT 2401 \u00b7 neo4j",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:2802",
       "name": "CT 2802 \u00b7 umami",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:3001",
       "name": "CT 3001 \u00b7 metabase",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:3212",
       "name": "CT 3212 \u00b7 gitea",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:3406",
       "name": "CT 3406 \u00b7 litellm",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:3407",
       "name": "CT 3407 \u00b7 ai-memory",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:3806",
       "name": "CT 3806 \u00b7 apache-tika",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:4003",
       "name": "CT 4003 \u00b7 immich",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:4410",
       "name": "CT 4410 \u00b7 jellyfin",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:4805",
       "name": "CT 4805 \u00b7 rsshub",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:4809",
       "name": "CT 4809 \u00b7 freshrss",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5001",
       "name": "CT 5001 \u00b7 conduit",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5010",
       "name": "CT 5010 \u00b7 stalwart-mail",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5203",
       "name": "CT 5203 \u00b7 inventree",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5406",
       "name": "CT 5406 \u00b7 wger",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5610",
       "name": "CT 5610 \u00b7 twitch-drops-miner",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5612",
       "name": "CT 5612 \u00b7 lootbunny",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5801",
       "name": "CT 5801 \u00b7 gotosocial",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:5802",
       "name": "CT 5802 \u00b7 mixpost",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6004",
       "name": "CT 6004 \u00b7 trek",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6006",
       "name": "CT 6006 \u00b7 reitti",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6401",
       "name": "CT 6401 \u00b7 baikal",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6408",
       "name": "CT 6408 \u00b7 activitywatch",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6409",
       "name": "CT 6409 \u00b7 docling-serve",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6605",
       "name": "CT 6605 \u00b7 investbrain",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "pve-desktop-lab:ct:6802",
       "name": "CT 6802 \u00b7 odoo",
-      "kind": "lxc"
+      "kind": "lxc",
+      "source": "auto"
     },
     {
       "id": "area:living_room",
       "name": "Living Room",
       "kind": "room",
+      "source": "manual",
       "ha_area_id": "living_room",
       "ha_floor_id": "ground"
     },
     {
-      "id": "ingress:activitywatch.stuartjatkinson.co.uk",
-      "name": "activitywatch.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "cupboard-server",
+      "name": "Server Cupboard",
+      "kind": "furniture",
+      "source": "manual"
     },
     {
-      "id": "ingress:actual.stuartjatkinson.co.uk",
-      "name": "actual.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "rack-main",
+      "name": "Network Shelf",
+      "kind": "surface",
+      "source": "manual"
     },
     {
-      "id": "ingress:adguard.stuartjatkinson.co.uk",
-      "name": "adguard.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "dev-router",
+      "name": "MikroTik Router",
+      "kind": "device",
+      "source": "manual"
     },
     {
-      "id": "ingress:ai-memory.stuartjatkinson.co.uk",
-      "name": "ai-memory.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "dev-nas",
+      "name": "pve-sja-nas (Beelink N150)",
+      "kind": "device",
+      "source": "manual",
+      "ip": "192.168.88.3"
     },
     {
-      "id": "ingress:apache-tika.stuartjatkinson.co.uk",
-      "name": "apache-tika.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:pve",
+      "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
+      "kind": "hypervisor",
+      "source": "auto"
     },
     {
-      "id": "ingress:audiobookshelf.stuartjatkinson.co.uk",
-      "name": "audiobookshelf.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:102",
+      "name": "CT 102 \u00b7 data",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:authelia.stuartjatkinson.co.uk",
-      "name": "authelia.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1201",
+      "name": "CT 1201 \u00b7 netbox",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:backrest.stuartjatkinson.co.uk",
-      "name": "backrest.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1201:app:gunicorn:8001",
+      "name": "gunicorn :8001",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:baikal.stuartjatkinson.co.uk",
-      "name": "baikal.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1201:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:beszel.stuartjatkinson.co.uk",
-      "name": "beszel.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1201:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:bichon.stuartjatkinson.co.uk",
-      "name": "bichon.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1201:app:apache2:80",
+      "name": "apache2 :80",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:conduit.stuartjatkinson.co.uk",
-      "name": "conduit.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1201:app:apache2:443",
+      "name": "apache2 :443",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:docling.stuartjatkinson.co.uk",
-      "name": "docling.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1203",
+      "name": "CT 1203 \u00b7 kutt",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:freshrss.stuartjatkinson.co.uk",
-      "name": "freshrss.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1203:app:caddy:2019",
+      "name": "caddy :2019",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:gitea.stuartjatkinson.co.uk",
-      "name": "gitea.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1203:app:caddy:443",
+      "name": "caddy :443",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:go.stuartjatkinson.co.uk",
-      "name": "go.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1203:app:caddy:80",
+      "name": "caddy :80",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:gokapi.stuartjatkinson.co.uk",
-      "name": "gokapi.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1203:app:node:3000",
+      "name": "node :3000",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:gotosocial.stuartjatkinson.co.uk",
-      "name": "gotosocial.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1207",
+      "name": "CT 1207 \u00b7 traefik",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:home-assistant.stuartjatkinson.co.uk",
-      "name": "home-assistant.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1208",
+      "name": "CT 1208 \u00b7 adguard",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:homebox.stuartjatkinson.co.uk",
-      "name": "homebox.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1209",
+      "name": "CT 1209 \u00b7 cloudflared",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:homelable.stuartjatkinson.co.uk",
-      "name": "homelable.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1209:app:cloudflared:20241",
+      "name": "cloudflared :20241",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:homepage.stuartjatkinson.co.uk",
-      "name": "homepage.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1209:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:immich.stuartjatkinson.co.uk",
-      "name": "immich.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1211",
+      "name": "CT 1211 \u00b7 unbound",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:infisical.stuartjatkinson.co.uk",
-      "name": "infisical.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1211:app:unbound:5335",
+      "name": "unbound :5335",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:inventree.stuartjatkinson.co.uk",
-      "name": "inventree.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1211:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:investbrain.stuartjatkinson.co.uk",
-      "name": "investbrain.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1212",
+      "name": "CT 1212 \u00b7 ddclient",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:jellyfin.stuartjatkinson.co.uk",
-      "name": "jellyfin.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1212:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:kavita.stuartjatkinson.co.uk",
-      "name": "kavita.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1213",
+      "name": "CT 1213 \u00b7 netbird",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:koillection.stuartjatkinson.co.uk",
-      "name": "koillection.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1213:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:litellm.stuartjatkinson.co.uk",
-      "name": "litellm.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1213:app:netbird:53",
+      "name": "netbird :53",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:lldap.stuartjatkinson.co.uk",
-      "name": "lldap.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1213:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:lootbunny.stuartjatkinson.co.uk",
-      "name": "lootbunny.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1213:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:meshcentral.stuartjatkinson.co.uk",
-      "name": "meshcentral.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1215",
+      "name": "CT 1215 \u00b7 scanopy",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:metabase.stuartjatkinson.co.uk",
-      "name": "metabase.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
+      "name": "scanopy-daemon :60073",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:mixpost.stuartjatkinson.co.uk",
-      "name": "mixpost.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1215:app:scanopy-server:60072",
+      "name": "scanopy-server :60072",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:n8n.stuartjatkinson.co.uk",
-      "name": "n8n.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1215:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:neo4j.stuartjatkinson.co.uk",
-      "name": "neo4j.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1401",
+      "name": "CT 1401 \u00b7 sablier",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:netbird.stuartjatkinson.co.uk",
-      "name": "netbird.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1401:podman",
+      "name": "Podman",
+      "kind": "podman",
+      "source": "auto"
     },
     {
-      "id": "ingress:netbird.stuartjatkinson.co.uk",
-      "name": "netbird.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1401:podman:sablier",
+      "name": "sablier",
+      "kind": "container",
+      "source": "auto"
     },
     {
-      "id": "ingress:netbird.stuartjatkinson.co.uk",
-      "name": "netbird.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1401:app:python3:10001",
+      "name": "python3 :10001",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:netbox.stuartjatkinson.co.uk",
-      "name": "netbox.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1401:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:odoo.stuartjatkinson.co.uk",
-      "name": "odoo.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1401:app:sablier:10000",
+      "name": "sablier :10000",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:openobserve.stuartjatkinson.co.uk",
-      "name": "openobserve.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1603",
+      "name": "CT 1603 \u00b7 authelia",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:qbittorrent.stuartjatkinson.co.uk",
-      "name": "qbittorrent.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1603:app:authelia:9091",
+      "name": "authelia :9091",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:rancher.stuartjatkinson.co.uk",
-      "name": "rancher.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1603:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:reitti.stuartjatkinson.co.uk",
-      "name": "reitti.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1604",
+      "name": "CT 1604 \u00b7 vaultwarden",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:rsshub.stuartjatkinson.co.uk",
-      "name": "rsshub.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1604:podman",
+      "name": "Podman",
+      "kind": "podman",
+      "source": "auto"
     },
     {
-      "id": "ingress:scanopy.stuartjatkinson.co.uk",
-      "name": "scanopy.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1604:podman:vaultwarden",
+      "name": "vaultwarden",
+      "kind": "container",
+      "source": "auto"
     },
     {
-      "id": "ingress:stalwart-mail.stuartjatkinson.co.uk",
-      "name": "stalwart-mail.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1604:app:vaultwarden:8000",
+      "name": "vaultwarden :8000",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:stratum.stuartjatkinson.co.uk",
-      "name": "stratum.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1604:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:traefik.stuartjatkinson.co.uk",
-      "name": "traefik.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1606",
+      "name": "CT 1606 \u00b7 lldap",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:trek.stuartjatkinson.co.uk",
-      "name": "trek.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1606:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:twitch-drops-miner.stuartjatkinson.co.uk",
-      "name": "twitch-drops-miner.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1606:app:lldap:17170",
+      "name": "lldap :17170",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:umami.stuartjatkinson.co.uk",
-      "name": "umami.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1606:app:lldap:3890",
+      "name": "lldap :3890",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:vault.stuartjatkinson.co.uk",
-      "name": "vault.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "pve-sja-nas:ct:1810",
+      "name": "CT 1810 \u00b7 infisical",
+      "kind": "lxc",
+      "source": "auto"
     },
     {
-      "id": "ingress:vikunja.stuartjatkinson.co.uk",
-      "name": "vikunja.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1810:app:node-MainThread:8080",
+      "name": "node-MainThread :8080",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:wake-api",
-      "name": "wake-api",
-      "kind": "ingress"
+      "id": "192.168.88.3:1810:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app",
+      "source": "auto"
     },
     {
-      "id": "ingress:wger.stuartjatkinson.co.uk",
-      "name": "wger.stuartjatkinson.co.uk",
-      "kind": "ingress"
+      "id": "192.168.88.3:1810:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:1810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2405",
+      "name": "CT 2405 \u00b7 redis",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2407",
+      "name": "CT 2407 \u00b7 postgresql",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2407:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2407:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2601",
+      "name": "CT 2601 \u00b7 backrest",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2601:app:backrest:9898",
+      "name": "backrest :9898",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2601:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2806",
+      "name": "CT 2806 \u00b7 beszel",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2806:app:beszel:8090",
+      "name": "beszel :8090",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2809",
+      "name": "CT 2809 \u00b7 openobserve",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5080",
+      "name": "openobserve :5080",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5081",
+      "name": "openobserve :5081",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2809:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2810",
+      "name": "CT 2810 \u00b7 homelable",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:8001",
+      "name": "docker-proxy :8001",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:2812",
+      "name": "CT 2812 \u00b7 stratum",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2812:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:2812:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:3004",
+      "name": "CT 3004 \u00b7 homepage",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:3004:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:3004:app:svc-3000:3000",
+      "name": "svc-3000 :3000",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:3211",
+      "name": "CT 3211 \u00b7 gitea-mirror",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:3603",
+      "name": "CT 3603 \u00b7 n8n",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:3802",
+      "name": "CT 3802 \u00b7 kavita",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:4205",
+      "name": "CT 4205 \u00b7 audiobookshelf",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:4607",
+      "name": "CT 4607 \u00b7 qbittorrent",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:5004",
+      "name": "CT 5004 \u00b7 bichon",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:5208",
+      "name": "CT 5208 \u00b7 home-assistant",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:5208:podman",
+      "name": "Podman",
+      "kind": "podman",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:5208:podman:homeassistant",
+      "name": "homeassistant",
+      "kind": "container",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:5208:app:python3:8123",
+      "name": "python3 :8123",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:5208:app:go2rtc:18554",
+      "name": "go2rtc :18554",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:5208:app:go2rtc:18555",
+      "name": "go2rtc :18555",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:6403",
+      "name": "CT 6403 \u00b7 koillection",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:6501",
+      "name": "CT 6501 \u00b7 vikunja",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:6606",
+      "name": "CT 6606 \u00b7 actual",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "pve-sja-nas:ct:6803",
+      "name": "CT 6803 \u00b7 homebox",
+      "kind": "lxc",
+      "source": "auto"
+    },
+    {
+      "id": "192.168.88.3:6803:app:homebox:7745",
+      "name": "homebox :7745",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan-discovered",
+      "name": "Discovered LAN Devices",
+      "kind": "network",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.195",
+      "name": "192.168.88.195 (2c:f0:5d:d1:4b:2e)",
+      "kind": "workstation",
+      "source": "auto",
+      "ip": "192.168.88.195",
+      "mac": "2c:f0:5d:d1:4b:2e"
+    },
+    {
+      "id": "lan:192.168.88.195:p22",
+      "name": "tcp :22",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.195:p445",
+      "name": "tcp :445",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.195:p3389",
+      "name": "tcp :3389",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.2",
+      "name": "192.168.88.2 (c0:06:c3:38:0e:a0)",
+      "kind": "lan_device",
+      "source": "auto",
+      "ip": "192.168.88.2",
+      "mac": "c0:06:c3:38:0e:a0"
+    },
+    {
+      "id": "lan:192.168.88.2:p80",
+      "name": "tcp :80",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.2:p443",
+      "name": "tcp :443",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.181",
+      "name": "192.168.88.181 (e4:42:a6:36:e7:eb)",
+      "kind": "workstation",
+      "source": "auto",
+      "ip": "192.168.88.181",
+      "mac": "e4:42:a6:36:e7:eb"
+    },
+    {
+      "id": "lan:192.168.88.181:p445",
+      "name": "tcp :445",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.181:p3389",
+      "name": "tcp :3389",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.180",
+      "name": "192.168.88.180 (4c:b0:4a:d3:b7:f6)",
+      "kind": "lan_device",
+      "source": "auto",
+      "ip": "192.168.88.180",
+      "mac": "4c:b0:4a:d3:b7:f6"
+    },
+    {
+      "id": "lan:192.168.88.208",
+      "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
+      "kind": "workstation",
+      "source": "auto",
+      "ip": "192.168.88.208",
+      "mac": "34:c9:3d:44:d6:fd"
+    },
+    {
+      "id": "lan:192.168.88.208:p3389",
+      "name": "tcp :3389",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.245",
+      "name": "192.168.88.245 (48:b0:2d:13:62:63)",
+      "kind": "workstation",
+      "source": "auto",
+      "ip": "192.168.88.245",
+      "mac": "48:b0:2d:13:62:63"
+    },
+    {
+      "id": "lan:192.168.88.245:p445",
+      "name": "tcp :445",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.245:p8008",
+      "name": "tcp :8008",
+      "kind": "app",
+      "source": "auto"
+    },
+    {
+      "id": "lan:192.168.88.222",
+      "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
+      "kind": "lan_device",
+      "source": "auto",
+      "ip": "192.168.88.222",
+      "mac": "e8:fb:1c:43:dd:bb"
     },
     {
       "id": "internet",
-      "name": "Internet",
+      "name": "Internet (Published)",
       "kind": "internet"
+    },
+    {
+      "id": "egress:activitywatch.stuartjatkinson.co.uk",
+      "name": "activitywatch.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:actual.stuartjatkinson.co.uk",
+      "name": "actual.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:adguard.stuartjatkinson.co.uk",
+      "name": "adguard.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:ai-memory.stuartjatkinson.co.uk",
+      "name": "ai-memory.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:apache-tika.stuartjatkinson.co.uk",
+      "name": "apache-tika.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:audiobookshelf.stuartjatkinson.co.uk",
+      "name": "audiobookshelf.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:authelia.stuartjatkinson.co.uk",
+      "name": "authelia.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:backrest.stuartjatkinson.co.uk",
+      "name": "backrest.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:baikal.stuartjatkinson.co.uk",
+      "name": "baikal.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:beszel.stuartjatkinson.co.uk",
+      "name": "beszel.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:bichon.stuartjatkinson.co.uk",
+      "name": "bichon.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:conduit.stuartjatkinson.co.uk",
+      "name": "conduit.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:docling.stuartjatkinson.co.uk",
+      "name": "docling.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:freshrss.stuartjatkinson.co.uk",
+      "name": "freshrss.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:gitea.stuartjatkinson.co.uk",
+      "name": "gitea.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:go.stuartjatkinson.co.uk",
+      "name": "go.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:gokapi.stuartjatkinson.co.uk",
+      "name": "gokapi.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:gotosocial.stuartjatkinson.co.uk",
+      "name": "gotosocial.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:home-assistant.stuartjatkinson.co.uk",
+      "name": "home-assistant.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:homebox.stuartjatkinson.co.uk",
+      "name": "homebox.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:homelable.stuartjatkinson.co.uk",
+      "name": "homelable.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:homepage.stuartjatkinson.co.uk",
+      "name": "homepage.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:immich.stuartjatkinson.co.uk",
+      "name": "immich.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:infisical.stuartjatkinson.co.uk",
+      "name": "infisical.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:inventree.stuartjatkinson.co.uk",
+      "name": "inventree.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:investbrain.stuartjatkinson.co.uk",
+      "name": "investbrain.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:jellyfin.stuartjatkinson.co.uk",
+      "name": "jellyfin.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:kavita.stuartjatkinson.co.uk",
+      "name": "kavita.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:koillection.stuartjatkinson.co.uk",
+      "name": "koillection.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:litellm.stuartjatkinson.co.uk",
+      "name": "litellm.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:lldap.stuartjatkinson.co.uk",
+      "name": "lldap.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:lootbunny.stuartjatkinson.co.uk",
+      "name": "lootbunny.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:meshcentral.stuartjatkinson.co.uk",
+      "name": "meshcentral.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:metabase.stuartjatkinson.co.uk",
+      "name": "metabase.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:mixpost.stuartjatkinson.co.uk",
+      "name": "mixpost.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:n8n.stuartjatkinson.co.uk",
+      "name": "n8n.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:neo4j.stuartjatkinson.co.uk",
+      "name": "neo4j.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:netbird.stuartjatkinson.co.uk",
+      "name": "netbird.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:netbox.stuartjatkinson.co.uk",
+      "name": "netbox.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:odoo.stuartjatkinson.co.uk",
+      "name": "odoo.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:openobserve.stuartjatkinson.co.uk",
+      "name": "openobserve.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:qbittorrent.stuartjatkinson.co.uk",
+      "name": "qbittorrent.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:rancher.stuartjatkinson.co.uk",
+      "name": "rancher.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:reitti.stuartjatkinson.co.uk",
+      "name": "reitti.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:rsshub.stuartjatkinson.co.uk",
+      "name": "rsshub.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:scanopy.stuartjatkinson.co.uk",
+      "name": "scanopy.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:stalwart-mail.stuartjatkinson.co.uk",
+      "name": "stalwart-mail.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:stratum.stuartjatkinson.co.uk",
+      "name": "stratum.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:traefik.stuartjatkinson.co.uk",
+      "name": "traefik.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:trek.stuartjatkinson.co.uk",
+      "name": "trek.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:twitch-drops-miner.stuartjatkinson.co.uk",
+      "name": "twitch-drops-miner.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:umami.stuartjatkinson.co.uk",
+      "name": "umami.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:vault.stuartjatkinson.co.uk",
+      "name": "vault.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:vikunja.stuartjatkinson.co.uk",
+      "name": "vikunja.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:wake-api",
+      "name": "wake-api",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:wger.stuartjatkinson.co.uk",
+      "name": "wger.stuartjatkinson.co.uk",
+      "kind": "egress"
     }
   ],
   "edges": [
     {
-      "a": "house-root",
-      "b": "area:server_cupboard",
+      "a": "loc-home",
+      "b": "bldg-main",
       "type": "contains"
     },
     {
-      "a": "area:server_cupboard",
+      "a": "bldg-main",
+      "b": "area:office",
+      "type": "contains"
+    },
+    {
+      "a": "area:office",
+      "b": "desk-main",
+      "type": "contains"
+    },
+    {
+      "a": "desk-main",
+      "b": "desk-under",
+      "type": "contains"
+    },
+    {
+      "a": "desk-under",
+      "b": "dev-desktop",
+      "type": "contains"
+    },
+    {
+      "a": "dev-desktop",
+      "b": "pve-desktop-lab:pve",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2009",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2203",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2401",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:2802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3212",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3406",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3407",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:3806",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4003",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4410",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4805",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:4809",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5001",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5010",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5203",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5406",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5610",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5612",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5801",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:5802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6004",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6006",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6401",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6408",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6409",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6605",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:6802",
+      "type": "contains"
+    },
+    {
+      "a": "bldg-main",
+      "b": "area:living_room",
+      "type": "contains"
+    },
+    {
+      "a": "area:living_room",
+      "b": "cupboard-server",
+      "type": "contains"
+    },
+    {
+      "a": "cupboard-server",
       "b": "rack-main",
       "type": "contains"
     },
     {
       "a": "rack-main",
-      "b": "shelf-top",
-      "type": "contains"
-    },
-    {
-      "a": "shelf-top",
       "b": "dev-router",
       "type": "contains"
     },
     {
-      "a": "shelf-top",
+      "a": "rack-main",
       "b": "dev-nas",
       "type": "contains"
     },
@@ -1151,26 +1548,6 @@
     {
       "a": "pve-sja-nas:pve",
       "b": "pve-sja-nas:ct:1213",
-      "type": "contains"
-    },
-    {
-      "a": "pve-sja-nas:ct:1213",
-      "b": "192.168.88.3:1213:docker",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:1213:docker",
-      "b": "192.168.88.3:1213:docker:netbird-server-1",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:1213:docker",
-      "b": "192.168.88.3:1213:docker:netbird-dashboard-1",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:1213:docker",
-      "b": "192.168.88.3:1213:docker:netbird-postgres-1",
       "type": "contains"
     },
     {
@@ -1400,26 +1777,6 @@
     },
     {
       "a": "pve-sja-nas:ct:2810",
-      "b": "192.168.88.3:2810:docker",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:2810:docker",
-      "b": "192.168.88.3:2810:docker:homelable-backend-1",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:2810:docker",
-      "b": "192.168.88.3:2810:docker:homelable-mcp-1",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:2810:docker",
-      "b": "192.168.88.3:2810:docker:homelable-frontend-1",
-      "type": "contains"
-    },
-    {
-      "a": "pve-sja-nas:ct:2810",
       "b": "192.168.88.3:2810:app:docker-proxy:8001",
       "type": "contains"
     },
@@ -1436,21 +1793,6 @@
     {
       "a": "pve-sja-nas:pve",
       "b": "pve-sja-nas:ct:2812",
-      "type": "contains"
-    },
-    {
-      "a": "pve-sja-nas:ct:2812",
-      "b": "192.168.88.3:2812:docker",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:2812:docker",
-      "b": "192.168.88.3:2812:docker:stratum-backend-1",
-      "type": "contains"
-    },
-    {
-      "a": "192.168.88.3:2812:docker",
-      "b": "192.168.88.3:2812:docker:stratum-frontend-1",
       "type": "contains"
     },
     {
@@ -1514,6 +1856,31 @@
       "type": "contains"
     },
     {
+      "a": "pve-sja-nas:ct:5208",
+      "b": "192.168.88.3:5208:podman",
+      "type": "contains"
+    },
+    {
+      "a": "192.168.88.3:5208:podman",
+      "b": "192.168.88.3:5208:podman:homeassistant",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:5208",
+      "b": "192.168.88.3:5208:app:python3:8123",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:5208",
+      "b": "192.168.88.3:5208:app:go2rtc:18554",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:5208",
+      "b": "192.168.88.3:5208:app:go2rtc:18555",
+      "type": "contains"
+    },
+    {
       "a": "pve-sja-nas:pve",
       "b": "pve-sja-nas:ct:6403",
       "type": "contains"
@@ -1539,464 +1906,674 @@
       "type": "contains"
     },
     {
-      "a": "house-root",
-      "b": "area:office",
+      "a": "dev-router",
+      "b": "lan-discovered",
       "type": "contains"
     },
     {
-      "a": "area:office",
-      "b": "desk-main",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.195",
       "type": "contains"
     },
     {
-      "a": "desk-main",
-      "b": "desk-under",
+      "a": "lan:192.168.88.195",
+      "b": "lan:192.168.88.195:p22",
       "type": "contains"
     },
     {
-      "a": "desk-under",
-      "b": "dev-desktop",
+      "a": "lan:192.168.88.195",
+      "b": "lan:192.168.88.195:p445",
       "type": "contains"
     },
     {
-      "a": "dev-desktop",
-      "b": "pve-desktop-lab:pve",
+      "a": "lan:192.168.88.195",
+      "b": "lan:192.168.88.195:p3389",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:2009",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.2",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:2203",
+      "a": "lan:192.168.88.2",
+      "b": "lan:192.168.88.2:p80",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:2401",
+      "a": "lan:192.168.88.2",
+      "b": "lan:192.168.88.2:p443",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:2802",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.181",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:3001",
+      "a": "lan:192.168.88.181",
+      "b": "lan:192.168.88.181:p445",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:3212",
+      "a": "lan:192.168.88.181",
+      "b": "lan:192.168.88.181:p3389",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:3406",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.180",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:3407",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.208",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:3806",
+      "a": "lan:192.168.88.208",
+      "b": "lan:192.168.88.208:p3389",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:4003",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.245",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:4410",
+      "a": "lan:192.168.88.245",
+      "b": "lan:192.168.88.245:p445",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:4805",
+      "a": "lan:192.168.88.245",
+      "b": "lan:192.168.88.245:p8008",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:4809",
+      "a": "lan-discovered",
+      "b": "lan:192.168.88.222",
       "type": "contains"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5001",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:activitywatch.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5010",
-      "type": "contains"
+      "a": "egress:activitywatch.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5203",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:actual.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5406",
-      "type": "contains"
+      "a": "egress:actual.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5610",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:adguard.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5612",
-      "type": "contains"
+      "a": "egress:adguard.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5801",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:ai-memory.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:5802",
-      "type": "contains"
+      "a": "egress:ai-memory.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6004",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:apache-tika.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6006",
-      "type": "contains"
+      "a": "egress:apache-tika.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6401",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:audiobookshelf.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6408",
-      "type": "contains"
+      "a": "egress:audiobookshelf.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6409",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:authelia.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6605",
-      "type": "contains"
+      "a": "egress:authelia.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "pve-desktop-lab:pve",
-      "b": "pve-desktop-lab:ct:6802",
-      "type": "contains"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:backrest.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "house-root",
-      "b": "area:living_room",
-      "type": "contains"
+      "a": "egress:backrest.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:activitywatch.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:baikal.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:actual.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:baikal.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:adguard.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:beszel.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:ai-memory.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:beszel.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:apache-tika.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:bichon.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:audiobookshelf.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:bichon.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:authelia.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:conduit.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:backrest.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:conduit.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:baikal.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:docling.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:beszel.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:docling.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:bichon.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:freshrss.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:conduit.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:freshrss.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:docling.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:gitea.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:freshrss.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:gitea.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:gitea.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:go.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:go.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:go.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:gokapi.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:gokapi.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:gotosocial.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:gokapi.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:home-assistant.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:gotosocial.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:homebox.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:gotosocial.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:homelable.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:home-assistant.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:homepage.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:home-assistant.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:immich.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:homebox.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:infisical.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:homebox.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:inventree.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:homelable.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:investbrain.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:homelable.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:jellyfin.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:homepage.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:kavita.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:homepage.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:koillection.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:immich.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:litellm.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:immich.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:lldap.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:infisical.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:lootbunny.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:infisical.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:meshcentral.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:inventree.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:metabase.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:inventree.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:mixpost.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:investbrain.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:n8n.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:investbrain.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:neo4j.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:jellyfin.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:netbird.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:jellyfin.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:netbird.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:kavita.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:netbird.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:kavita.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:netbox.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:koillection.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:odoo.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:koillection.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:openobserve.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:litellm.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:qbittorrent.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:litellm.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:rancher.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:lldap.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:reitti.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:lldap.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:rsshub.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:lootbunny.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:scanopy.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:lootbunny.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:stalwart-mail.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:meshcentral.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:stratum.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:meshcentral.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:traefik.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:metabase.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:trek.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:metabase.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:twitch-drops-miner.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:mixpost.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:umami.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:mixpost.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:vault.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:n8n.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:vikunja.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:n8n.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:wake-api",
-      "type": "ingress"
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:neo4j.stuartjatkinson.co.uk",
+      "type": "egress"
     },
     {
-      "a": "internet",
-      "b": "ingress:wger.stuartjatkinson.co.uk",
-      "type": "ingress"
+      "a": "egress:neo4j.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:netbird.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:netbird.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:netbird.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:netbird.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:netbird.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:netbird.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:netbox.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:netbox.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:odoo.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:odoo.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:openobserve.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:openobserve.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:qbittorrent.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:qbittorrent.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:rancher.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:rancher.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:reitti.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:reitti.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:rsshub.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:rsshub.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:scanopy.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:scanopy.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:stalwart-mail.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:stalwart-mail.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:stratum.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:stratum.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:traefik.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:traefik.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:trek.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:trek.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:twitch-drops-miner.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:twitch-drops-miner.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:umami.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:umami.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:vault.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:vault.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:vikunja.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:vikunja.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:wake-api",
+      "type": "egress"
+    },
+    {
+      "a": "egress:wake-api",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:wger.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:wger.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
     }
   ],
   "ha_export": {
@@ -2014,11 +2591,6 @@
     ],
     "areas": [
       {
-        "area_id": "server_cupboard",
-        "name": "Server Cupboard",
-        "floor_id": "ground"
-      },
-      {
         "area_id": "office",
         "name": "Office",
         "floor_id": "first"
@@ -2030,5 +2602,1378 @@
       }
     ]
   },
-  "updated_at": "2026-12-24T11:51:25.712562+00:00"
+  "rules": {
+    "types": {
+      "location": {
+        "qid": "Q2221906",
+        "label": "Geographic location",
+        "domain": "structure"
+      },
+      "building": {
+        "qid": "Q41176",
+        "label": "Building",
+        "domain": "structure"
+      },
+      "room": {
+        "qid": "Q180516",
+        "label": "Room",
+        "domain": "structure"
+      },
+      "furniture": {
+        "qid": "Q14745",
+        "label": "Furniture",
+        "domain": "structure"
+      },
+      "floor": {
+        "qid": "Q217164",
+        "label": "Floor",
+        "domain": "structure"
+      },
+      "surface": {
+        "qid": "Q484298",
+        "label": "Surface",
+        "domain": "structure"
+      },
+      "container": {
+        "qid": "Q987767",
+        "label": "Container",
+        "domain": "product"
+      },
+      "object": {
+        "qid": "Q488383",
+        "label": "Physical object",
+        "domain": "product"
+      },
+      "item": {
+        "qid": "Q488383",
+        "label": "Physical item",
+        "domain": "product"
+      },
+      "device": {
+        "qid": "Q68",
+        "label": "Computer / device",
+        "domain": "product"
+      },
+      "router": {
+        "qid": "Q5318",
+        "label": "Router",
+        "domain": "network"
+      },
+      "network": {
+        "qid": "Q1301371",
+        "label": "Computer network",
+        "domain": "network"
+      },
+      "workstation": {
+        "qid": "Q192521",
+        "label": "Workstation",
+        "domain": "network"
+      },
+      "iot": {
+        "qid": "Q193040",
+        "label": "Embedded / IoT system",
+        "domain": "network"
+      },
+      "lan_device": {
+        "qid": "Q68",
+        "label": "LAN device",
+        "domain": "network"
+      },
+      "hypervisor": {
+        "qid": "Q1074299",
+        "label": "Hypervisor",
+        "domain": "compute"
+      },
+      "os": {
+        "qid": "Q9135",
+        "label": "Operating system",
+        "domain": "compute"
+      },
+      "vm": {
+        "qid": "Q192724",
+        "label": "Virtual machine",
+        "domain": "compute"
+      },
+      "lxc": {
+        "qid": "Q17008074",
+        "label": "OS-level container (LXC)",
+        "domain": "compute"
+      },
+      "podman": {
+        "qid": "Q17008074",
+        "label": "Container runtime (Podman)",
+        "domain": "compute"
+      },
+      "docker": {
+        "qid": "Q17008074",
+        "label": "Container runtime (Docker)",
+        "domain": "compute"
+      },
+      "app": {
+        "qid": "Q166142",
+        "label": "Application software",
+        "domain": "compute"
+      },
+      "electrical": {
+        "qid": "Q189210",
+        "label": "Electrical wiring / circuit",
+        "domain": "electrical"
+      },
+      "water": {
+        "qid": "Q159719",
+        "label": "Plumbing / water system",
+        "domain": "water"
+      }
+    },
+    "edges": {
+      "P276": {
+        "label": "located in",
+        "domain": "structure"
+      },
+      "P361": {
+        "label": "part of",
+        "domain": "structure"
+      },
+      "P2789": {
+        "label": "connects with",
+        "domain": "network"
+      },
+      "P2283": {
+        "label": "powered by / uses",
+        "domain": "electrical"
+      }
+    },
+    "containment": {
+      "furniture": [
+        "floor",
+        "room"
+      ],
+      "floor": [
+        "room"
+      ],
+      "surface": [
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface"
+      ],
+      "container": [
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface"
+      ],
+      "object": [
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface"
+      ],
+      "item": [
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface"
+      ],
+      "electrical": [
+        "electrical",
+        "floor",
+        "furniture",
+        "room",
+        "surface"
+      ],
+      "water": [
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "water"
+      ],
+      "network": [
+        "device",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "router",
+        "surface"
+      ],
+      "router": [
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface"
+      ],
+      "device": [
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface"
+      ],
+      "workstation": [
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface"
+      ],
+      "iot": [
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface"
+      ],
+      "lan_device": [
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface"
+      ],
+      "hypervisor": [
+        "device",
+        "iot",
+        "lan_device",
+        "os",
+        "workstation"
+      ],
+      "os": [
+        "device",
+        "hypervisor",
+        "iot",
+        "lan_device",
+        "lxc",
+        "vm",
+        "workstation"
+      ],
+      "vm": [
+        "device",
+        "hypervisor",
+        "os",
+        "workstation"
+      ],
+      "lxc": [
+        "device",
+        "hypervisor",
+        "os",
+        "workstation"
+      ],
+      "podman": [
+        "device",
+        "lxc",
+        "os",
+        "vm",
+        "workstation"
+      ],
+      "docker": [
+        "device",
+        "lxc",
+        "os",
+        "vm",
+        "workstation"
+      ],
+      "app": [
+        "device",
+        "docker",
+        "hypervisor",
+        "iot",
+        "lan_device",
+        "lxc",
+        "os",
+        "podman",
+        "vm",
+        "workstation"
+      ],
+      "building": [
+        "location"
+      ]
+    },
+    "edge_rules": {
+      "furniture": {
+        "P276": [
+          "floor",
+          "room"
+        ],
+        "P361": [
+          "floor",
+          "room"
+        ],
+        "P2789": [],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "floor": {
+        "P276": [
+          "room"
+        ],
+        "P361": [
+          "room"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "surface": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P361": [
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "container": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": []
+      },
+      "object": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": []
+      },
+      "item": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": []
+      },
+      "electrical": {
+        "P276": [
+          "electrical",
+          "floor",
+          "furniture",
+          "room",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": []
+      },
+      "water": {
+        "P276": [
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "water"
+        ],
+        "P361": [],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": []
+      },
+      "network": {
+        "P276": [
+          "device",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "router",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "router": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P361": [],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "device": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P361": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "workstation": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P361": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "iot": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P361": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water"
+        ],
+        "P2283": [
+          "electrical"
+        ]
+      },
+      "lan_device": {
+        "P276": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P361": [
+          "container",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "surface"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "hypervisor": {
+        "P276": [],
+        "P361": [
+          "device",
+          "iot",
+          "lan_device",
+          "os",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "os": {
+        "P276": [],
+        "P361": [
+          "device",
+          "hypervisor",
+          "iot",
+          "lan_device",
+          "lxc",
+          "vm",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "vm": {
+        "P276": [],
+        "P361": [
+          "device",
+          "hypervisor",
+          "os",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "lxc": {
+        "P276": [],
+        "P361": [
+          "device",
+          "hypervisor",
+          "os",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "podman": {
+        "P276": [],
+        "P361": [
+          "device",
+          "lxc",
+          "os",
+          "vm",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "docker": {
+        "P276": [],
+        "P361": [
+          "device",
+          "lxc",
+          "os",
+          "vm",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "app": {
+        "P276": [],
+        "P361": [
+          "device",
+          "docker",
+          "hypervisor",
+          "iot",
+          "lan_device",
+          "lxc",
+          "os",
+          "podman",
+          "vm",
+          "workstation"
+        ],
+        "P2789": [],
+        "P2283": []
+      },
+      "building": {
+        "P276": [
+          "location"
+        ]
+      }
+    },
+    "utility_edges": [
+      "power",
+      "ethernet",
+      "water"
+    ]
+  },
+  "unnamed_autos": [
+    {
+      "id": "pve-desktop-lab:pve",
+      "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
+      "kind": "hypervisor"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2009",
+      "name": "CT 2009 \u00b7 meshcentral",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2203",
+      "name": "CT 2203 \u00b7 gokapi",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2401",
+      "name": "CT 2401 \u00b7 neo4j",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:2802",
+      "name": "CT 2802 \u00b7 umami",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3001",
+      "name": "CT 3001 \u00b7 metabase",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3212",
+      "name": "CT 3212 \u00b7 gitea",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3406",
+      "name": "CT 3406 \u00b7 litellm",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3407",
+      "name": "CT 3407 \u00b7 ai-memory",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:3806",
+      "name": "CT 3806 \u00b7 apache-tika",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4003",
+      "name": "CT 4003 \u00b7 immich",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4410",
+      "name": "CT 4410 \u00b7 jellyfin",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4805",
+      "name": "CT 4805 \u00b7 rsshub",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:4809",
+      "name": "CT 4809 \u00b7 freshrss",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5001",
+      "name": "CT 5001 \u00b7 conduit",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5010",
+      "name": "CT 5010 \u00b7 stalwart-mail",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5203",
+      "name": "CT 5203 \u00b7 inventree",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5406",
+      "name": "CT 5406 \u00b7 wger",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5610",
+      "name": "CT 5610 \u00b7 twitch-drops-miner",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5612",
+      "name": "CT 5612 \u00b7 lootbunny",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5801",
+      "name": "CT 5801 \u00b7 gotosocial",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:5802",
+      "name": "CT 5802 \u00b7 mixpost",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6004",
+      "name": "CT 6004 \u00b7 trek",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6006",
+      "name": "CT 6006 \u00b7 reitti",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6401",
+      "name": "CT 6401 \u00b7 baikal",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6408",
+      "name": "CT 6408 \u00b7 activitywatch",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6409",
+      "name": "CT 6409 \u00b7 docling-serve",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6605",
+      "name": "CT 6605 \u00b7 investbrain",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:6802",
+      "name": "CT 6802 \u00b7 odoo",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:pve",
+      "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
+      "kind": "hypervisor"
+    },
+    {
+      "id": "pve-sja-nas:ct:102",
+      "name": "CT 102 \u00b7 data",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1201",
+      "name": "CT 1201 \u00b7 netbox",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1201:app:gunicorn:8001",
+      "name": "gunicorn :8001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:apache2:80",
+      "name": "apache2 :80",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1201:app:apache2:443",
+      "name": "apache2 :443",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1203",
+      "name": "CT 1203 \u00b7 kutt",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:2019",
+      "name": "caddy :2019",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:443",
+      "name": "caddy :443",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:caddy:80",
+      "name": "caddy :80",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1203:app:node:3000",
+      "name": "node :3000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1207",
+      "name": "CT 1207 \u00b7 traefik",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1208",
+      "name": "CT 1208 \u00b7 adguard",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:1209",
+      "name": "CT 1209 \u00b7 cloudflared",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1209:app:cloudflared:20241",
+      "name": "cloudflared :20241",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1209:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1211",
+      "name": "CT 1211 \u00b7 unbound",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1211:app:unbound:5335",
+      "name": "unbound :5335",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1211:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1212",
+      "name": "CT 1212 \u00b7 ddclient",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1212:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1213",
+      "name": "CT 1213 \u00b7 netbird",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1213:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:netbird:53",
+      "name": "netbird :53",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1213:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1215",
+      "name": "CT 1215 \u00b7 scanopy",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
+      "name": "scanopy-daemon :60073",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1215:app:scanopy-server:60072",
+      "name": "scanopy-server :60072",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1215:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1401",
+      "name": "CT 1401 \u00b7 sablier",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1401:podman",
+      "name": "Podman",
+      "kind": "podman"
+    },
+    {
+      "id": "192.168.88.3:1401:podman:sablier",
+      "name": "sablier",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1401:app:python3:10001",
+      "name": "python3 :10001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1401:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1401:app:sablier:10000",
+      "name": "sablier :10000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1603",
+      "name": "CT 1603 \u00b7 authelia",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1603:app:authelia:9091",
+      "name": "authelia :9091",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1603:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1604",
+      "name": "CT 1604 \u00b7 vaultwarden",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1604:podman",
+      "name": "Podman",
+      "kind": "podman"
+    },
+    {
+      "id": "192.168.88.3:1604:podman:vaultwarden",
+      "name": "vaultwarden",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:1604:app:vaultwarden:8000",
+      "name": "vaultwarden :8000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1604:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1606",
+      "name": "CT 1606 \u00b7 lldap",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1606:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1606:app:lldap:17170",
+      "name": "lldap :17170",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1606:app:lldap:3890",
+      "name": "lldap :3890",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:1810",
+      "name": "CT 1810 \u00b7 infisical",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:1810:app:node-MainThread:8080",
+      "name": "node-MainThread :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:redis-server:6379",
+      "name": "redis-server :6379",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:1810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2405",
+      "name": "CT 2405 \u00b7 redis",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:2407",
+      "name": "CT 2407 \u00b7 postgresql",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2407:app:postgres:5432",
+      "name": "postgres :5432",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2407:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2601",
+      "name": "CT 2601 \u00b7 backrest",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2601:app:backrest:9898",
+      "name": "backrest :9898",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2601:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2806",
+      "name": "CT 2806 \u00b7 beszel",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2806:app:beszel:8090",
+      "name": "beszel :8090",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2809",
+      "name": "CT 2809 \u00b7 openobserve",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5080",
+      "name": "openobserve :5080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2809:app:openobserve:5081",
+      "name": "openobserve :5081",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2809:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2810",
+      "name": "CT 2810 \u00b7 homelable",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:8001",
+      "name": "docker-proxy :8001",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2810:app:docker-proxy:3000",
+      "name": "docker-proxy :3000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2810:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:2812",
+      "name": "CT 2812 \u00b7 stratum",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2812:app:docker-proxy:8080",
+      "name": "docker-proxy :8080",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2812:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:3004",
+      "name": "CT 3004 \u00b7 homepage",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:3004:app:beszel-agent:45876",
+      "name": "beszel-agent :45876",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:3004:app:svc-3000:3000",
+      "name": "svc-3000 :3000",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:3211",
+      "name": "CT 3211 \u00b7 gitea-mirror",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:3603",
+      "name": "CT 3603 \u00b7 n8n",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:3802",
+      "name": "CT 3802 \u00b7 kavita",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:4205",
+      "name": "CT 4205 \u00b7 audiobookshelf",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:4607",
+      "name": "CT 4607 \u00b7 qbittorrent",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:5004",
+      "name": "CT 5004 \u00b7 bichon",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:5208",
+      "name": "CT 5208 \u00b7 home-assistant",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:5208:podman",
+      "name": "Podman",
+      "kind": "podman"
+    },
+    {
+      "id": "192.168.88.3:5208:podman:homeassistant",
+      "name": "homeassistant",
+      "kind": "container"
+    },
+    {
+      "id": "192.168.88.3:5208:app:python3:8123",
+      "name": "python3 :8123",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:5208:app:go2rtc:18554",
+      "name": "go2rtc :18554",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:5208:app:go2rtc:18555",
+      "name": "go2rtc :18555",
+      "kind": "app"
+    },
+    {
+      "id": "pve-sja-nas:ct:6403",
+      "name": "CT 6403 \u00b7 koillection",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6501",
+      "name": "CT 6501 \u00b7 vikunja",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6606",
+      "name": "CT 6606 \u00b7 actual",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-sja-nas:ct:6803",
+      "name": "CT 6803 \u00b7 homebox",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:6803:app:homebox:7745",
+      "name": "homebox :7745",
+      "kind": "app"
+    },
+    {
+      "id": "lan-discovered",
+      "name": "Discovered LAN Devices",
+      "kind": "network"
+    },
+    {
+      "id": "lan:192.168.88.195",
+      "name": "192.168.88.195 (2c:f0:5d:d1:4b:2e)",
+      "kind": "workstation"
+    },
+    {
+      "id": "lan:192.168.88.195:p22",
+      "name": "tcp :22",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.195:p445",
+      "name": "tcp :445",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.195:p3389",
+      "name": "tcp :3389",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.2",
+      "name": "192.168.88.2 (c0:06:c3:38:0e:a0)",
+      "kind": "lan_device"
+    },
+    {
+      "id": "lan:192.168.88.2:p80",
+      "name": "tcp :80",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.2:p443",
+      "name": "tcp :443",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.181",
+      "name": "192.168.88.181 (e4:42:a6:36:e7:eb)",
+      "kind": "workstation"
+    },
+    {
+      "id": "lan:192.168.88.181:p445",
+      "name": "tcp :445",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.181:p3389",
+      "name": "tcp :3389",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.180",
+      "name": "192.168.88.180 (4c:b0:4a:d3:b7:f6)",
+      "kind": "lan_device"
+    },
+    {
+      "id": "lan:192.168.88.208",
+      "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
+      "kind": "workstation"
+    },
+    {
+      "id": "lan:192.168.88.208:p3389",
+      "name": "tcp :3389",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.245",
+      "name": "192.168.88.245 (48:b0:2d:13:62:63)",
+      "kind": "workstation"
+    },
+    {
+      "id": "lan:192.168.88.245:p445",
+      "name": "tcp :445",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.245:p8008",
+      "name": "tcp :8008",
+      "kind": "app"
+    },
+    {
+      "id": "lan:192.168.88.222",
+      "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
+      "kind": "lan_device"
+    }
+  ],
+  "updated_at": "2026-12-25T01:58:09.895063+00:00"
 }

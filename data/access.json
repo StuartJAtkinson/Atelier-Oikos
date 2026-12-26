@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:53:31.874695+00:00",
+  "updated_at": "2026-12-24T14:21:20.399778+00:00",
   "devices": [
     {
       "id": "router",
@@ -39,8 +39,8 @@
       "kind": "home_assistant",
       "method": "http",
       "area_id": "server_cupboard",
-      "reachable": false,
-      "detail": "TCP :8123 closed"
+      "reachable": true,
+      "detail": "TCP :8123 open"
     }
   ]
 }

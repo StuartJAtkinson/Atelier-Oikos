@@ -16,24 +16,33 @@
       <span class="text-xs font-bold tracking-wider uppercase text-cyan-400 mr-3">Atelier-Oikos</span>
       <template x-for="st in steps" :key="st.key">
         <button @click="go(st.key)"
+                :title="`${st.label}: ${st.pct}%`"
                 class="px-2 py-1 rounded text-sm flex items-center gap-1 transition-colors"
                 :class="step === st.key ? 'text-white bg-white/10' : 'text-slate-400 hover:text-white hover:bg-white/5'">
           <span x-text="st.label"></span>
           <svg class="w-3 h-3 -rotate-90 inline-block" viewBox="0 0 16 16">
             <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" opacity="0.2"/>
-            <template x-if="st.pct >= 100">
-              <circle cx="8" cy="8" r="6" fill="none" stroke="#22c55e" stroke-width="2"/>
-            </template>
-            <template x-if="st.pct < 100">
-              <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                      :stroke-dasharray="`${(st.pct * 37.7 / 100).toFixed(1)} 37.7`"/>
-            </template>
+            <circle cx="8" cy="8" r="6" fill="none"
+                    :stroke="st.pct >= 100 ? '#22c55e' : 'currentColor'"
+                    stroke-width="2" stroke-linecap="round"
+                    :stroke-dasharray="`${(Math.min(100, Math.max(0, st.pct || 0)) * 37.7 / 100).toFixed(1)} 37.7`"
+                    :opacity="st.pct > 0 ? 1 : 0"/>
           </svg>
         </button>
       </template>
     </div>
 
     <div class="flex items-center gap-1.5 ml-auto flex-shrink-0">
+      <template x-if="step === 'access'">
+        <button @click="showAddDevice = !showAddDevice"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
+                x-text="showAddDevice ? '✕ Close' : '+ Add New'"></button>
+      </template>
+      <template x-if="step === 'house'">
+        <button @click="showAddShell = !showAddShell"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
+                x-text="showAddShell ? '✕ Close' : '+ Add New'"></button>
+      </template>
       <button @click="runCurrentStep()" :disabled="busy"
               class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 transition-colors"
               x-text="busy ? 'Running…' : actionLabel()"></button>
@@ -42,11 +51,63 @@
 
   <!-- Main Workspace -->
   <div class="flex-1 overflow-auto p-4">
-    <!-- Step 1: Access -->
+    <template x-if="error">
+      <div class="mb-4 flex items-center justify-between rounded-lg border border-red-700/60 bg-red-950/60 px-3 py-2 text-xs text-red-200">
+        <span x-text="error"></span>
+        <button @click="error = ''" class="ml-3 text-red-300 hover:text-white">✕</button>
+      </div>
+    </template>
+    <!-- Step 1: Connect -->
     <template x-if="step === 'access'">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">1 · Device Access & Reachability</div>
+      <div class="space-y-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Connect Your Devices</div>
+            <p class="text-xs text-slate-400">Add your router, servers, or Home Assistant (<code class="text-indigo-300">+ Add New</code>), place your SSH key at <code class="text-indigo-300">~/.ssh/id_proxmox</code> for Proxmox/Linux hosts, then click <strong class="text-slate-200">Test Connections</strong>.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button @click="copyPrompt('connect', connectPrompt())"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-indigo-300 transition-colors"
+                    x-text="copiedKey === 'connect' ? 'Copied LLM Setup Prompt ✓' : 'Copy LLM Setup Prompt'"></button>
+            <button @click="importStep = (importStep === 'access' ? '' : 'access')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-emerald-500 text-emerald-300 transition-colors"
+                    x-text="importStep === 'access' ? '✕ Cancel' : 'Import Prompt Response'"></button>
+          </div>
+        </div>
+
+        <template x-if="importStep === 'access'">
+          <div class="bg-[#13151f] border border-emerald-600/50 rounded-xl p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Paste LLM Response (JSON or Markdown ```json``` block)</div>
+            <textarea x-model="importText" rows="4" placeholder='{"devices": [{"id": "nas", "name": "NAS", "ip": "192.168.88.10", "kind": "proxmox", "method": "ssh", "area_id": "hallway"}]}'
+                      class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-xs font-mono text-slate-200"></textarea>
+            <button @click="applyPromptResponse('access')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium">Apply Response</button>
+          </div>
+        </template>
+
+        <template x-if="showAddDevice">
+          <div class="bg-[#13151f] border border-indigo-500/50 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-3">Add Device</div>
+            <div class="grid grid-cols-1 md:grid-cols-6 gap-2 text-xs">
+              <input x-model="newDevice.name" placeholder="Name (e.g. NAS)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <input x-model="newDevice.ip" placeholder="IP (e.g. 192.168.88.10)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <select x-model="newDevice.kind" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <option value="proxmox">proxmox</option>
+                <option value="router">router</option>
+                <option value="home_assistant">home_assistant</option>
+                <option value="device">device</option>
+              </select>
+              <select x-model="newDevice.method" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <option value="ssh">ssh</option>
+                <option value="http">http</option>
+                <option value="api_or_ping">api_or_ping</option>
+              </select>
+              <input x-model="newDevice.port" placeholder="Port (optional)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <button @click="addDevice()" class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Save Device</button>
+            </div>
+          </div>
+        </template>
+
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
           <div class="space-y-2">
             <template x-for="d in access.devices" :key="d.id">
               <div class="flex items-center justify-between p-3 rounded-lg bg-[#0d0f18] border border-[#1e2030]">
@@ -56,46 +117,67 @@
                 </div>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono border"
                       :class="d.reachable === true ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60' : (d.reachable === false ? 'bg-red-950/60 text-red-300 border-red-700/60' : 'bg-[#1a1d27] text-slate-400 border-[#2d3148]')"
-                      x-text="d.reachable === true ? 'Reachable ✓' : (d.reachable === false ? 'Unreachable' : 'Not checked')"></span>
+                      x-text="d.reachable === true ? 'Connected ✓' : (d.reachable === false ? 'Unreachable' : 'Not tested')"></span>
               </div>
             </template>
           </div>
         </div>
-        <aside class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Waterfall Handoff</div>
-          <p class="text-xs text-slate-400">Verifies SSH, RouterOS, and Home Assistant reachability before recommending daemons or running recursive shell scans. Persisted to <code class="text-indigo-300">data/access.json</code>.</p>
-        </aside>
       </div>
     </template>
 
-    <!-- Step 2: Daemons -->
+    <!-- Step 2: Prepare -->
     <template x-if="step === 'daemons'">
-      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">2 · Daemon Requirement & Detection</div>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <template x-for="item in daemons.items" :key="item.device_id">
-            <div class="p-3 rounded-lg bg-[#0d0f18] border border-[#2d3148]">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold text-white" x-text="item.name"></span>
-                <span class="text-[10px] font-mono text-emerald-300" x-text="item.status"></span>
+      <div class="space-y-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Prepare Prerequisites &amp; Optional Agents</div>
+            <p class="text-xs text-slate-400">Verifies each device has what discovery needs (SSH + <code class="text-indigo-300">pct exec</code> for Proxmox, port 8123 for Home Assistant) and detects optional agents (<code class="text-indigo-300">beszel-agent</code>, <code class="text-indigo-300">scanopy-daemon</code>).</p>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button @click="copyPrompt('prepare', preparePrompt())"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-indigo-300 transition-colors"
+                    x-text="copiedKey === 'prepare' ? 'Copied LLM Setup Prompt ✓' : 'Copy LLM Setup Prompt'"></button>
+            <button @click="importStep = (importStep === 'daemons' ? '' : 'daemons')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-emerald-500 text-emerald-300 transition-colors"
+                    x-text="importStep === 'daemons' ? '✕ Cancel' : 'Import Prompt Response'"></button>
+          </div>
+        </div>
+
+        <template x-if="importStep === 'daemons'">
+          <div class="bg-[#13151f] border border-emerald-600/50 rounded-xl p-4 space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Paste LLM Response (JSON or Markdown ```json``` block)</div>
+            <textarea x-model="importText" rows="4" placeholder='{"items": [{"device_id": "pve-sja-nas", "name": "pve-sja-nas", "ip": "192.168.88.3", "status": "ready"}]}'
+                      class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-xs font-mono text-slate-200"></textarea>
+            <button @click="applyPromptResponse('daemons')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium">Apply Response</button>
+          </div>
+        </template>
+
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <template x-for="item in daemons.items" :key="item.device_id">
+              <div class="p-3 rounded-lg bg-[#0d0f18] border border-[#2d3148]">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-xs font-semibold text-white" x-text="item.name"></span>
+                  <span class="text-[10px] font-mono" :class="item.status === 'ready' ? 'text-emerald-300' : 'text-amber-300'" x-text="item.status"></span>
+                </div>
+                <div class="text-[11px] text-slate-400" x-text="`Needed: ${item.required_for_shells}`"></div>
+                <div class="text-[11px] text-slate-500" x-text="`Optional: ${item.optional_daemons}`"></div>
               </div>
-              <div class="text-[11px] text-slate-400" x-text="`Required: ${item.required_for_shells}`"></div>
-              <div class="text-[11px] text-slate-500" x-text="`Optional: ${item.optional_daemons}`"></div>
-            </div>
-          </template>
+            </template>
+          </div>
         </div>
       </div>
     </template>
 
-    <!-- Step 3: Scans -->
+    <!-- Step 3: Discover -->
     <template x-if="step === 'scans'">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-full">
         <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">3 · Scanned Compute Shells</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Discovered Devices &amp; Containers</div>
           <div class="space-y-2" x-html="renderShellsHtml(scans.tree)"></div>
         </div>
         <div class="bg-[#0d0f18] border border-[#2d3148] rounded-xl p-4 overflow-y-auto font-mono text-[11px]">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Probe Log</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Discovery Log</div>
           <template x-for="(l, i) in scans.log" :key="i">
             <div class="text-slate-300 leading-relaxed" x-text="l"></div>
           </template>
@@ -103,89 +185,583 @@
       </div>
     </template>
 
-    <!-- Step 4: Synthesize -->
+    <!-- Step 4: Map (Entity Resolution, Type Rules & HA Export) -->
     <template x-if="step === 'synthesize'">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">4 · Unified House + Compute + Ingress Overlay</div>
-          <div class="text-xs text-slate-300 mb-3" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/ingress edges`"></div>
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Home Assistant Registry Export</div>
-          <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-80"
-               x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
+      <div class="space-y-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Physical Structure &amp; Network Map (Wikidata Schema)</div>
+            <p class="text-xs text-slate-400">Add custom node types, pick a Wikidata edge property (<code class="text-indigo-300">P361 part of</code>, <code class="text-indigo-300">P276 located in</code>, <code class="text-indigo-300">P2789 connects with</code>, <code class="text-indigo-300">P2283 powered by</code>), and toggle allowed target types.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <button @click="showAddType = !showAddType; showAddEdge = false"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
+                    x-text="showAddType ? '✕ Close' : '+ Add Node Type'"></button>
+            <button @click="showAddEdge = !showAddEdge; showAddType = false"
+                    class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
+                    x-text="showAddEdge ? '✕ Close' : '+ Add Edge Type'"></button>
+          </div>
         </div>
-        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[75vh]">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Edges</div>
-          <template x-for="(e, i) in synthesis.edges.slice(0, 80)" :key="i">
-            <div class="text-[11px] font-mono text-slate-300 py-0.5 border-b border-[#1e2030]" x-text="`${e.a}  ──[${e.type}]──▶  ${e.b}`"></div>
-          </template>
+
+        <template x-if="showAddType">
+          <div class="bg-[#13151f] border border-indigo-500/50 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-3">Add Manual Node Type (Wikidata Class)</div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-xs">
+              <input x-model="newType.kind" placeholder="Type key (e.g. boiler)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <input x-model="newType.label" placeholder="Label (e.g. Heating Boiler)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <input x-model="newType.qid" placeholder="Wikidata QID (e.g. Q188995)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <select x-model="newType.domain" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <option value="structure">structure</option>
+                <option value="network">network</option>
+                <option value="electrical">electrical</option>
+                <option value="water">water</option>
+                <option value="product">product</option>
+                <option value="compute">compute</option>
+              </select>
+              <button @click="addNodeType()" class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Save Node Type</button>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="showAddEdge">
+          <div class="bg-[#13151f] border border-indigo-500/50 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-3">Add Edge Type (Wikidata Property)</div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-2 text-xs">
+              <input x-model="newEdge.edge_id" placeholder="Property ID (e.g. P186)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <input x-model="newEdge.label" placeholder="Label (e.g. made from material)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <select x-model="newEdge.domain" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <option value="structure">structure</option>
+                <option value="network">network</option>
+                <option value="electrical">electrical</option>
+                <option value="water">water</option>
+                <option value="compute">compute</option>
+                <option value="product">product</option>
+              </select>
+              <button @click="addEdgeType()" class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Save Edge Type</button>
+            </div>
+          </div>
+        </template>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[68vh] space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Allowed Targets for Edge</div>
+              <div class="flex flex-wrap gap-1">
+                <template x-for="[eid, emeta] in Object.entries((synthesis.rules && synthesis.rules.edges) || {})" :key="eid">
+                  <button @click="selectedEdgeId = eid"
+                          class="px-2 py-0.5 rounded text-[10px] font-mono border transition-colors"
+                          :class="selectedEdgeId === eid ? 'border-indigo-500 bg-indigo-950/60 text-indigo-200' : 'border-[#2d3148] bg-[#0d0f18] text-slate-400 hover:text-white'"
+                          x-text="`${eid} · ${(emeta && emeta.label) || emeta}`"></button>
+                </template>
+              </div>
+            </div>
+            <div class="space-y-2">
+              <template x-for="kind in Object.keys((synthesis.rules && synthesis.rules.types) || (synthesis.rules && synthesis.rules.containment) || {})" :key="kind">
+                <div class="p-2 rounded-lg border text-[11px] space-y-1.5" :class="nodeStyle(kind).card">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono uppercase px-1.5 py-0.5 rounded" :class="nodeStyle(kind).badge" x-text="kind"></span>
+                      <span class="text-[9px] font-mono text-slate-400" x-text="((synthesis.rules && synthesis.rules.types && synthesis.rules.types[kind]) || {}).qid || ''"></span>
+                    </div>
+                    <span class="text-[10px] text-slate-400" x-text="`${edgeTargetsFor(kind).length} allowed`"></span>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <template x-for="p in allSlotKinds()" :key="p">
+                      <button @click="toggleRule(kind, p, edgeTargetsFor(kind).includes(p))"
+                              class="px-1.5 py-0.5 rounded text-[9px] font-mono border transition-colors"
+                              :class="edgeTargetsFor(kind).includes(p) ? 'border-emerald-600/70 bg-emerald-950/60 text-emerald-200' : 'border-[#2d3148] bg-[#0d0f18]/60 text-slate-500 hover:text-slate-300'"
+                              x-text="p"></button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Entity Resolution (Physical ↔ Discovered)</div>
+              <div class="space-y-1.5">
+                <template x-for="r in entityResolutions()" :key="r.id">
+                  <div class="flex items-center justify-between p-2 rounded-lg bg-[#0d0f18] border border-[#1e2030] text-[11px]">
+                    <div>
+                      <span class="font-semibold text-white" x-text="r.name"></span>
+                      <span class="text-slate-400" x-text="` (${r.room})`"></span>
+                    </div>
+                    <span class="font-mono" :class="r.resolved ? 'text-emerald-300' : 'text-amber-300'" x-text="`${r.ref} · ${r.resolved ? 'linked ✓' : 'unscanned'}`"></span>
+                  </div>
+                </template>
+              </div>
+            </div>
+
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Home Assistant Registry Export</div>
+              <div class="text-xs text-slate-300 mb-2" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/network edges`"></div>
+              <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-60"
+                   x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
+            </div>
+          </div>
         </div>
       </div>
     </template>
 
     <!-- Step 5: DAG -->
     <template x-if="step === 'dag'">
-      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-        <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">5 · Shell & Ingress DAG</div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
-            <div class="text-xs font-semibold text-cyan-300 mb-2">Ingress</div>
-            <template x-for="n in synthesis.nodes.filter(x => x.kind === 'ingress')" :key="n.id">
-              <div class="text-[11px] font-mono text-slate-300 py-0.5" x-text="`Internet → ${n.name}`"></div>
-            </template>
+      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 flex flex-col h-full">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 flex-shrink-0">
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Physical Structure &amp; Network Graph</div>
+            <div class="text-[11px] text-slate-400">Drag any node onto another to move or wire edges (powered by, connects with, located in, part of).</div>
           </div>
-          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
-            <div class="text-xs font-semibold text-indigo-300 mb-2">Rooms & Devices</div>
-            <template x-for="n in synthesis.nodes.filter(x => ['room','device','furniture','surface'].includes(x.kind))" :key="n.id">
-              <div class="text-[11px] text-slate-300 py-0.5" x-text="`[${n.kind}] ${n.name}`"></div>
+          <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
+            <span class="px-1.5 py-0.5 rounded border border-[#2d3148] bg-[#13151f] text-slate-300">Structure</span>
+            <span class="px-1.5 py-0.5 rounded border border-cyan-700/60 bg-cyan-950/30 text-cyan-300">Network</span>
+            <span class="px-1.5 py-0.5 rounded border border-amber-600/60 bg-amber-950/30 text-amber-300">Electrical</span>
+            <span class="px-1.5 py-0.5 rounded border border-sky-500/60 bg-sky-950/40 text-sky-300">Water</span>
+            <span class="px-1.5 py-0.5 rounded border border-indigo-500/60 bg-indigo-950/30 text-indigo-300">Products</span>
+            <span class="px-1.5 py-0.5 rounded border border-emerald-700/60 bg-emerald-950/30 text-emerald-300">OS / Apps</span>
+            <button @click="showGraphAdd = !showGraphAdd"
+                    class="px-2 py-0.5 rounded border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-xs font-sans text-slate-200"
+                    x-text="showGraphAdd ? '✕ Close' : '+ Add Node'"></button>
+            <template x-if="unnamedAutos && unnamedAutos.length">
+              <button @click="showUnnamedAutos = !showUnnamedAutos"
+                      class="px-2 py-0.5 rounded border border-amber-600/60 bg-amber-950/30 text-xs font-sans text-amber-200"
+                      x-text="showUnnamedAutos ? '✕ Close' : `Name Nodes (${unnamedAutos.length})`"></button>
             </template>
-          </div>
-          <div class="bg-[#0d0f18] border border-[#2d3148] rounded-lg p-3">
-            <div class="text-xs font-semibold text-emerald-300 mb-2">LXCs & Containers</div>
-            <template x-for="n in synthesis.nodes.filter(x => ['lxc','podman','docker','container'].includes(x.kind))" :key="n.id">
-              <div class="text-[11px] font-mono text-slate-300 py-0.5" x-text="`[${n.kind}] ${n.name}`"></div>
-            </template>
+            <label class="flex items-center gap-1.5 text-xs font-sans text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" x-model="dagShowApps" class="accent-indigo-500" />
+              <span>LXCs &amp; Apps</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-xs font-sans text-slate-300 cursor-pointer select-none">
+              <input type="checkbox" x-model="showOfflineNodes" class="accent-amber-500" />
+              <span>Show Offline</span>
+            </label>
           </div>
         </div>
-      </div>
-    </template>
 
-    <!-- Step 6: House Twin (Room-by-Room) -->
-    <template x-if="step === 'house'">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="lg:col-span-2 space-y-3">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">6 · House Twin (Room → Furniture → Surface → Container → Device)</div>
-          <template x-for="area in house.areas" :key="area.area_id">
-            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-semibold text-white" x-text="area.name"></span>
-                <span class="text-[10px] font-mono text-slate-400" x-text="`area_id: ${area.area_id} · floor: ${area.floor_id}`"></span>
-              </div>
-              <div class="space-y-2" x-html="renderShellsHtml(area.shells)"></div>
-            </div>
-          </template>
-        </div>
-        <aside class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 h-fit">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-3">Place Furniture / Surface / Container / Item</div>
-          <div class="space-y-2.5 text-xs">
-            <select x-model="newShell.area_id" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+        <template x-if="showGraphAdd">
+          <div class="mb-2 bg-[#0d0f18] border border-indigo-500/50 rounded-lg p-3 grid grid-cols-2 md:grid-cols-6 gap-2 text-xs flex-shrink-0">
+            <select x-model="graphNode.kind" class="bg-[#13151f] border border-[#2d3148] rounded px-2 py-1 text-slate-200">
+              <option value="room">room</option>
+              <option value="furniture">furniture</option>
+              <option value="floor">floor</option>
+              <option value="surface">surface</option>
+              <option value="electrical">electrical</option>
+              <option value="water">water</option>
+              <option value="network">network</option>
+              <option value="device">device</option>
+              <option value="object">object</option>
+            </select>
+            <select x-model="graphNode.floor_id" x-show="graphNode.kind === 'room'" class="bg-[#13151f] border border-[#2d3148] rounded px-2 py-1 text-slate-200">
+              <template x-for="f in (house.floors || [])" :key="f.floor_id">
+                <option :value="f.floor_id" x-text="f.name"></option>
+              </template>
+            </select>
+            <select x-model="graphNode.area_id" :disabled="graphNode.kind === 'room'" class="bg-[#13151f] border border-[#2d3148] rounded px-2 py-1 text-slate-200 disabled:opacity-40" x-show="graphNode.kind !== 'room'">
               <template x-for="a in house.areas" :key="a.area_id">
                 <option :value="a.area_id" x-text="a.name"></option>
               </template>
             </select>
-            <input x-model="newShell.parent_id" placeholder="Parent shell ID (blank = room root)" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
-            <input x-model="newShell.name" placeholder="Name (e.g. Oak Desk, Top Shelf, NAS)" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
-            <select x-model="newShell.kind" class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
-              <option value="furniture">furniture</option>
-              <option value="surface">surface</option>
-              <option value="container">container</option>
-              <option value="device">device</option>
-              <option value="item">item</option>
-            </select>
-            <button @click="addShell()" class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Add to Room</button>
+            <input x-model="graphNode.parent_id" :disabled="graphNode.kind === 'room'" placeholder="Parent ID (opt.)" class="bg-[#13151f] border border-[#2d3148] rounded px-2 py-1 text-slate-200 disabled:opacity-40" x-show="graphNode.kind !== 'room'" />
+            <input x-model="graphNode.name" placeholder="Name" class="bg-[#13151f] border border-[#2d3148] rounded px-2 py-1 text-slate-200" />
+            <button @click="addGraphNode()" class="py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Add</button>
           </div>
-        </aside>
+        </template>
+
+        <template x-if="showUnnamedAutos && unnamedAutos && unnamedAutos.length">
+          <div class="mb-2 bg-amber-950/20 border border-amber-700/50 rounded-lg p-3 flex-shrink-0">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-2">Name auto-discovered nodes — these appear in scans but have no human label yet</div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <template x-for="n in unnamedAutos" :key="n.id">
+                <div class="flex items-center gap-2 bg-[#0d0f18] border border-[#2d3148] rounded px-2 py-1.5">
+                  <span class="text-[8px] font-mono px-1 py-0.5 rounded uppercase flex-shrink-0" :class="nodeStyle(n.kind).badge" x-text="n.kind"></span>
+                  <span class="text-[10px] font-mono text-slate-400 truncate flex-1" x-text="n.id"></span>
+                  <input :placeholder="n.name"
+                         :value="unnamedRenames[n.id] || ''"
+                         @input="unnamedRenames[n.id] = $event.target.value"
+                         class="bg-[#13151f] border border-[#2d3148] rounded px-1.5 py-1 text-xs text-slate-200 w-28 flex-shrink-0" />
+                  <button @click="saveUnnamedRename(n.id)" class="text-[10px] px-1.5 py-1 rounded bg-indigo-600 hover:bg-indigo-500 text-white flex-shrink-0">Save</button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <template x-for="layout in [dagLayout()]" :key="`${dagShowApps}-${showOfflineNodes}-${synthesis.updated_at || ''}-${synthesis.nodes.length}-${synthesis.edges.length}`">
+          <div class="relative flex-1 overflow-auto rounded-lg border border-[#2d3148] bg-[#0d0f18]">
+            <div class="relative" :style="`width:${layout.width}px;height:${layout.height}px`">
+              <svg class="absolute inset-0 pointer-events-none" :width="layout.width" :height="layout.height">
+                <defs>
+                  <marker id="dag-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+                  </marker>
+                </defs>
+                <g x-html="svgPathsHtml(layout.paths)"></g>
+              </svg>
+
+              <template x-for="n in layout.nodes" :key="n.id">
+                <div :style="`left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px`"
+                     draggable="true"
+                     @dragstart="onDragStart(n, $event)"
+                     @dragend="dragNodeId = null; dragNodeKind = null; dragNodeName = null; dropTargetId = null"
+                     @dragover.prevent="if (dragNodeId && dragNodeId !== n.id) dropTargetId = n.id"
+                     @dragleave="if (dropTargetId === n.id) dropTargetId = null"
+                     @drop.prevent="onDropSlot(n)"
+                     class="absolute rounded-lg border p-1.5 flex flex-col transition-colors select-none cursor-grab active:cursor-grabbing"
+                     :class="[
+                       dropTargetId === n.id ? 'border-cyan-400 bg-cyan-950/50 ring-2 ring-cyan-400/40' :
+                       n.offline_since ? 'border-amber-600/60 bg-amber-950/20' :
+                       (dragNodeId && dragNodeId !== n.id && allowedEdgesBetween(dragNodeKind, n.kind).length ? 'border-dashed border-cyan-500/60 ' + nodeStyle(n.kind).card : nodeStyle(n.kind).card)
+                     ]">
+                  <!-- Row 1: kind (left) · offline indicator · source (right) -->
+                  <div class="flex items-center gap-1 min-w-0 flex-shrink-0">
+                    <span class="text-[8px] font-mono px-1 py-0.5 rounded uppercase flex-shrink-0" :class="nodeStyle(n.kind).badge" x-text="n.kind"></span>
+                    <template x-if="n.offline_since">
+                      <span class="text-[8px] font-mono px-1 py-0.5 rounded bg-amber-900 text-amber-300 flex-shrink-0">offline</span>
+                    </template>
+                    <span class="text-[8px] font-mono px-1 py-0.5 rounded ml-auto flex-shrink-0"
+                          :class="n.source === 'auto' ? 'bg-slate-800 text-slate-400' : 'bg-indigo-950 text-indigo-300'"
+                          x-text="n.source || 'manual'"></span>
+                  </div>
+                  <!-- Row 2: ✎ edit immediately left of name -->
+                  <div class="flex items-center gap-0.5 min-w-0 flex-shrink-0 mt-0.5">
+                    <button @click.stop="renameNodePrompt(n)" title="Rename" class="text-[10px] text-slate-500 hover:text-white flex-shrink-0 px-0.5">✎</button>
+                    <span class="text-[11px] font-semibold text-white leading-tight line-clamp-2 break-words" x-text="n.name"></span>
+                  </div>
+                  <!-- Row 3+: property: value pills for all present props -->
+                  <div class="flex-1 flex flex-wrap content-start gap-0.5 overflow-hidden mt-0.5">
+                    <template x-for="p in nodeProps(n)" :key="p.key">
+                      <span class="text-[8px] font-mono px-1 py-0.5 rounded leading-tight"
+                            :class="p.warn ? 'bg-amber-950 text-amber-300 border border-amber-700/50' : 'bg-[#0d0f18] text-slate-400 border border-[#2d3148]'"
+                            x-text="`${p.key}: ${p.val.length > 18 ? p.val.slice(0,16)+'…' : p.val}`"></span>
+                    </template>
+                  </div>
+                  <!-- Bottom: delete (manual) · + add child · Details -->
+                  <div class="flex items-center gap-0.5 flex-shrink-0 mt-0.5">
+                    <template x-if="n.source !== 'auto'">
+                      <button @click.stop="deleteNode(n.id)" title="Delete node"
+                              class="text-[8px] font-mono px-1 py-0.5 rounded border border-red-900/60 bg-red-950/30 text-red-400 hover:text-red-200 hover:border-red-500">✕</button>
+                    </template>
+                    <button @click.stop="openAddChild(n)" title="Add child via edge"
+                            class="text-[8px] font-mono px-1 py-0.5 rounded border border-emerald-800/60 bg-emerald-950/30 text-emerald-400 hover:text-emerald-200 hover:border-emerald-500">+</button>
+                    <template x-if="n.kind === 'room'">
+                      <button @click.stop="addConstituents(n.id.startsWith('area:') ? n.id.slice(5) : n.id)" title="Add BFO room constituents (floor surface, ceiling, walls)"
+                              class="text-[8px] font-mono px-1 py-0.5 rounded border border-sky-800/60 bg-sky-950/30 text-sky-400 hover:text-sky-200 hover:border-sky-500">⬡</button>
+                    </template>
+                    <button @click.stop="detailNode = n; openSpatialEdit(n)"
+                            class="text-[8px] font-mono px-1 py-0.5 rounded border border-[#2d3148] bg-[#0d0f18] text-slate-300 hover:text-white hover:border-indigo-500 ml-auto">Details</button>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="addChild">
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60" @click.self="addChild = null">
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 w-[26rem] max-w-[94vw] space-y-3 shadow-xl">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold text-white">Add child to <span class="text-indigo-300" x-text="addChild.parentNode.name"></span></div>
+                <button @click="addChild = null" class="text-xs text-slate-400 hover:text-white">✕</button>
+              </div>
+              <div class="text-[10px] font-mono text-slate-500" x-text="`parent kind: ${addChild.parentNode.kind}`"></div>
+
+              <!-- Step 1: pick edge type -->
+              <template x-if="!addChild.edge">
+                <div class="space-y-1.5">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Select relationship</div>
+                  <template x-if="childEdgesFor(addChild.parentNode).length === 0">
+                    <div class="text-[11px] text-amber-300">No edges are mapped for this node type. Add rules in the Map step.</div>
+                  </template>
+                  <div class="grid grid-cols-1 gap-1.5 max-h-56 overflow-y-auto">
+                    <template x-for="ed in childEdgesFor(addChild.parentNode)" :key="ed.eid">
+                      <button @click="addChild.edge = ed"
+                              class="flex items-center justify-between py-2 px-3 rounded-lg border text-xs text-left transition-colors"
+                              :class="domainStyle(ed.domain).card + ' hover:border-indigo-400'">
+                        <div>
+                          <span class="font-mono font-semibold" x-text="ed.eid"></span>
+                          <span class="text-slate-400 ml-1.5" x-text="`· ${ed.label}`"></span>
+                        </div>
+                        <div class="flex items-center gap-1 ml-2 flex-shrink-0">
+                          <span class="text-[9px] font-mono px-1 py-0.5 rounded"
+                                :class="ed.direction === 'both' ? 'bg-cyan-950 text-cyan-300' : ed.direction === 'outgoing' ? 'bg-indigo-950 text-indigo-300' : 'bg-slate-800 text-slate-300'"
+                                x-text="ed.direction === 'both' ? '↔ both' : ed.direction === 'outgoing' ? '→ out' : '← in'"></span>
+                          <span class="text-[9px] text-slate-500" x-text="`${ed.kinds.length} type${ed.kinds.length !== 1 ? 's' : ''}`"></span>
+                        </div>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+
+              <!-- Step 2: pick node kind + name -->
+              <template x-if="addChild.edge">
+                <div class="space-y-2">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-mono text-slate-400" x-text="addChild.edge.eid + ' · ' + addChild.edge.label"></span>
+                    <span class="text-[9px] font-mono px-1 py-0.5 rounded"
+                          :class="addChild.edge.direction === 'both' ? 'bg-cyan-950 text-cyan-300' : addChild.edge.direction === 'outgoing' ? 'bg-indigo-950 text-indigo-300' : 'bg-slate-800 text-slate-300'"
+                          x-text="addChild.edge.direction === 'both' ? '↔' : addChild.edge.direction === 'outgoing' ? '→' : '←'"></span>
+                    <button @click="addChild.edge = null" class="text-[10px] text-slate-500 hover:text-white ml-auto">back</button>
+                  </div>
+                  <!-- BFO note: explains the ontological meaning of the edge -->
+                  <template x-if="addChild.edge.note">
+                    <div class="text-[9px] font-mono text-slate-500 italic px-1 py-0.5 rounded bg-slate-900/50 border border-slate-800" x-text="addChild.edge.note"></div>
+                  </template>
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">New node type</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    <template x-for="k in addChild.edge.kinds" :key="k">
+                      <button @click="addChild.kind = k"
+                              class="text-[10px] font-mono px-2 py-1 rounded border transition-colors"
+                              :class="addChild.kind === k ? nodeStyle(k).badge + ' border-current' : nodeStyle(k).card + ' hover:border-indigo-400'"
+                              x-text="k"></button>
+                    </template>
+                  </div>
+                  <input x-model="addChild.name" placeholder="Name for new node…"
+                         @keydown.enter="createChild()"
+                         class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-xs text-slate-200" />
+                  <button @click="createChild()" :disabled="!addChild.kind || !addChild.name.trim()"
+                          class="w-full py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 disabled:opacity-40 text-xs text-white font-medium"
+                          x-text="`Create ${addChild.kind || 'node'} → link via ${addChild.edge.eid}`"></button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </template>
+
+        <template x-if="pendingLink">
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60" @click.self="pendingLink = null">
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 w-96 max-w-[92vw] space-y-3 shadow-xl">
+              <div class="text-xs font-semibold text-white"
+                   x-text="pendingLink.allowed.length ? 'Select edge type' : 'No connection mapped'"></div>
+              <div class="text-[11px] font-mono text-slate-400"
+                   x-text="`${pendingLink.aName} (${pendingLink.aKind}) ──▶ ${pendingLink.bName} (${pendingLink.bKind})`"></div>
+              <template x-if="pendingLink.existing && pendingLink.existing.length">
+                <div class="text-[10px] font-mono text-cyan-300 bg-cyan-950/30 border border-cyan-700/50 rounded px-2 py-1"
+                     x-text="`Already connected: ${pendingLink.existing.join(', ')}`"></div>
+              </template>
+
+              <template x-if="pendingLink.allowed.length">
+                <div class="space-y-2">
+                  <div class="grid grid-cols-2 gap-2 text-xs">
+                    <template x-for="ed in pendingLink.allowed" :key="ed.eid">
+                      <button @click="confirmPendingLink(ed.eid)"
+                              class="py-1.5 px-2 rounded-lg border border-emerald-600/60 bg-emerald-950/40 text-emerald-200 hover:bg-emerald-900/60 text-left"
+                              x-text="`${ed.eid} · ${ed.label}`"></button>
+                    </template>
+                  </div>
+                  <button @click="showAllEdges = !showAllEdges"
+                          class="text-[11px] text-indigo-300 hover:text-indigo-200"
+                          x-text="showAllEdges ? 'Hide other edges' : 'Allow another edge type…'"></button>
+                </div>
+              </template>
+
+              <template x-if="!pendingLink.allowed.length || showAllEdges">
+                <div class="space-y-2 pt-1 border-t border-[#2d3148]">
+                  <div class="text-[11px] text-amber-300" x-show="!pendingLink.allowed.length"
+                       x-text="`No edge is currently allowed from '${pendingLink.aKind}' to '${pendingLink.bKind}'. Pick one below to allow & connect:`"></div>
+                  <input x-model="edgeSearch" placeholder="Search edges (e.g. P2283, power, located)…"
+                         class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-xs text-slate-200" />
+                  <div class="space-y-1 max-h-44 overflow-y-auto">
+                    <template x-for="ed in filteredAllEdges()" :key="ed.eid">
+                      <button @click="confirmPendingLink(ed.eid, true)"
+                              class="w-full flex items-center justify-between py-1.5 px-2.5 rounded-lg border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-xs text-slate-200">
+                        <span class="font-mono" x-text="`${ed.eid} · ${ed.label}`"></span>
+                        <span class="text-[10px] text-indigo-300">Allow &amp; Connect</span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+
+              <button @click="pendingLink = null" class="w-full py-1 rounded text-xs text-slate-400 hover:text-white">Cancel</button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+
+    <!-- Step 6: Oikos (Near-Real-World Representation + Inferred Gaps) -->
+    <template x-if="step === 'house'">
+      <div class="space-y-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Oikos · Near-Real-World Habitat &amp; Utility Map</div>
+          <p class="text-xs text-slate-400">Shows each room's physical placement alongside discovered IPs/MACs, wall outlets, utility runs, and inferred gaps (computers needing power and network). Use <strong class="text-slate-200">+ Add New</strong> to place wall outlets or furniture, and <strong class="text-slate-200">Wire Edge</strong> in Graph to trace connections.</p>
+        </div>
+
+        <template x-if="showAddShell">
+          <div class="bg-[#13151f] border border-indigo-500/50 rounded-xl p-4">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-indigo-300 mb-3">Place Furniture / Wall Outlet / Surface / Product</div>
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-xs">
+              <select x-model="newShell.area_id" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <template x-for="a in house.areas" :key="a.area_id">
+                  <option :value="a.area_id" x-text="a.name"></option>
+                </template>
+              </select>
+              <input x-model="newShell.parent_id" placeholder="Parent shell ID (blank = room root)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <input x-model="newShell.name" placeholder="Name (e.g. Wall Power Outlet, Desk)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
+              <select x-model="newShell.kind" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
+                <option value="furniture">furniture</option>
+                <option value="floor">floor</option>
+                <option value="surface">surface</option>
+                <option value="container">container</option>
+                <option value="device">device</option>
+                <option value="object">object</option>
+                <option value="network">network (wall outlet / switch)</option>
+                <option value="electrical">electrical (wall outlet / circuit)</option>
+                <option value="water">water (pipe / outlet)</option>
+                <option value="item">item</option>
+              </select>
+              <button @click="addShell()" class="py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-medium">Add to Room</button>
+            </div>
+          </div>
+        </template>
+
+        <div class="space-y-3">
+          <template x-for="area in house.areas" :key="area.area_id">
+            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-sm font-semibold text-white" x-text="area.name"></span>
+                <span class="text-[10px] font-mono text-slate-400" x-text="`area_id: ${area.area_id} · floor: ${area.floor_id}`"></span>
+              </div>
+              <div class="space-y-2" x-html="renderShellsHtml(area.shells)"></div>
+              <template x-for="ins in [areaInsights(area)]" :key="area.area_id">
+                <div class="space-y-1.5 pt-1" x-show="ins.details.length || ins.gaps.length || ins.roomLinks.length">
+                  <div class="flex flex-wrap gap-1.5" x-show="ins.details.length">
+                    <template x-for="(d, i) in ins.details" :key="i">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded border border-cyan-700/50 bg-cyan-950/30 text-cyan-200" x-text="d"></span>
+                    </template>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" x-show="ins.gaps.length">
+                    <template x-for="(g, i) in ins.gaps" :key="i">
+                      <span class="text-[10px] font-mono px-2 py-0.5 rounded border border-amber-600/50 bg-amber-950/30 text-amber-300" x-text="`Gap: ${g}`"></span>
+                    </template>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5" x-show="ins.roomLinks.length">
+                    <template x-for="(l, i) in ins.roomLinks" :key="i">
+                      <button @click="removeLink(l.a, l.b, l.type)" title="Click to remove link"
+                              class="text-[10px] font-mono px-2 py-0.5 rounded border border-[#2d3148] bg-[#0d0f18] text-slate-300 hover:border-red-500"
+                              x-text="`${l.a} ─[${l.type}]─▶ ${l.b} ✕`"></button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
       </div>
     </template>
   </div>
+  <template x-if="detailNode">
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60" @click.self="detailNode = null">
+      <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 w-[32rem] max-w-[96vw] space-y-3 shadow-xl max-h-[90vh] overflow-y-auto">
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-2 flex-shrink-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded uppercase" :class="nodeStyle(detailNode.kind).badge" x-text="detailNode.kind"></span>
+            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" :class="detailNode.source === 'auto' ? 'bg-slate-800 text-slate-300' : 'bg-indigo-950 text-indigo-300'" x-text="detailNode.source || 'manual'"></span>
+            <template x-if="detailNode.offline_since">
+              <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-900 text-amber-300">offline</span>
+            </template>
+          </div>
+          <button @click="detailNode = null" class="text-xs text-slate-400 hover:text-white">✕</button>
+        </div>
+        <!-- Name + ID -->
+        <div>
+          <div class="text-sm font-semibold text-white" x-text="detailNode.name"></div>
+          <div class="text-[11px] font-mono text-slate-400 break-all" x-text="detailNode.id"></div>
+        </div>
+        <!-- All properties -->
+        <div class="border-t border-[#2d3148] pt-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Properties</div>
+          <div class="flex flex-wrap gap-1">
+            <template x-for="p in nodeProps(detailNode)" :key="p.key">
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded"
+                    :class="p.warn ? 'bg-amber-950 text-amber-300 border border-amber-700/50' : 'bg-[#0d0f18] text-slate-300 border border-[#2d3148]'"
+                    x-text="`${p.key}: ${p.val}`"></span>
+            </template>
+            <span x-show="!nodeProps(detailNode).length" class="text-[10px] text-slate-500">No extra properties</span>
+          </div>
+        </div>
+        <!-- Connected Edges -->
+        <div class="border-t border-[#2d3148] pt-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Connected Edges</div>
+          <div class="space-y-0.5 max-h-28 overflow-y-auto">
+            <template x-for="(e, i) in (synthesis.edges || []).filter(x => x.a === detailNode.id || x.b === detailNode.id)" :key="i">
+              <div class="text-[10px] font-mono text-slate-300 break-all" x-text="`${e.a} ─[${e.type}]─▶ ${e.b}`"></div>
+            </template>
+            <span x-show="!(synthesis.edges || []).some(x => x.a === detailNode.id || x.b === detailNode.id)" class="text-[10px] text-slate-500">No edges</span>
+          </div>
+        </div>
+        <!-- Spatial / 3D Ordinality -->
+        <div class="border-t border-[#2d3148] pt-2 space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Spatial &amp; 3D Ordinality</div>
+          <!-- Floor selector for structure nodes -->
+          <template x-if="['room','furniture','floor','surface','device','workstation','iot'].includes(detailNode.kind) || detailNode.id.startsWith('area:')">
+            <div class="flex items-center gap-2 text-xs">
+              <label class="text-slate-400 flex-shrink-0">Floor</label>
+              <select x-model="spatialEdit.floor_id" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2 py-1 text-slate-200 text-xs flex-1">
+                <option value="">— unset —</option>
+                <template x-for="f in (house.floors || [])" :key="f.floor_id">
+                  <option :value="f.floor_id" x-text="`${f.name} (level ${f.level})`"></option>
+                </template>
+              </select>
+            </div>
+          </template>
+          <!-- Site boundary for location -->
+          <template x-if="detailNode.kind === 'location'">
+            <div class="space-y-1 text-xs">
+              <label class="text-slate-400">Site boundary [[lat,lng],…] — property outline in WGS84</label>
+              <textarea x-model="spatialEdit.site_boundary_text" rows="3"
+                        placeholder='e.g. [[51.5,-0.1],[51.5,-0.09],[51.49,-0.09],[51.49,-0.1]]'
+                        class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2 py-1.5 text-[11px] font-mono text-slate-200 resize-y"></textarea>
+            </div>
+          </template>
+          <!-- Building footprint + floors -->
+          <template x-if="detailNode.kind === 'building'">
+            <div class="space-y-2 text-xs">
+              <div>
+                <label class="text-slate-400">Building footprint [[lat,lng],…] — outline on site plan</label>
+                <textarea x-model="spatialEdit.footprint_text" rows="3"
+                          placeholder='e.g. [[51.4998,-0.0995],[51.4998,-0.0988],…]'
+                          class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2 py-1.5 text-[11px] font-mono text-slate-200 resize-y mt-1"></textarea>
+              </div>
+              <div class="text-slate-400">Floors defined on building:</div>
+              <div class="flex flex-wrap gap-1">
+                <template x-for="f in (house.floors || [])" :key="f.floor_id">
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0d0f18] border border-[#2d3148] text-slate-300" x-text="`${f.name} · level ${f.level}`"></span>
+                </template>
+              </div>
+            </div>
+          </template>
+          <!-- Room/node floor polygon -->
+          <template x-if="!['location','building'].includes(detailNode.kind)">
+            <div class="space-y-1 text-xs">
+              <label class="text-slate-400">Floor-plan polygon [{x,y},…] — metres from room origin, x=east y=south</label>
+              <textarea x-model="spatialEdit.polygon_text" rows="3"
+                        placeholder='e.g. [{"x":0,"y":0},{"x":4.5,"y":0},{"x":4.5,"y":3.2},{"x":0,"y":3.2}]'
+                        class="w-full bg-[#0d0f18] border border-[#2d3148] rounded px-2 py-1.5 text-[11px] font-mono text-slate-200 resize-y"></textarea>
+              <template x-if="spatialData(detailNode.id).auto_corners">
+                <div class="flex flex-wrap gap-1 pt-0.5">
+                  <template x-for="[dir, coord] in Object.entries(spatialData(detailNode.id).auto_corners || {})" :key="dir">
+                    <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-[#2d3148]"
+                          x-text="`${dir.toUpperCase()}: ${coord}`"></span>
+                  </template>
+                </div>
+              </template>
+            </div>
+          </template>
+          <button @click="saveSpatial(detailNode.id)" :disabled="spatialEdit.saving"
+                  class="w-full py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-xs text-white font-medium"
+                  x-text="spatialEdit.saving ? 'Saving…' : 'Save Spatial'"></button>
+        </div>
+        <!-- Footer actions -->
+        <div class="flex justify-between gap-2 pt-1 border-t border-[#2d3148] flex-shrink-0">
+          <button @click="renameNodePrompt(detailNode); detailNode = null" class="px-3 py-1 rounded-lg border border-[#2d3148] bg-[#0d0f18] text-xs text-slate-200 hover:border-indigo-500">✎ Rename</button>
+          <button @click="detailNode = null" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs text-white">Close</button>
+        </div>
+      </div>
+    </div>
+  </template>
 </body>
 </html>

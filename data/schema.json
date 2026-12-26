@@ -1,0 +1,1065 @@
+{
+  "updated_at": "2026-12-25T02:19:29.030075+00:00",
+  "types": {
+    "location": {
+      "qid": "Q2221906",
+      "label": "Geographic location",
+      "domain": "structure",
+      "bfo": "BFO:0000029",
+      "note": "site \u2014 a spatial region that can be occupied"
+    },
+    "building": {
+      "qid": "Q41176",
+      "label": "Building",
+      "domain": "structure",
+      "bfo": "BFO:0000040",
+      "note": "material entity containing rooms"
+    },
+    "room": {
+      "qid": "Q180516",
+      "label": "Room",
+      "domain": "structure",
+      "bfo": "BFO:0000029",
+      "note": "site \u2014 bounded space occupied by furniture/devices"
+    },
+    "boundary": {
+      "qid": "Q4917288",
+      "label": "Material boundary (floor/ceiling/surface)",
+      "domain": "structure",
+      "bfo": "BFO:0000140",
+      "note": "mereological part \u2014 constitutive surface that bounds a site"
+    },
+    "wall": {
+      "qid": "Q35702",
+      "label": "Wall",
+      "domain": "structure",
+      "bfo": "BFO:0000140",
+      "note": "vertical material boundary \u2014 part of room or building"
+    },
+    "furniture": {
+      "qid": "Q14745",
+      "label": "Furniture",
+      "domain": "product",
+      "bfo": "BFO:0000040",
+      "note": "independent material entity \u2014 located_in room, not part_of it"
+    },
+    "floor": {
+      "qid": "Q217164",
+      "label": "Floor zone",
+      "domain": "structure",
+      "bfo": "BFO:0000006",
+      "note": "spatial zone at base of room"
+    },
+    "surface": {
+      "qid": "Q484298",
+      "label": "Surface",
+      "domain": "structure",
+      "bfo": "BFO:0000140"
+    },
+    "container": {
+      "qid": "Q987767",
+      "label": "Container",
+      "domain": "product",
+      "bfo": "BFO:0000040"
+    },
+    "object": {
+      "qid": "Q488383",
+      "label": "Physical object",
+      "domain": "product",
+      "bfo": "BFO:0000040"
+    },
+    "item": {
+      "qid": "Q488383",
+      "label": "Physical item",
+      "domain": "product",
+      "bfo": "BFO:0000040"
+    },
+    "device": {
+      "qid": "Q68",
+      "label": "Computer / device",
+      "domain": "product",
+      "bfo": "BFO:0000040"
+    },
+    "router": {
+      "qid": "Q5318",
+      "label": "Router",
+      "domain": "network",
+      "bfo": "BFO:0000040"
+    },
+    "network": {
+      "qid": "Q1301371",
+      "label": "Computer network",
+      "domain": "network",
+      "bfo": "BFO:0000029"
+    },
+    "workstation": {
+      "qid": "Q192521",
+      "label": "Workstation",
+      "domain": "network",
+      "bfo": "BFO:0000040"
+    },
+    "iot": {
+      "qid": "Q193040",
+      "label": "Embedded / IoT system",
+      "domain": "network",
+      "bfo": "BFO:0000040"
+    },
+    "lan_device": {
+      "qid": "Q68",
+      "label": "LAN device",
+      "domain": "network",
+      "bfo": "BFO:0000040"
+    },
+    "hypervisor": {
+      "qid": "Q1074299",
+      "label": "Hypervisor",
+      "domain": "compute",
+      "bfo": "BFO:0000040"
+    },
+    "os": {
+      "qid": "Q9135",
+      "label": "Operating system",
+      "domain": "compute",
+      "bfo": "BFO:0000031"
+    },
+    "vm": {
+      "qid": "Q192724",
+      "label": "Virtual machine",
+      "domain": "compute",
+      "bfo": "BFO:0000040"
+    },
+    "lxc": {
+      "qid": "Q17008074",
+      "label": "OS-level container (LXC)",
+      "domain": "compute",
+      "bfo": "BFO:0000040"
+    },
+    "podman": {
+      "qid": "Q17008074",
+      "label": "Container runtime (Podman)",
+      "domain": "compute",
+      "bfo": "BFO:0000040"
+    },
+    "docker": {
+      "qid": "Q17008074",
+      "label": "Container runtime (Docker)",
+      "domain": "compute",
+      "bfo": "BFO:0000040"
+    },
+    "app": {
+      "qid": "Q166142",
+      "label": "Application software",
+      "domain": "compute",
+      "bfo": "BFO:0000031"
+    },
+    "electrical": {
+      "qid": "Q189210",
+      "label": "Electrical wiring / circuit",
+      "domain": "electrical",
+      "bfo": "BFO:0000040"
+    },
+    "water": {
+      "qid": "Q159719",
+      "label": "Plumbing / water system",
+      "domain": "water",
+      "bfo": "BFO:0000040"
+    }
+  },
+  "edges": {
+    "P361": {
+      "label": "part of",
+      "domain": "structure",
+      "direction": "incoming",
+      "bfo": "BFO:0000050",
+      "note": "mereological \u2014 child IS a constitutive part of parent"
+    },
+    "P527": {
+      "label": "has part",
+      "domain": "structure",
+      "direction": "outgoing",
+      "bfo": "BFO:0000051",
+      "note": "inverse of P361 \u2014 parent structurally contains child"
+    },
+    "P276": {
+      "label": "located in",
+      "domain": "structure",
+      "direction": "incoming",
+      "bfo": "RO:0001025",
+      "note": "spatial occupancy \u2014 child occupies the site of parent"
+    },
+    "P2789": {
+      "label": "connects with",
+      "domain": "network",
+      "direction": "both",
+      "bfo": "RO:0002220",
+      "note": "physical adjacency or support"
+    },
+    "P2283": {
+      "label": "powered by / uses",
+      "domain": "electrical",
+      "direction": "incoming",
+      "bfo": "RO:0000053",
+      "note": "utility dependency \u2014 child depends on parent for supply"
+    }
+  },
+  "containment": {
+    "boundary": [
+      "building",
+      "furniture",
+      "room"
+    ],
+    "wall": [
+      "building",
+      "room"
+    ],
+    "floor": [
+      "building",
+      "room"
+    ],
+    "surface": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "furniture": [
+      "boundary",
+      "container",
+      "floor",
+      "room",
+      "surface"
+    ],
+    "container": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "object": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "item": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "electrical": [
+      "boundary",
+      "building",
+      "electrical",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "water": [
+      "boundary",
+      "building",
+      "floor",
+      "furniture",
+      "room",
+      "surface",
+      "wall",
+      "water"
+    ],
+    "network": [
+      "boundary",
+      "building",
+      "device",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "router",
+      "surface",
+      "wall"
+    ],
+    "router": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "device": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "workstation": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "iot": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "lan_device": [
+      "boundary",
+      "container",
+      "floor",
+      "furniture",
+      "network",
+      "room",
+      "surface",
+      "wall"
+    ],
+    "hypervisor": [
+      "device",
+      "iot",
+      "lan_device",
+      "os",
+      "workstation"
+    ],
+    "os": [
+      "device",
+      "hypervisor",
+      "iot",
+      "lan_device",
+      "lxc",
+      "vm",
+      "workstation"
+    ],
+    "vm": [
+      "device",
+      "hypervisor",
+      "os",
+      "workstation"
+    ],
+    "lxc": [
+      "device",
+      "hypervisor",
+      "os",
+      "workstation"
+    ],
+    "podman": [
+      "device",
+      "lxc",
+      "os",
+      "vm",
+      "workstation"
+    ],
+    "docker": [
+      "device",
+      "lxc",
+      "os",
+      "vm",
+      "workstation"
+    ],
+    "app": [
+      "device",
+      "docker",
+      "hypervisor",
+      "iot",
+      "lan_device",
+      "lxc",
+      "os",
+      "podman",
+      "vm",
+      "workstation"
+    ]
+  },
+  "edge_rules": {
+    "boundary": {
+      "P276": [],
+      "P361": [
+        "building",
+        "furniture",
+        "room"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "wall": {
+      "P276": [],
+      "P361": [
+        "building",
+        "room"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "floor": {
+      "P276": [],
+      "P361": [
+        "building",
+        "room"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [],
+      "P527": [
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "surface": {
+      "P276": [],
+      "P361": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "furniture": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "room",
+        "surface"
+      ],
+      "P361": [],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "boundary",
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "container": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "surface",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "object": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [],
+      "P2789": [],
+      "P2283": [],
+      "P527": []
+    },
+    "item": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [],
+      "P2789": [],
+      "P2283": [],
+      "P527": []
+    },
+    "electrical": {
+      "P276": [],
+      "P361": [
+        "boundary",
+        "building",
+        "electrical",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "electrical"
+      ]
+    },
+    "water": {
+      "P276": [],
+      "P361": [
+        "boundary",
+        "building",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall",
+        "water"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [],
+      "P527": [
+        "water"
+      ]
+    },
+    "network": {
+      "P276": [
+        "boundary",
+        "building",
+        "device",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "router",
+        "surface",
+        "wall"
+      ],
+      "P361": [
+        "boundary",
+        "building",
+        "device",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "router",
+        "surface",
+        "wall"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    },
+    "router": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "network"
+      ]
+    },
+    "device": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "network",
+        "hypervisor",
+        "os",
+        "vm",
+        "lxc",
+        "podman",
+        "docker",
+        "app"
+      ]
+    },
+    "workstation": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "hypervisor",
+        "os",
+        "vm",
+        "lxc",
+        "podman",
+        "docker",
+        "app"
+      ]
+    },
+    "iot": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [
+        "network",
+        "router",
+        "device",
+        "workstation",
+        "iot",
+        "water",
+        "boundary",
+        "wall",
+        "floor"
+      ],
+      "P2283": [
+        "electrical",
+        "boundary",
+        "wall"
+      ],
+      "P527": [
+        "hypervisor",
+        "os",
+        "app"
+      ]
+    },
+    "lan_device": {
+      "P276": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P361": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "network",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "hypervisor",
+        "os",
+        "app"
+      ]
+    },
+    "hypervisor": {
+      "P276": [],
+      "P361": [
+        "device",
+        "iot",
+        "lan_device",
+        "os",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "os",
+        "vm",
+        "lxc",
+        "app"
+      ]
+    },
+    "os": {
+      "P276": [],
+      "P361": [
+        "device",
+        "hypervisor",
+        "iot",
+        "lan_device",
+        "lxc",
+        "vm",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "hypervisor",
+        "vm",
+        "lxc",
+        "podman",
+        "docker",
+        "app"
+      ]
+    },
+    "vm": {
+      "P276": [],
+      "P361": [
+        "device",
+        "hypervisor",
+        "os",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "os",
+        "podman",
+        "docker",
+        "app"
+      ]
+    },
+    "lxc": {
+      "P276": [],
+      "P361": [
+        "device",
+        "hypervisor",
+        "os",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "os",
+        "podman",
+        "docker",
+        "app"
+      ]
+    },
+    "podman": {
+      "P276": [],
+      "P361": [
+        "device",
+        "lxc",
+        "os",
+        "vm",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "app"
+      ]
+    },
+    "docker": {
+      "P276": [],
+      "P361": [
+        "device",
+        "lxc",
+        "os",
+        "vm",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "app"
+      ]
+    },
+    "app": {
+      "P276": [],
+      "P361": [
+        "device",
+        "docker",
+        "hypervisor",
+        "iot",
+        "lan_device",
+        "lxc",
+        "os",
+        "podman",
+        "vm",
+        "workstation"
+      ],
+      "P2789": [],
+      "P2283": [],
+      "P527": []
+    },
+    "building": {
+      "P276": [],
+      "P361": [],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "boundary",
+        "wall",
+        "floor",
+        "electrical",
+        "water",
+        "network"
+      ]
+    },
+    "room": {
+      "P276": [],
+      "P361": [],
+      "P2789": [],
+      "P2283": [],
+      "P527": [
+        "boundary",
+        "wall",
+        "floor",
+        "surface",
+        "electrical",
+        "water",
+        "network",
+        "device",
+        "workstation",
+        "iot",
+        "lan_device"
+      ]
+    }
+  },
+  "utility_edges": [
+    "P2283",
+    "P2789",
+    "P276",
+    "P361",
+    "P527"
+  ]
+}
