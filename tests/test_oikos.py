@@ -11,11 +11,83 @@ from unittest.mock import patch
 BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
+import ontology  # noqa: E402
 import prober  # noqa: E402
+import reference_inventory as refs  # noqa: E402
 import store  # noqa: E402
 
 
+class OntologyTests(unittest.TestCase):
+    def test_first_equal_sharpest_drop_and_family_representative(self):
+        data = ontology.histogram([
+            {"id": "P4", "label": "sitting on", "count": 1},
+            {"id": "P1", "label": "above", "count": 11},
+            {"id": "P2", "label": "supported by", "count": 6},
+        ])
+        self.assertEqual(data["cut"], 1)
+        self.assertEqual(data["groups"][1]["representative"]["id"], "P2")
+        self.assertIsNone(ontology.histogram([])["cut"])
+
+    def test_assigned_terms_promote_the_highest_count_without_mutating_ids(self):
+        data = {"rows": [{"id": "P1", "label": "above", "count": 9},
+                         {"id": "P2", "label": "sitting on", "count": 3}]}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ontology, "CACHE", Path(tmp) / "evidence.json"):
+            store.save_json(ontology.CACHE, {"Q1:properties": data})
+            ontology.assign_group("Q1", "properties", "P1", "Vertical placement")
+            result = ontology.assign_group("Q1", "properties", "P2", "Vertical placement")
+            self.assertEqual(result["groups"][0]["representative"]["id"], "P1")
+            self.assertEqual([r["id"] for r in result["groups"][0]["members"]], ["P1", "P2"])
+            result = ontology.assign_group("Q1", "properties", "P1", "")
+            self.assertEqual(result["groups"][0]["representative"]["id"], "P2")
+
+    def test_map_requirements_distinguish_storey_floor_surface_and_bearing(self):
+        house = {"building": {"latitude": 0, "longitude": 0, "shape": "spherical"},
+                 "floors": [{"floor_id": "ground"}],
+                 "areas": [{"name": "Office", "area_id": "office", "floor_id": "ground"}]}
+        self.assertEqual([gap["field"] for gap in ontology.map_requirements(house)], ["floor_surface"])
+        house["areas"][0]["shells"] = [{"id": "office-floor-sfc"}]
+        self.assertFalse(ontology.map_requirements(house))
+        house["building"].update(shape="oriented", latitude=91)
+        self.assertEqual([gap["field"] for gap in ontology.map_requirements(house)], ["coordinate", "bearing"])
+
+    def test_query_uses_valid_seed_and_bounded_coverage(self):
+        with self.assertRaises(ValueError):
+            ontology.sparql('Q1 }', 'neighbors')
+        query = ontology.sparql('Q1', 'properties', ['Q2', 'bad'])
+        self.assertIn('VALUES ?subject { wd:Q1 wd:Q2 }', query)
+        self.assertIn('LIMIT 100', query)
+
+
 class StoreTests(unittest.TestCase):
+    def test_house_progress_counts_saved_geometry_and_required_room_slot(self):
+        floor = {"floor_id": "ground", "plan": {"outline": [1], "shapes": {"area:entry": [1]}, "entrance": {"edge": 0, "offset": 0}}}
+        area = {"area_id": "entry", "floor_id": "ground", "shells": [{"id": "desk"}]}
+        house = {"floors": [floor], "areas": [area], "building": {"main_entrance": {"area_id": "entry"}}}
+        self.assertEqual(store.house_plan_progress(house), (2, 3))
+        store.ensure_room_floor_slot(area)
+        self.assertEqual(store.house_plan_progress(house), (3, 3))
+
+    def test_failed_atomic_replace_preserves_existing_snapshot(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "scans.json"
+            store.save_json(path, {"tree": [{"id": "previous"}]})
+            before = path.read_bytes()
+            with patch.object(store.os, "replace", side_effect=OSError("replace failed")):
+                with self.assertRaises(OSError):
+                    store.save_json(path, {"tree": []})
+            self.assertEqual(path.read_bytes(), before)
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_schema_replaces_stale_builtin_seeds_without_overwriting_custom_qids(self) -> None:
+        saved = {"types": {"wall": {"qid": "Q35702", "label": "My walls"},
+                           "lxc": {"qid": "Q17008074"}, "electrical": {"qid": "Q5357754"}}}
+        with patch.object(store, "load_json", return_value=saved):
+            types = store.schema_rules()["types"]
+        self.assertEqual(types["wall"]["qid"], "Q42948")
+        self.assertEqual(types["wall"]["label"], "My walls")
+        self.assertEqual(types["lxc"]["qid"], "")
+        self.assertEqual(types["electrical"]["qid"], "Q5357754")
+
     def test_load_json_does_not_mutate_default_and_leaves_no_tmp(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "access.json"
@@ -40,11 +112,162 @@ class StoreTests(unittest.TestCase):
         syn = {"updated_at": "t4", "nodes": [{"id": "house-root"}], "edges": [{"type": "contains"}], "ha_export": {"areas": []}}
         hou = {"updated_at": "t5", "areas": [{"area_id": "a1", "shells": [{"id": "s1"}]}, {"area_id": "a2", "shells": []}]}
         with patch.object(store, "load_json", side_effect=[acc, dae, scn, syn, hou]):
-            steps = {s["key"]: s["pct"] for s in store.progress()["steps"]}
-        self.assertEqual(steps, {"access": 100, "daemons": 25, "scans": 50, "synthesize": 100, "dag": 50, "house": 50})
+            result = store.progress()["steps"]
+        self.assertEqual([step["key"] for step in result], ["house", "access", "daemons", "scans", "synthesize", "dag"])
+        steps = {s["key"]: s["pct"] for s in result}
+        self.assertEqual(steps, {"access": 100, "daemons": 25, "scans": 50, "synthesize": 100, "dag": 50, "house": 0})
+
+
+class ReferenceTests(unittest.TestCase):
+    def test_scanopy_paginates_and_only_keeps_explicit_fields(self) -> None:
+        pages = [
+            {"success": True, "data": [{"id": "1", "name": "one", "private_field": "drop"}],
+             "meta": {"pagination": {"has_more": True}}},
+            {"success": True, "data": [{"id": "2", "name": "two"}],
+             "meta": {"pagination": {"has_more": False}}},
+        ]
+        with patch.object(refs, "_fetch", side_effect=pages) as fetch:
+            result = refs._collection("https://example.test", "/api/v1/hosts", ("id", "name"), "Bearer example", True)
+        self.assertEqual(result, {"count": 2, "items": [{"id": "1", "name": "one"}, {"id": "2", "name": "two"}], "truncated": False})
+        self.assertTrue(fetch.call_args.args[0].endswith("offset=1"))
+
+    def test_netbox_uses_fixed_origin_and_preserves_snapshot_on_failure(self) -> None:
+        previous = {"collections": {"devices": {"count": 1}}, "captured_at": "earlier"}
+        with patch.dict(refs.os.environ, {"OIKOS_NETBOX_TOKEN": "example"}):
+            with patch.object(refs, "_fetch", side_effect=[
+                {"results": [{"id": 1}], "next": "https://untrusted.test"}, TimeoutError(),
+            ]) as fetch:
+                result = refs._read_feed(refs.FEEDS[1], previous)
+            self.assertEqual(result["state"], "unavailable")
+            self.assertTrue(result["stale"])
+            self.assertEqual(result["collections"], previous["collections"])
+            self.assertEqual(result["captured_at"], "earlier")
+            self.assertEqual(fetch.call_args.args, ("https://netbox.stuartjatkinson.co.uk/api/dcim/devices/?limit=100&offset=1", "Token example"))
+
+    def test_reference_transport_outage_keeps_both_saved_feeds_and_timestamp(self) -> None:
+        prior = [
+            {"name": name, "state": "read", "captured_at": "2026-01-01T00:00:00Z", "collections": {"sample": {"count": 2}}}
+            for name in ("Scanopy", "NetBox")
+        ]
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "scan_references.json"
+            saved = {"sources": prior}
+            store.save_json(path, saved)
+            with patch.object(store, "REFERENCES_FILE", path), patch.object(refs, "FEEDS", refs.FEEDS[:2]), \
+                 patch.dict(refs.os.environ, {"OIKOS_SCANOPY_TOKEN": "example", "OIKOS_NETBOX_TOKEN": "example"}), \
+                 patch.object(refs, "_fetch", side_effect=ConnectionResetError()), \
+                 patch.object(refs, "build_schema_overlay", return_value=[]):
+                refs.refresh()
+                snapshot = refs.snapshot()
+        self.assertEqual(snapshot["updated_at"], saved["updated_at"])
+        for source, old in zip(snapshot["sources"], prior, strict=True):
+            self.assertEqual(source["state"], "unavailable")
+            self.assertTrue(source["stale"])
+            self.assertEqual(source["captured_at"], old["captured_at"])
+            self.assertEqual(source["collections"], old["collections"])
+
+    def test_netbox_keeps_typed_ip_assignments_and_only_interface_owner_ids(self) -> None:
+        pages = {
+            "/api/dcim/interfaces/": [{"id": 7, "name": "eth0", "device": {"id": 11, "private": "drop"}}],
+            "/api/virtualization/interfaces/": [{"id": 7, "name": "eth0", "virtual_machine": {"id": 12, "private": "drop"}}],
+            "/api/ipam/ip-addresses/": [
+                {"id": 1, "address": "192.0.2.1/24", "assigned_object_type": "dcim.interface", "assigned_object_id": 7, "assigned_object": {"private": "drop"}},
+                {"id": 2, "address": "192.0.2.2/24", "assigned_object_type": "virtualization.vminterface", "assigned_object_id": 7},
+                {"id": 3, "address": "192.0.2.3/24", "assigned_object_type": None, "assigned_object_id": None},
+            ],
+        }
+
+        def fetch(url, auth):
+            path = url.removeprefix(refs.FEEDS[1][1]).split("?", 1)[0]
+            return {"results": pages.get(path, []), "next": None}
+
+        with patch.dict(refs.os.environ, {"OIKOS_NETBOX_TOKEN": "example"}), patch.object(refs, "_fetch", side_effect=fetch):
+            source = refs._read_feed(refs.FEEDS[1], {})
+        self.assertEqual(source["state"], "read")
+        cols = source["collections"]
+        self.assertEqual(cols["device interfaces"]["items"], [{"id": 7, "name": "eth0", "device_id": 11}])
+        self.assertEqual(cols["VM interfaces"]["items"], [{"id": 7, "name": "eth0", "virtual_machine_id": 12}])
+        ips = cols["IP addresses"]["items"]
+        self.assertEqual([(ip["assigned_object_type"], ip["assigned_object_id"]) for ip in ips], [
+            ("dcim.interface", 7), ("virtualization.vminterface", 7), (None, None),
+        ])
+        self.assertNotIn("assigned_object", ips[0])
+        with patch.object(refs, "_count_oikos_layers", return_value=dict.fromkeys(("physical", "network", "hosts", "runtimes", "guests", "apps"), 0)):
+            self.assertEqual(refs.build_schema_overlay([source])[1]["NetBox"]["count"], 5)
+
+    def test_missing_token_does_not_call_api(self) -> None:
+        with patch.dict(refs.os.environ, {}, clear=True), patch.object(refs, "_fetch") as fetch:
+            result = refs._read_feed(refs.FEEDS[0], {})
+        self.assertEqual(result["state"], "not configured")
+        fetch.assert_not_called()
+
+    def test_stratum_homelable_librenms_project_safe_fields_and_overlay_schema(self) -> None:
+        stratum_tree = {"nodes": [{"name": "pve-1", "vms": [{"id": "v1", "name": "netbox", "kind": "lxc", "proxmox_vmid": 1201, "secret": "drop"}]}]}
+        lnms_devs = {"status": "ok", "devices": [{"device_id": 1, "hostname": "192.168.88.3", "sysName": "pve-sja-nas", "os": "proxmox", "community": "drop-secret", "authpass": "drop"}]}
+        hl_nodes = [{"id": "n1", "label": "Router", "ip": "192.168.88.1", "type": "router", "notes": "drop"}]
+
+        with patch.object(refs, "_fetch", return_value=stratum_tree):
+            st = refs._collection("https://stratum.test", "/api/tree", ("id", "name", "kind", "proxmox_vmid"), "Bearer tok", "Stratum")
+        self.assertEqual(st["count"], 1)
+        self.assertNotIn("secret", st["items"][0])
+
+        with patch.object(refs, "_fetch", return_value=lnms_devs):
+            ln = refs._collection("https://lnms.test", "/api/v0/devices", ("device_id", "hostname", "sysName", "os"), "tok", "LibreNMS")
+        self.assertEqual(ln["items"][0]["name"], "pve-sja-nas")
+        self.assertNotIn("community", ln["items"][0])
+        self.assertNotIn("authpass", ln["items"][0])
+
+        with patch.object(refs, "_fetch", return_value=hl_nodes):
+            hl = refs._collection("https://hl.test", "/api/v1/nodes", ("id", "label", "ip", "type"), "svc", "Homelable")
+        self.assertEqual(hl["items"][0]["name"], "Router")
+        self.assertNotIn("notes", hl["items"][0])
+
+        house = {"floors": [{"floor_id": "g"}], "areas": [{"area_id": "office", "shells": [{"id": "d1", "kind": "furniture", "children": []}]}]}
+        scans = {"tree": [{"id": "pve-1", "kind": "device", "children": [{"id": "hv", "kind": "hypervisor", "children": [{"id": "ct1", "kind": "lxc", "children": [{"id": "a1", "kind": "app", "children": []}]}]}]}], "egress": [{"host": "x.test"}]}
+        acc = {"devices": [{"id": "pve-1"}]}
+        sources = [
+            {"name": "Scanopy", "collections": {"hosts": {"count": 81}, "services": {"count": 116}}},
+            {"name": "Stratum", "collections": {"nodes": {"count": 2}, "guests": {"count": 66}}},
+            {"name": "LibreNMS", "collections": {"SNMP devices": {"count": 3}, "interfaces & bridges": {"count": 134}}},
+        ]
+        with patch.object(refs.store, "load_json", side_effect=[house, scans, acc]):
+            overlay = refs.build_schema_overlay(sources)
+        self.assertEqual(len(overlay), 6)
+        by_layer = {r["layer"]: r for r in overlay}
+        self.assertEqual(by_layer["L8–L9 · Bare-Metal Hosts, Routers & LAN"]["Scanopy"]["count"], 81)
+        self.assertEqual(by_layer["L11 · Guests (VMs, LXCs & OCI Containers)"]["Stratum"]["count"], 66)
+        self.assertEqual(by_layer["L7 · Network, Subnets, Ports & Egress"]["LibreNMS"]["count"], 134)
 
 
 class ProberTests(unittest.TestCase):
+    def test_home_assistant_outage_keeps_last_good_access_and_daemon_evidence(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            access = Path(tmpdir) / "access.json"
+            daemons = Path(tmpdir) / "daemons.json"
+            store.save_json(access, {"devices": [{"id": "ha", "name": "Home Assistant", "kind": "home_assistant",
+                                                 "ip": "192.0.2.10", "port": 8123, "method": "http"}]})
+            with patch.multiple(store, ACCESS_FILE=access, DAEMONS_FILE=daemons), \
+                 patch.object(prober, "_tcp_open", side_effect=[True, True, False, False, True, True]):
+                good_access = prober.check_access()
+                good_daemons = prober.evaluate_daemons()
+                # Prepare checks Home Assistant independently of cached Connect reachability.
+                stale_daemons = prober.evaluate_daemons()
+                stale_access = prober.check_access()
+                fresh_access = prober.check_access()
+                fresh_daemons = prober.evaluate_daemons()
+        good, stale = good_access["devices"][0], stale_access["devices"][0]
+        self.assertFalse(stale["reachable"])
+        self.assertTrue(stale["stale"])
+        self.assertEqual((stale["detail"], stale["captured_at"]), (good["detail"], good["captured_at"]))
+        self.assertEqual(stale_access["updated_at"], good_access["updated_at"])
+        good, stale = good_daemons["items"][0], stale_daemons["items"][0]
+        self.assertEqual(stale["status"], "offline")
+        self.assertTrue(stale["stale"])
+        self.assertEqual((stale["detected"], stale["captured_at"]), (good["detected"], good["captured_at"]))
+        self.assertEqual(stale_daemons["updated_at"], good_daemons["updated_at"])
+        self.assertFalse(fresh_access["devices"][0]["stale"])
+        self.assertFalse(fresh_daemons["items"][0]["stale"])
+
     def test_parse_ct_runtimes_combined_sections(self) -> None:
         raw = "\n".join([
             "__PODMAN__",
@@ -121,6 +344,82 @@ class ProberTests(unittest.TestCase):
 
 
 class MainMoveTests(unittest.TestCase):
+    def test_delete_room_clears_its_plan_and_releases_dependent_rooms(self) -> None:
+        import main
+
+        plan = {"shapes": {"chair": [1], "side-table": [2]}, "free_corners": {"chair": [0]},
+                "entrance": {"edge": 0, "offset": .5}, "remainder_room": "area:hall",
+                "partitions": [{"room_id": "area:entry", "host": "outline"},
+                               {"room_id": "area:annex", "host": "area:entry"}]}
+        house = {"building": {"main_entrance": {"area_id": "entry"}},
+                 "floors": [{"floor_id": "ground", "plan": plan}],
+                 "areas": [{"area_id": "entry", "shells": [{"id": "chair"}]},
+                           {"area_id": "annex", "shells": [{"id": "side-table"}]}, {"area_id": "hall"}]}
+        with patch.object(store, "load_json", return_value=house), patch.object(store, "save_json") as save, \
+             patch.object(main.prober, "synthesize", return_value={"nodes": []}):
+            main.delete_house_node("area:entry")
+        save.assert_called_once_with(store.HOUSE_FILE, house)
+        self.assertEqual([area["area_id"] for area in house["areas"]], ["annex", "hall"])
+        self.assertEqual(plan["shapes"], {"side-table": [2]})
+        self.assertEqual(plan["free_corners"], {})
+        self.assertEqual(plan["partitions"], [])
+        self.assertIsNone(plan["remainder_room"])
+        self.assertNotIn("entrance", plan)
+        self.assertNotIn("main_entrance", house["building"])
+
+    def test_floor_plan_persists_one_chord_for_both_rooms(self) -> None:
+        import main
+
+        house = {"floors": [{"floor_id": "ground"}], "areas": [
+            {"area_id": name, "floor_id": "ground"} for name in ("right", "left")
+        ]}
+        rect = [{"x": x, "y": y} for x, y in ((0, 0), (200, 0), (200, 150), (0, 150))]
+        wall = {"room_id": "area:right", "host": "outline", "axis": "x", "at": 120, "side": "high"}
+        with patch.object(store, "load_json", return_value=house), patch.object(store, "save_json") as save:
+            bad = main.FloorPlanUpdate(outline=rect, partitions=[{**wall, "at": 250}], remainder_room="area:left")
+            with self.assertRaises(main.HTTPException):
+                main.save_floor_plan("ground", bad)
+            save.assert_not_called()
+            plan = main.FloorPlanUpdate(outline=rect, partitions=[wall], remainder_room="area:left")
+            main.save_floor_plan("ground", plan)
+            save.assert_called_once_with(store.HOUSE_FILE, house)
+        right, left = main._split_plan_region([(p.x, p.y) for p in plan.outline], plan.partitions[0])
+        self.assertEqual(set(right) & set(left), {(120, 0), (120, 150)})
+        self.assertEqual(house["floors"][0]["plan"]["shapes"], {})
+        self.assertEqual(len(house["floors"][0]["plan"]["partitions"]), 1)
+
+    def test_floor_plan_keeps_geometry_on_its_storey_and_door_on_entrance_storey(self) -> None:
+        import main
+
+        house = {"building": {"main_entrance": {"area_id": "front"}},
+                 "floors": [{"floor_id": "lower"}, {"floor_id": "entry"}],
+                 "areas": [{"area_id": "front", "floor_id": "entry", "shells": [{"id": "desk"}]}]}
+        rect = [{"x": 0, "y": 0}, {"x": 200, "y": 0}, {"x": 200, "y": 150}, {"x": 0, "y": 150}]
+        plan = main.FloorPlanUpdate(outline=rect, shapes={"area:front": rect, "desk": rect}, entrance={"edge": 2, "offset": .25}, free_corners={"outline": [1], "desk": [2]})
+        with patch.object(store, "load_json", return_value=house), patch.object(store, "save_json") as save:
+            for rejected in (plan, main.FloorPlanUpdate(outline=rect, entrance={"edge": 0, "offset": .5})):
+                with self.assertRaises(main.HTTPException):
+                    main.save_floor_plan("lower", rejected)
+            with self.assertRaises(main.HTTPException):
+                main.save_floor_plan("entry", main.FloorPlanUpdate(outline=rect, free_corners={"outline": [4]}))
+            save.assert_not_called()
+            main.save_floor_plan("entry", plan)
+            save.assert_called_once_with(store.HOUSE_FILE, house)
+        self.assertNotIn("plan", house["floors"][0])
+        self.assertEqual(house["floors"][1]["plan"], plan.model_dump())
+
+    def test_main_entrance_requires_an_existing_room_and_does_not_infer_geometry(self) -> None:
+        import main
+
+        house = {"building": {"id": "home"}, "areas": [{"area_id": "living_room"}]}
+        with patch.object(store, "load_json", return_value=house), patch.object(store, "save_json") as save:
+            with self.assertRaises(main.HTTPException):
+                main.set_main_entrance(main.MainEntrance(area_id="missing", label="Front door"))
+            save.assert_not_called()
+            main.set_main_entrance(main.MainEntrance(area_id="living_room", label=" Front door "))
+            save.assert_called_once_with(store.HOUSE_FILE, house)
+        self.assertEqual(house["building"], {"id": "home", "main_entrance": {"area_id": "living_room", "label": "Front door"}})
+
     def test_move_house_shell_moves_device_to_room_slot(self) -> None:
         import main
 
@@ -270,6 +569,23 @@ class MainMoveTests(unittest.TestCase):
              patch.object(prober.s, "save_json"):
             room_res = main.add_house_room(main.RoomCreate(area_id="kitchen", name="Kitchen"))
         self.assertEqual(room_res["house"]["areas"][0]["area_id"], "kitchen")
+        floor = room_res["house"]["areas"][0]["shells"][0]
+        self.assertEqual((floor["id"], floor["role"]), ("kitchen-floor-sfc", "room_floor"))
+        self.assertIn({"a": "area:kitchen", "b": floor["id"], "type": "contains"}, room_res["synthesis"]["edges"])
+        self.assertEqual(room_res["house"].get("links", []), [])
+
+    def test_room_floor_slot_cannot_be_moved_or_deleted(self) -> None:
+        import main
+
+        house = {"areas": [{"area_id": "office", "shells": [{"id": "office-floor-sfc", "kind": "boundary"}]}]}
+        with patch.object(main.s, "load_json", return_value=house), patch.object(main.s, "save_json") as save:
+            with self.assertRaises(main.HTTPException) as deletion:
+                main.delete_house_node("office-floor-sfc")
+            with self.assertRaises(main.HTTPException) as movement:
+                main.move_house_shell(main.ShellMove(node_id="office-floor-sfc", target_area_id="other"))
+        self.assertEqual(deletion.exception.status_code, 409)
+        self.assertEqual(movement.exception.status_code, 409)
+        save.assert_not_called()
 
     def test_create_child_on_room_creates_semantic_link(self) -> None:
         import main
@@ -282,13 +598,9 @@ class MainMoveTests(unittest.TestCase):
             "links": [],
         }
         scans = {"tree": [], "egress": []}
-        rules = {
-            "edges": {
-                "P276": {"label": "located in", "direction": "incoming"},
-                "P527": {"label": "has part", "direction": "outgoing"},
-            }
-        }
-        with patch.object(main.s, "load_json", side_effect=[house, house, scans, house, house, scans]), \
+        with patch.object(main.s, "load_json", side_effect=lambda path, default: default):
+            rules = main.s.schema_rules()
+        with patch.object(main.s, "load_json", side_effect=[house, house, scans] * 3 + [house]), \
              patch.object(main.s, "schema_rules", return_value=rules), \
              patch.object(main.s, "save_json"), \
              patch.object(prober.s, "save_json"):
@@ -299,6 +611,22 @@ class MainMoveTests(unittest.TestCase):
             res_wall = main.create_child_node(main.ChildCreate(parent_id="area:office", name="North Wall", kind="wall", edge_type="P527"))
             cid_wall = res_wall["child_id"]
             self.assertIn({"a": "area:office", "b": cid_wall, "type": "P527"}, res_wall["house"]["links"])
+
+            res_pot = main.create_child_node(main.ChildCreate(parent_id=cid_furn, name="Plant pot", kind="plant_pot", edge_type="P276"))
+            self.assertIn({"a": res_pot["child_id"], "b": cid_furn, "type": "P276"}, house["links"])
+            self.assertEqual(rules["types"]["plant_pot"]["qid"], "Q869381")
+            with self.assertRaises(main.HTTPException) as invalid_edge:
+                main.create_child_node(main.ChildCreate(parent_id="area:office", name="Fixed pot", kind="plant_pot", edge_type="P527"))
+            self.assertEqual(invalid_edge.exception.status_code, 422)
+            self.assertIn("not allowed", invalid_edge.exception.detail)
+            for kind in rules["reference_categories"]:
+                with self.assertRaises(main.HTTPException) as external:
+                    main.add_schema_type(main.TypeCreate(kind=kind))
+                self.assertEqual(external.exception.status_code, 422)
+                with self.assertRaises(main.HTTPException) as child:
+                    main.create_child_node(main.ChildCreate(parent_id="area:office", name=kind, kind=kind, edge_type="P276"))
+                self.assertEqual(child.exception.status_code, 422)
+            self.assertEqual(len(house["areas"][0]["shells"]), 3)
 
     def test_delete_house_node_cleans_links_aliases_and_spatial(self) -> None:
         import main
@@ -332,7 +660,7 @@ class MainMoveTests(unittest.TestCase):
         self.assertEqual(res["house"]["aliases"], {})
         self.assertEqual(res["house"]["spatial"], {})
 
-    def test_add_room_constituents_creates_six_bfo_parts_once(self) -> None:
+    def test_add_room_constituents_creates_floor_slot_and_five_parts_once(self) -> None:
         import main
 
         house = {
@@ -352,7 +680,8 @@ class MainMoveTests(unittest.TestCase):
 
         self.assertEqual(len(first["created"]), 6)
         self.assertEqual(second["created"], [])
-        self.assertEqual(len(second["house"]["links"]), 6)
+        self.assertEqual(len(second["house"]["links"]), 5)
+        self.assertNotIn("office-floor-sfc", {link["b"] for link in second["house"]["links"]})
 
     def test_update_spatial_computes_auto_corners(self) -> None:
         import main
@@ -360,7 +689,7 @@ class MainMoveTests(unittest.TestCase):
         house = {
             "location": {"id": "loc-home", "name": "Home", "kind": "location"},
             "building": {"id": "bldg-main", "name": "Main", "kind": "building"},
-            "floors": [],
+            "floors": [{"floor_id": "ground"}, {"floor_id": "first"}],
             "areas": [{"area_id": "office", "floor_id": "ground", "name": "Office", "shells": []}],
         }
         scans = {"tree": [], "egress": []}

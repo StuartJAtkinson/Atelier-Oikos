@@ -1,15 +1,21 @@
-"""FastAPI app for Atelier-Twin — 6-step deterministic house twin & shell mapper."""
+"""FastAPI app for Atelier-Oikos — 6-step deterministic house twin & shell mapper."""
 
+import base64
 import random
+from threading import Lock
+from urllib.error import URLError
+from urllib.parse import urlsplit
 import string
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, PlainTextResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
+import guided
+import ontology
 import prober
 import store as s
 
@@ -24,10 +30,12 @@ app.mount("/tokens", StaticFiles(directory=str(TOKENS_DIR)), name="tokens")
 
 @app.get("/", include_in_schema=False)
 async def root():
-    return RedirectResponse("/access")
+    return RedirectResponse("/house")
 
 
-for page in ("access", "daemons", "scans", "synthesize", "dag", "house"):
+for page in ("access", "daemons", "scans", "scans/references", "scans/comparison", "synthesize",
+             "synthesize/vocabulary", "synthesize/schema", "synthesize/edge-rules", "synthesize/icons",
+             "synthesize/device-links", "synthesize/ha-export", "dag", "house", "house/inventory", "house/docs"):
     @app.get(f"/{page}", include_in_schema=False)
     async def _page(_p: str = page):
         return FileResponse(FRONTEND_DIR / "index.html")
@@ -150,6 +158,146 @@ def post_scans_run():
     return prober.run_scans()
 
 
+@app.get("/api/scans/references")
+def get_scan_references():
+    import reference_inventory
+    return reference_inventory.snapshot()
+
+
+@app.post("/api/scans/references")
+def refresh_scan_references():
+    import reference_inventory
+    return reference_inventory.refresh()
+
+
+_guide_lock = Lock()
+
+
+@app.get("/api/guide")
+def get_guide():
+    return guided.evaluate_guide()
+
+
+@app.post("/api/guide/run")
+def run_guide(refresh_references: bool = True):
+    if not _guide_lock.acquire(blocking=False):
+        raise HTTPException(409, "A guided run is already in progress")
+    try:
+        return guided.auto_advance(include_references=refresh_references)
+    finally:
+        _guide_lock.release()
+
+
+@app.get("/api/guide/docs")
+def get_guide_docs():
+    return s.load_json(s.DOCS_FILE, {"items": []})
+
+
+@app.post("/api/guide/docs")
+def refresh_guide_docs():
+    if not _guide_lock.acquire(blocking=False):
+        raise HTTPException(409, "A guided run is already in progress")
+    try:
+        return guided.generate_docs()
+    finally:
+        _guide_lock.release()
+
+
+class DocNotes(BaseModel):
+    doc_id: str
+    notes: str
+
+
+@app.put("/api/guide/docs/notes")
+def save_guide_notes(body: DocNotes):
+    if not _guide_lock.acquire(blocking=False):
+        raise HTTPException(409, "A guided run is already in progress")
+    try:
+        return guided.update_doc_notes(body.doc_id, body.notes)
+    except KeyError:
+        raise HTTPException(404, "Dossier does not exist") from None
+    finally:
+        _guide_lock.release()
+
+
+@app.get("/api/guide/docs/export", response_class=PlainTextResponse)
+def export_guide_docs():
+    return guided.export_markdown_bundle()
+
+
+@app.get("/api/map/profile")
+def map_profile():
+    house = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    return {"gaps": ontology.map_requirements(house), "emoji": ontology.EMOJI,
+            "icons": house.get("class_icons", {})}
+
+
+class IconChoice(BaseModel):
+    source: str
+    creator: str
+    title: str
+    license: str
+    png: str
+
+
+@app.put("/api/map/icon/{kind}")
+def select_icon(kind: str, body: IconChoice):
+    source = urlsplit(body.source)
+    if (kind not in s.schema_rules()["types"] or source.scheme != "https"
+        or source.netloc not in {"thenounproject.com", "www.thenounproject.com"}
+        or not source.path.startswith("/icon/")):
+        raise HTTPException(422, "Use a known class and the specific Noun Project icon page")
+    if not body.creator.strip() or not body.title.strip() or body.license not in {"CC BY 3.0", "Public Domain", "Royalty-Free"}:
+        raise HTTPException(422, "Provide the published title, creator and license")
+    try:
+        if len(body.png) > 176_000:
+            raise ValueError
+        png = base64.b64decode(body.png, validate=True)
+        if len(png) > 130_000 or not png.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError
+    except ValueError:
+        raise HTTPException(422, "Choose a downloaded PNG under 130 KB") from None
+    house = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    house.setdefault("class_icons", {})[kind] = body.model_dump()
+    s.save_json(s.HOUSE_FILE, house)
+    return map_profile()
+
+
+@app.get("/api/map/evidence/{qid}/{mode}")
+def get_evidence(qid: str, mode: str):
+    try:
+        return ontology.cached(qid, mode)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/map/evidence/{qid}/{mode}")
+def refresh_evidence(qid: str, mode: str):
+    try:
+        return ontology.refresh(qid, mode)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except (URLError, TimeoutError, KeyError):
+        raise HTTPException(502, "Wikidata did not return usable evidence; saved results were not changed") from None
+
+
+class GroupAssignment(BaseModel):
+    item: str
+    group: str
+
+
+@app.put("/api/map/evidence/{qid}/{mode}/group")
+def assign_evidence_group(qid: str, mode: str, body: GroupAssignment):
+    if len(body.group.strip()) > 80:
+        raise HTTPException(422, "Group name must be 80 characters or fewer")
+    try:
+        return ontology.assign_group(qid, mode, body.item, body.group)
+    except KeyError:
+        raise HTTPException(404, "That term is not in the saved evidence") from None
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
 @app.get("/api/synthesize")
 def get_synthesis():
     data = s.load_json(s.SYNTHESIS_FILE, {"updated_at": None, "nodes": [], "edges": [], "ha_export": {}})
@@ -218,6 +366,8 @@ class ShellMove(BaseModel):
 @app.post("/api/house/move")
 def move_house_shell(body: ShellMove):
     hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    if any((s.room_floor_slot(area) or {}).get("id") == body.node_id for area in hou.get("areas", [])):
+        raise HTTPException(409, "The room's required floor slot cannot be moved")
     target_area_id = body.target_area_id
     target_parent_id = body.target_parent_id
     if target_parent_id and target_parent_id.startswith("area:"):
@@ -354,6 +504,8 @@ def delete_house_node(node_id: str):
     bldg_id = (hou.get("building") or {}).get("id", "bldg-main")
     if node_id in (loc_id, bldg_id):
         raise HTTPException(status_code=400, detail="Cannot delete top-level location or building anchors")
+    if any((s.room_floor_slot(area) or {}).get("id") == node_id for area in hou.get("areas", [])):
+        raise HTTPException(409, "The room's required floor slot cannot be deleted separately")
     cur_syn = prober.synthesize()
     syn_node = next((n for n in cur_syn.get("nodes", []) if n["id"] == node_id), None)
     if syn_node and syn_node.get("source") == "auto":
@@ -373,6 +525,24 @@ def delete_house_node(node_id: str):
             spatial.pop(rid, None)
         if hou.get("links"):
             hou["links"] = [l for l in hou["links"] if l.get("a") not in removed_ids and l.get("b") not in removed_ids]
+        for floor in hou.get("floors", []):
+            plan = floor.get("plan")
+            if not plan:
+                continue
+            for field in ("shapes", "free_corners"):
+                for rid in removed_ids:
+                    (plan.get(field) or {}).pop(rid, None)
+            if "partitions" in plan:
+                unplaced = set(removed_ids)
+                retained = []
+                for wall in plan["partitions"]:
+                    if wall["room_id"] in unplaced or wall["host"] in unplaced:
+                        unplaced.add(wall["room_id"])
+                    else:
+                        retained.append(wall)
+                plan["partitions"] = retained
+                if plan.get("remainder_room") in unplaced or not any(wall["host"] == "outline" for wall in retained):
+                    plan["remainder_room"] = None
 
     if node_id.startswith("area:"):
         area_id = node_id[5:]
@@ -381,6 +551,12 @@ def delete_house_node(node_id: str):
         if idx is None:
             raise HTTPException(status_code=404, detail=f"Room not found: {area_id}")
         removed_area = areas.pop(idx)
+        building = hou.get("building") or {}
+        if (building.get("main_entrance") or {}).get("area_id") == area_id:
+            building.pop("main_entrance", None)
+            for floor in hou.get("floors", []):
+                if floor.get("plan"):
+                    floor["plan"].pop("entrance", None)
         removed_ids = {node_id}
         for sh in (removed_area.get("shells") or []):
             removed_ids |= collect_ids(sh)
@@ -476,48 +652,48 @@ def _find_shell(nodes: list[dict[str, Any]], target_id: str) -> dict[str, Any] |
 
 @app.post("/api/house/create-child")
 def create_child_node(body: ChildCreate):
-    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
-    child_id = _make_node_id(body.name)
-    new_node: dict[str, Any] = {"id": child_id, "name": body.name.strip(), "kind": body.kind, "children": []}
-
+    name = body.name.strip()
     rules = s.schema_rules()
-    edge_meta = rules["edges"].get(body.edge_type, {})
-    direction = edge_meta.get("direction", "incoming")
+    if body.kind in s.REFERENCE_CATEGORIES or body.kind not in rules["types"] or not name:
+        raise HTTPException(422, "Choose a House node class and give it a name; external records are not nodes")
 
-    # Mereological (P361 part_of, P527 has_part): child is physically nested in parent's tree.
-    # Spatial occupancy (P276 located_in) and utilities: child is an independent shell in the room.
-    is_mereological = body.edge_type in ("contains", "P361", "P527")
-
+    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    parent_shell = None
     if body.parent_id.startswith("area:"):
         area_id = body.parent_id[5:]
         area = next((a for a in hou.get("areas", []) if a["area_id"] == area_id), None)
         if area is None:
             raise HTTPException(status_code=404, detail=f"Room not found: {area_id}")
-        area.setdefault("shells", []).append(new_node)
     else:
-        parent_shell = None
-        parent_area = None
         for area in hou.get("areas", []):
             parent_shell = _find_shell(area.get("shells") or [], body.parent_id)
             if parent_shell is not None:
-                parent_area = area
                 break
         if parent_shell is None:
             raise HTTPException(status_code=404, detail=f"Parent node not found: {body.parent_id}")
-        if is_mereological:
-            parent_shell.setdefault("children", []).append(new_node)
-        else:
-            parent_area.setdefault("shells", []).append(new_node)
 
-    # Semantic link direction:
-    # incoming (P276, P2283): child → parent  (furniture located_in room)
-    # outgoing (P527):        parent → child  (room has_part boundary)
-    # both (P2789):           child → parent  (convention: child initiates)
-    if body.edge_type not in ("contains",):
-        if direction == "outgoing":
-            hou.setdefault("links", []).append({"a": body.parent_id, "b": child_id, "type": body.edge_type})
-        else:
-            hou.setdefault("links", []).append({"a": child_id, "b": body.parent_id, "type": body.edge_type})
+    parent_kind = parent_shell.get("kind", "shell") if parent_shell is not None else "room"
+    edge_meta = rules["edges"].get(body.edge_type)
+    if edge_meta is None:
+        raise HTTPException(422, "Choose a known House edge")
+    direction = edge_meta.get("direction", "incoming")
+    edge_rules = rules["edge_rules"]
+    incoming = parent_kind in edge_rules.get(body.kind, {}).get(body.edge_type, [])
+    outgoing = body.kind in edge_rules.get(parent_kind, {}).get(body.edge_type, [])
+    child_id = _make_node_id(name)
+    if direction != "outgoing" and incoming:
+        a, b = child_id, body.parent_id
+    elif direction != "incoming" and outgoing:
+        a, b = body.parent_id, child_id
+    else:
+        raise HTTPException(422, f"{body.edge_type} is not allowed between {body.kind} and {parent_kind}")
+
+    new_node = {"id": child_id, "name": name, "kind": body.kind, "children": []}
+    if parent_shell is not None and body.edge_type in ("P361", "P527"):
+        parent_shell.setdefault("children", []).append(new_node)
+    else:
+        area.setdefault("shells", []).append(new_node)
+    hou.setdefault("links", []).append({"a": a, "b": b, "type": body.edge_type})
 
     s.save_json(s.HOUSE_FILE, hou)
     return {"house": hou, "synthesis": prober.synthesize(), "child_id": child_id}
@@ -525,18 +701,22 @@ def create_child_node(body: ChildCreate):
 
 class AddConstituents(BaseModel):
     area_id: str
+    floor_only: bool = False
 
 
 @app.post("/api/house/add-constituents")
 def add_room_constituents(body: AddConstituents):
-    """Auto-create BFO material boundary nodes (floor surface, ceiling, walls) as P527 parts of a room."""
+    """Ensure a floor slot and optionally add explicit wall and ceiling parts."""
     hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
     area = next((a for a in hou.get("areas", []) if a["area_id"] == body.area_id), None)
     if area is None:
         raise HTTPException(status_code=404, detail=f"Room not found: {body.area_id}")
 
-    created_ids: list[str] = []
+    floor_id = s.ensure_room_floor_slot(area)
+    created_ids = [floor_id] if floor_id else []
     for c in s.ROOM_CONSTITUENTS:
+        if body.floor_only:
+            continue
         # Avoid creating duplicate constituent by suffix
         existing_ids = {sh.get("id", "") for sh in (area.get("shells") or [])}
         base_id = body.area_id + '-' + c["suffix"]
@@ -568,6 +748,8 @@ def add_schema_type(body: TypeCreate):
     kind = body.kind.strip().lower().replace(" ", "_")
     if not kind:
         raise HTTPException(status_code=400, detail="Node type name cannot be empty")
+    if kind in s.REFERENCE_CATEGORIES:
+        raise HTTPException(422, "This category is managed externally, not as a House node type")
     rules = s.schema_rules()
     types = rules["types"]
     if kind in types:
@@ -611,9 +793,145 @@ def add_house_room(body: RoomCreate):
     areas = hou.setdefault("areas", [])
     if any(a.get("area_id") == body.area_id for a in areas):
         raise HTTPException(status_code=409, detail=f"Room already exists: {body.area_id}")
-    areas.append({"area_id": body.area_id, "floor_id": body.floor_id, "name": body.name.strip() or body.area_id, "shells": []})
+    area = {"area_id": body.area_id, "floor_id": body.floor_id, "name": body.name.strip() or body.area_id, "shells": []}
+    s.ensure_room_floor_slot(area)
+    areas.append(area)
     s.save_json(s.HOUSE_FILE, hou)
     return {"house": hou, "synthesis": prober.synthesize()}
+
+
+class MainEntrance(BaseModel):
+    area_id: str
+    label: str
+
+
+@app.put("/api/house/main-entrance")
+def set_main_entrance(body: MainEntrance):
+    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    if not any(area["area_id"] == body.area_id for area in hou.get("areas", [])) or not body.label.strip():
+        raise HTTPException(422, "Choose an existing room and describe its main entrance")
+    hou.setdefault("building", {})["main_entrance"] = {"area_id": body.area_id, "label": body.label.strip()}
+    s.save_json(s.HOUSE_FILE, hou)
+    return hou
+
+
+class PlanPoint(BaseModel):
+    x: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    y: float = Field(ge=0, le=680, allow_inf_nan=False)
+
+
+class StoreyCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=80)
+    level: int = Field(ge=-100, le=100)
+
+
+@app.post("/api/house/floors")
+def add_storey(body: StoreyCreate):
+    name = body.name.strip()
+    if not name:
+        raise HTTPException(422, "Name the storey")
+    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    floor_id = _make_node_id(name)
+    hou.setdefault("floors", []).append({"floor_id": floor_id, "name": name, "level": body.level})
+    s.save_json(s.HOUSE_FILE, hou)
+    return {"house": hou, "floor_id": floor_id}
+
+
+class PlanDoor(BaseModel):
+    edge: int = Field(ge=0)
+    offset: float = Field(ge=0, le=1, allow_inf_nan=False)
+
+
+class PlanPartition(BaseModel):
+    room_id: str
+    host: str = "outline"
+    axis: Literal["x", "y"]
+    at: float = Field(ge=0, le=1000, allow_inf_nan=False)
+    side: Literal["low", "high"]
+
+
+class FloorPlanUpdate(BaseModel):
+    outline: list[PlanPoint] = Field(min_length=3, max_length=32)
+    shapes: dict[str, list[PlanPoint]] = Field(default_factory=dict)
+    entrance: PlanDoor | None = None
+    free_corners: dict[str, list[int]] = Field(default_factory=dict)
+    partitions: list[PlanPartition] = Field(default_factory=list)
+    remainder_room: str | None = None
+
+
+def _split_plan_region(polygon: list[tuple[float, float]], wall: PlanPartition):
+    axis = 0 if wall.axis == "x" else 1
+    low, high, hits = [], [], []
+    for a, b in zip(polygon, polygon[1:] + polygon[:1]):
+        da, db = a[axis] - wall.at, b[axis] - wall.at
+        if da == db == 0:
+            return None
+        if da <= 0:
+            low.append(a)
+        if da >= 0:
+            high.append(a)
+        if da == 0:
+            hits.append(a)
+        if da * db < 0:
+            other = 1 - axis
+            perpendicular = a[other] + (b[other] - a[other]) * da / (da - db)
+            point = (wall.at, perpendicular) if axis == 0 else (perpendicular, wall.at)
+            low.append(point)
+            high.append(point)
+            hits.append(point)
+    if len(hits) != 2 or min(len(low), len(high)) < 3 or abs(hits[0][1 - axis] - hits[1][1 - axis]) < 20:
+        return None
+    return (low, high) if wall.side == "low" else (high, low)
+
+
+@app.put("/api/house/floors/{floor_id}/plan")
+def save_floor_plan(floor_id: str, body: FloorPlanUpdate):
+    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    floor = next((floor for floor in hou.get("floors", []) if floor["floor_id"] == floor_id), None)
+    if floor is None:
+        raise HTTPException(404, "Unknown storey")
+
+    def node_ids(nodes):
+        for node in nodes:
+            yield node["id"]
+            yield from node_ids(node.get("children") or [])
+
+    areas = [area for area in hou.get("areas", []) if area.get("floor_id") == floor_id]
+    room_ids = {f"area:{area['area_id']}" for area in areas}
+    allowed = set(room_ids)
+    for area in areas:
+        allowed.update(node_ids(area.get("shells") or []))
+    if body.shapes.keys() - allowed:
+        raise HTTPException(422, "Every placed item must belong to this storey")
+    regions = {"outline", *(body.shapes.keys() & room_ids)}
+    for wall in body.partitions:
+        if wall.host not in regions or wall.room_id in regions or wall.room_id not in room_ids or (wall.axis == "y" and wall.at > 680):
+            raise HTTPException(422, "A shared wall must divide an existing region and place a new room on this storey")
+        regions.add(wall.room_id)
+    if body.remainder_room is not None and (body.remainder_room not in room_ids or body.remainder_room in regions
+                                           or not any(wall.host == "outline" for wall in body.partitions)):
+        raise HTTPException(422, "The remaining floor area must belong to an unplaced room on this storey")
+    polygons = {**body.shapes, "outline": body.outline}
+    for key, indices in body.free_corners.items():
+        if key not in polygons or len(indices) != len(set(indices)) or any(i < 0 or i >= len(polygons[key]) for i in indices):
+            raise HTTPException(422, "Free-form corners must refer to vertices of a placed outline")
+    for polygon in (body.outline, *body.shapes.values()):
+        pairs = list(zip(polygon, polygon[1:] + polygon[:1]))
+        if not 3 <= len(polygon) <= 32 or len({(p.x, p.y) for p in polygon}) != len(polygon) or abs(sum(a.x * b.y - b.x * a.y for a, b in pairs)) < 1:
+            raise HTTPException(422, "Each outline needs at least three distinct points and a visible area")
+    placed_regions = {key: [(p.x, p.y) for p in polygon] for key, polygon in polygons.items() if key == "outline" or key in room_ids}
+    for wall in body.partitions:
+        split = _split_plan_region(placed_regions[wall.host], wall)
+        if split is None:
+            raise HTTPException(422, "A shared wall must cross its host outline exactly twice")
+        placed_regions[wall.room_id], placed_regions[wall.host] = split
+    if body.entrance:
+        entrance = ((hou.get("building") or {}).get("main_entrance") or {}).get("area_id")
+        if body.entrance.edge >= len(body.outline) or not any(area["area_id"] == entrance for area in areas):
+            raise HTTPException(422, "Place the confirmed front door on this storey's outline")
+    floor["plan"] = body.model_dump()
+    s.save_json(s.HOUSE_FILE, hou)
+    return hou
 
 
 class NodeRename(BaseModel):
@@ -666,6 +984,10 @@ class SpatialUpdate(BaseModel):
     polygon: list[dict] | None = None
     site_boundary: list[list[float]] | None = None
     footprint: list[list[float]] | None = None
+    latitude: float | None = None
+    longitude: float | None = None
+    bearing: float | None = None
+    shape: str | None = None
 
 
 @app.post("/api/house/spatial")
@@ -679,10 +1001,23 @@ def update_spatial(body: SpatialUpdate):
         s.save_json(s.HOUSE_FILE, hou)
         return {"house": hou}
     if body.node_id == bldg_id:
+        for field, limit in (("latitude", 90), ("longitude", 180)):
+            value = getattr(body, field)
+            if value is not None and not ontology.coordinate_valid(value, limit):
+                raise HTTPException(422, f"{field} must be between {-limit} and {limit}")
+        if body.bearing is not None and not 0 <= body.bearing < 360:
+            raise HTTPException(422, "Bearing must be at least 0 and less than 360 degrees")
+        if body.shape not in (None, "oriented", "spherical"):
+            raise HTTPException(422, "Unknown building shape")
+        for field in ("latitude", "longitude", "bearing", "shape"):
+            if field in body.model_fields_set:
+                hou.setdefault("building", {})[field] = getattr(body, field)
         if body.footprint is not None:
             hou.setdefault("building", {})["footprint"] = body.footprint
         s.save_json(s.HOUSE_FILE, hou)
         return {"house": hou}
+    if body.floor_id is not None and body.floor_id not in {f["floor_id"] for f in hou.get("floors", [])}:
+        raise HTTPException(422, "Choose an existing floor")
     if body.node_id.startswith("area:"):
         area_id = body.node_id[5:]
         area = next((a for a in hou.get("areas", []) if a["area_id"] == area_id), None)

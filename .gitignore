@@ -3,3 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 .atelier-dev.log
+.infisical.yaml
+/data/scan_references.json
+/data/ontology_evidence.json
+/data/docs.json

@@ -9,51 +9,42 @@
       "detected": [
         "routeros"
       ],
-      "status": "ready"
+      "status": "ready",
+      "captured_at": "2026-12-30T14:05:42.059543+00:00",
+      "stale": false
     },
     {
       "device_id": "pve-sja-nas",
       "name": "pve-sja-nas",
       "ip": "192.168.88.3",
       "required_for_shells": "None (SSH + pct exec sufficient)",
-      "optional_daemons": "scanopy-daemon, beszel-agent",
+      "optional_daemons": "scanopy-daemon, stratum-agent, snmpd, lldpd, beszel-agent",
       "detected": [
-        "458107 /usr/local/bin/beszel-agent",
-        "459297 /usr/local/bin/beszel-agent",
-        "1148013 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
-        "1382754 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
-        "2733078 /usr/local/bin/beszel-agent",
-        "2733545 /usr/local/bin/beszel-agent",
-        "2733768 /usr/local/bin/beszel-agent",
-        "2734161 /usr/local/bin/beszel-agent",
-        "2734635 /usr/local/bin/beszel-agent",
-        "2735184 /usr/local/bin/beszel-agent",
-        "2735581 /usr/local/bin/beszel-agent",
-        "2735939 /usr/local/bin/beszel-agent",
-        "2736396 /usr/local/bin/beszel-agent",
-        "2736801 /usr/local/bin/beszel-agent",
-        "2737253 /usr/local/bin/beszel-agent",
-        "2737716 /usr/local/bin/beszel-agent",
-        "2738198 /usr/local/bin/beszel-agent",
-        "2738384 /usr/local/bin/beszel-agent",
-        "2738728 /usr/local/bin/beszel-agent",
-        "2738911 /usr/local/bin/beszel-agent",
-        "2739979 /usr/local/bin/beszel-agent",
-        "4066107 bash -c pgrep -af 'scanopy-daemon|beszel-agent' || true"
+        "beszel-agent",
+        "lldpd",
+        "scanopy-daemon",
+        "snmpd",
+        "stratum-agent"
       ],
-      "status": "ready"
+      "status": "ready",
+      "captured_at": "2026-12-30T14:05:42.059543+00:00",
+      "stale": false
     },
     {
       "device_id": "pve-desktop-lab",
       "name": "pve-desktop-lab",
       "ip": "192.168.88.4",
       "required_for_shells": "None (SSH + pct exec sufficient)",
-      "optional_daemons": "scanopy-daemon, beszel-agent",
+      "optional_daemons": "scanopy-daemon, stratum-agent, snmpd, lldpd, beszel-agent",
       "detected": [
-        "1399308 /usr/local/bin/scanopy-daemon --config-dir /etc/scanopy/daemon/scanopy-daemon --log-file /var/log/scanopy/scanopy-daemon.log",
-        "1502202 bash -c pgrep -af 'scanopy-daemon|beszel-agent' || true"
+        "lldpd",
+        "scanopy-daemon",
+        "snmpd",
+        "stratum-agent"
       ],
-      "status": "ready"
+      "status": "ready",
+      "captured_at": "2026-12-30T14:05:42.059543+00:00",
+      "stale": false
     },
     {
       "device_id": "home-assistant",
@@ -61,11 +52,14 @@
       "ip": "192.168.52.8",
       "required_for_shells": "Home Assistant REST/WS API",
       "optional_daemons": "None",
+      "port": 8123,
       "detected": [
-        "ha-core :8123"
+        "HA endpoint TCP :8123"
       ],
-      "status": "ready"
+      "status": "ready",
+      "captured_at": "2026-12-30T14:05:42.059543+00:00",
+      "stale": false
     }
   ],
-  "updated_at": "2026-12-24T14:21:22.252329+00:00"
+  "updated_at": "2026-12-30T14:05:42.404935+00:00"
 }

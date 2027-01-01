@@ -42,40 +42,50 @@ def _tcp_open(host: str, port: int, timeout: float = 2.0) -> bool:
 def check_access() -> dict[str, Any]:
     acc = s.load_json(s.ACCESS_FILE, s.DEFAULT_ACCESS)
     devs = acc.get("devices", [])
+    now = datetime.now(timezone.utc).isoformat()
 
     def _probe_one(d: dict[str, Any]) -> None:
         ip = d.get("ip", "")
         method = d.get("method", "ping")
         if method == "ssh":
             ok, out = _ssh_run(ip, "hostname; uname -sr")
-            d["reachable"] = ok
-            d["detail"] = out.splitlines()[0] if ok and out else "SSH unreachable"
+            detail = (out.splitlines()[0] if out else "SSH reachable") if ok else "SSH unreachable"
         elif method == "http":
             port = int(d.get("port", 80))
             ok = _tcp_open(ip, port)
-            d["reachable"] = ok
-            d["detail"] = f"TCP :{port} open" if ok else f"TCP :{port} closed"
+            detail = f"TCP :{port} {'open' if ok else 'closed'}"
         else:
             ok = _tcp_open(ip, 80) or _tcp_open(ip, 22)
-            d["reachable"] = ok
-            d["detail"] = "Router reachable" if ok else "Unreachable"
+            detail = "Router reachable" if ok else "Unreachable"
+
+        if ok:
+            d.update(detail=detail, captured_at=now, stale=False)
+            d.pop("probe_error", None)
+        else:
+            if d.get("reachable") is True and not d.get("captured_at"):
+                d["captured_at"] = acc.get("updated_at")
+            d.update(stale=bool(d.get("captured_at")), probe_error=detail)
+        d["reachable"] = ok
 
     if devs:
         with ThreadPoolExecutor(max_workers=min(8, len(devs))) as pool:
             list(pool.map(_probe_one, devs))
-    s.save_json(s.ACCESS_FILE, acc)
+    s.save_json(s.ACCESS_FILE, acc, preserve_timestamp=not any(d.get("reachable") for d in devs))
     return acc
 
 
 def evaluate_daemons() -> dict[str, Any]:
     acc = s.load_json(s.ACCESS_FILE, s.DEFAULT_ACCESS)
+    previous = s.load_json(s.DAEMONS_FILE, {"items": []})
+    prior_items = {item["device_id"]: item for item in previous.get("items", [])}
+    now = datetime.now(timezone.utc).isoformat()
     items = []
     for d in acc.get("devices", []):
         kind = d.get("kind", "device")
         ip = d.get("ip", "")
         if kind == "proxmox":
             if d.get("reachable"):
-                ok, out = _ssh_run(ip, "pgrep -af 'scanopy-daemon|beszel-agent' || true")
+                ok, out = _ssh_run(ip, "ps -eo comm= | grep -E '^(scanopy-daemon|stratum-agent|snmpd|lldpd|beszel-agent)$' | sort -u")
                 running = [l for l in out.splitlines() if l.strip()] if ok else []
             else:
                 running = []
@@ -84,19 +94,22 @@ def evaluate_daemons() -> dict[str, Any]:
                 "name": d["name"],
                 "ip": ip,
                 "required_for_shells": "None (SSH + pct exec sufficient)",
-                "optional_daemons": "scanopy-daemon, beszel-agent",
+                "optional_daemons": "scanopy-daemon, stratum-agent, snmpd, lldpd, beszel-agent",
                 "detected": running,
                 "status": "ready" if d.get("reachable") else "offline",
             })
         elif kind == "home_assistant":
+            port = int(d.get("port", 8123))
+            ready = _tcp_open(ip, port)
             items.append({
                 "device_id": d["id"],
                 "name": d["name"],
                 "ip": ip,
                 "required_for_shells": "Home Assistant REST/WS API",
                 "optional_daemons": "None",
-                "detected": ["ha-core :8123"] if d.get("reachable") else [],
-                "status": "ready" if d.get("reachable") else "offline",
+                "port": port,
+                "detected": [f"HA endpoint TCP :{port}"] if ready else [],
+                "status": "ready" if ready else "offline",
             })
         else:
             items.append({
@@ -108,8 +121,17 @@ def evaluate_daemons() -> dict[str, Any]:
                 "detected": ["routeros"] if d.get("reachable") else [],
                 "status": "ready" if d.get("reachable") else "offline",
             })
-    out = {"items": items}
-    s.save_json(s.DAEMONS_FILE, out)
+    for item in items:
+        if item["status"] == "ready":
+            item.update(captured_at=now, stale=False)
+            continue
+        prior = prior_items.get(item["device_id"], {})
+        if prior.get("ip") == item["ip"] and prior.get("port", 8123) == item.get("port", 8123):
+            stamp = prior.get("captured_at") or (previous.get("updated_at") if prior.get("status") == "ready" else None)
+            if stamp:
+                item.update(detected=prior.get("detected", []), captured_at=stamp, stale=True)
+    out = {**previous, "items": items}
+    s.save_json(s.DAEMONS_FILE, out, preserve_timestamp=not any(item["status"] == "ready" for item in items))
     return out
 
 
@@ -345,6 +367,8 @@ def synthesize() -> dict[str, Any]:
         seen_nodes.add(node["id"])
         display_name = aliases.get(node["id"], node["name"])
         n_obj: dict[str, Any] = {"id": node["id"], "name": display_name, "kind": node.get("kind", "shell"), "source": source}
+        if node.get("role"):
+            n_obj["role"] = node["role"]
         if source == "auto":
             meta = auto_meta.get(node["id"]) or {}
             if meta.get("offline_since"):

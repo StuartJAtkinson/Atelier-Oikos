@@ -23,14 +23,14 @@
       "note": "site \u2014 bounded space occupied by furniture/devices"
     },
     "boundary": {
-      "qid": "Q4917288",
+      "qid": "",
       "label": "Material boundary (floor/ceiling/surface)",
       "domain": "structure",
       "bfo": "BFO:0000140",
       "note": "mereological part \u2014 constitutive surface that bounds a site"
     },
     "wall": {
-      "qid": "Q35702",
+      "qid": "Q42948",
       "label": "Wall",
       "domain": "structure",
       "bfo": "BFO:0000140",
@@ -93,7 +93,7 @@
       "bfo": "BFO:0000029"
     },
     "workstation": {
-      "qid": "Q192521",
+      "qid": "Q192525",
       "label": "Workstation",
       "domain": "network",
       "bfo": "BFO:0000040"
@@ -111,7 +111,7 @@
       "bfo": "BFO:0000040"
     },
     "hypervisor": {
-      "qid": "Q1074299",
+      "qid": "Q1077480",
       "label": "Hypervisor",
       "domain": "compute",
       "bfo": "BFO:0000040"
@@ -123,25 +123,25 @@
       "bfo": "BFO:0000031"
     },
     "vm": {
-      "qid": "Q192724",
+      "qid": "Q192726",
       "label": "Virtual machine",
       "domain": "compute",
       "bfo": "BFO:0000040"
     },
     "lxc": {
-      "qid": "Q17008074",
+      "qid": "",
       "label": "OS-level container (LXC)",
       "domain": "compute",
       "bfo": "BFO:0000040"
     },
     "podman": {
-      "qid": "Q17008074",
+      "qid": "Q70876440",
       "label": "Container runtime (Podman)",
       "domain": "compute",
       "bfo": "BFO:0000040"
     },
     "docker": {
-      "qid": "Q17008074",
+      "qid": "Q15206305",
       "label": "Container runtime (Docker)",
       "domain": "compute",
       "bfo": "BFO:0000040"
@@ -153,13 +153,13 @@
       "bfo": "BFO:0000031"
     },
     "electrical": {
-      "qid": "Q189210",
+      "qid": "Q192043",
       "label": "Electrical wiring / circuit",
       "domain": "electrical",
       "bfo": "BFO:0000040"
     },
     "water": {
-      "qid": "Q159719",
+      "qid": "Q182612",
       "label": "Plumbing / water system",
       "domain": "water",
       "bfo": "BFO:0000040"

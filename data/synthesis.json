@@ -43,175 +43,238 @@
       "id": "pve-desktop-lab:pve",
       "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
       "kind": "hypervisor",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "pve-desktop-lab:ct:1202",
+      "name": "CT 1202 \u00b7 librenms",
+      "kind": "lxc",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "192.168.88.4:1202:app:mariadbd:3306",
+      "name": "mariadbd :3306",
+      "kind": "app",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "192.168.88.4:1202:app:nginx:80",
+      "name": "nginx :80",
+      "kind": "app",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:2009",
       "name": "CT 2009 \u00b7 meshcentral",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:2203",
       "name": "CT 2203 \u00b7 gokapi",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:2401",
       "name": "CT 2401 \u00b7 neo4j",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:2802",
       "name": "CT 2802 \u00b7 umami",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:3001",
       "name": "CT 3001 \u00b7 metabase",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:3212",
       "name": "CT 3212 \u00b7 gitea",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:3406",
       "name": "CT 3406 \u00b7 litellm",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:3407",
       "name": "CT 3407 \u00b7 ai-memory",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:3806",
       "name": "CT 3806 \u00b7 apache-tika",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:4003",
       "name": "CT 4003 \u00b7 immich",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:4410",
       "name": "CT 4410 \u00b7 jellyfin",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:4805",
       "name": "CT 4805 \u00b7 rsshub",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:4809",
       "name": "CT 4809 \u00b7 freshrss",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5001",
       "name": "CT 5001 \u00b7 conduit",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5010",
       "name": "CT 5010 \u00b7 stalwart-mail",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5203",
       "name": "CT 5203 \u00b7 inventree",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5406",
       "name": "CT 5406 \u00b7 wger",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5610",
       "name": "CT 5610 \u00b7 twitch-drops-miner",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5612",
       "name": "CT 5612 \u00b7 lootbunny",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5801",
       "name": "CT 5801 \u00b7 gotosocial",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:5802",
       "name": "CT 5802 \u00b7 mixpost",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6004",
       "name": "CT 6004 \u00b7 trek",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6006",
       "name": "CT 6006 \u00b7 reitti",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6401",
       "name": "CT 6401 \u00b7 baikal",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6408",
       "name": "CT 6408 \u00b7 activitywatch",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6409",
       "name": "CT 6409 \u00b7 docling-serve",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6605",
       "name": "CT 6605 \u00b7 investbrain",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-desktop-lab:ct:6802",
       "name": "CT 6802 \u00b7 odoo",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "pve-desktop-lab:ct:7002",
+      "name": "CT 7002 \u00b7 neovalues",
+      "kind": "lxc",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "chest-of-drawers-gvg2",
+      "name": "Chest of Drawers",
+      "kind": "furniture",
+      "source": "manual"
     },
     {
       "id": "area:living_room",
@@ -250,583 +313,701 @@
       "id": "pve-sja-nas:pve",
       "name": "pve-manager/9.1.9/ee7bad0a3d1546c9 (running kernel: 6.17.13-2-pve)",
       "kind": "hypervisor",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:102",
       "name": "CT 102 \u00b7 data",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1201",
       "name": "CT 1201 \u00b7 netbox",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1201:app:gunicorn:8001",
       "name": "gunicorn :8001",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1201:app:redis-server:6379",
       "name": "redis-server :6379",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1201:app:postgres:5432",
       "name": "postgres :5432",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1201:app:apache2:80",
       "name": "apache2 :80",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1201:app:apache2:443",
       "name": "apache2 :443",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1203",
       "name": "CT 1203 \u00b7 kutt",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1203:app:caddy:2019",
       "name": "caddy :2019",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1203:app:caddy:443",
       "name": "caddy :443",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1203:app:caddy:80",
       "name": "caddy :80",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1203:app:node:3000",
       "name": "node :3000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1207",
       "name": "CT 1207 \u00b7 traefik",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1208",
       "name": "CT 1208 \u00b7 adguard",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1209",
       "name": "CT 1209 \u00b7 cloudflared",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1209:app:cloudflared:20241",
       "name": "cloudflared :20241",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1209:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1211",
       "name": "CT 1211 \u00b7 unbound",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1211:app:unbound:5335",
       "name": "unbound :5335",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1211:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1212",
       "name": "CT 1212 \u00b7 ddclient",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1212:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1213",
       "name": "CT 1213 \u00b7 netbird",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1213:app:docker-proxy:8080",
       "name": "docker-proxy :8080",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1213:app:netbird:53",
       "name": "netbird :53",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1213:app:docker-proxy:3000",
       "name": "docker-proxy :3000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1213:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1215",
       "name": "CT 1215 \u00b7 scanopy",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1215:app:scanopy-daemon:60073",
       "name": "scanopy-daemon :60073",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1215:app:scanopy-server:60072",
       "name": "scanopy-server :60072",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1215:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1401",
       "name": "CT 1401 \u00b7 sablier",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1401:podman",
       "name": "Podman",
       "kind": "podman",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1401:podman:sablier",
       "name": "sablier",
       "kind": "container",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1401:app:python3:10001",
       "name": "python3 :10001",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1401:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1401:app:sablier:10000",
       "name": "sablier :10000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1603",
       "name": "CT 1603 \u00b7 authelia",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1603:app:authelia:9091",
       "name": "authelia :9091",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1603:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1604",
       "name": "CT 1604 \u00b7 vaultwarden",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1604:podman",
       "name": "Podman",
       "kind": "podman",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1604:podman:vaultwarden",
       "name": "vaultwarden",
       "kind": "container",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1604:app:vaultwarden:8000",
       "name": "vaultwarden :8000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1604:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1606",
       "name": "CT 1606 \u00b7 lldap",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1606:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1606:app:lldap:17170",
       "name": "lldap :17170",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1606:app:lldap:3890",
       "name": "lldap :3890",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:1810",
       "name": "CT 1810 \u00b7 infisical",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1810:app:node-MainThread:8080",
       "name": "node-MainThread :8080",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1810:app:postgres:5432",
       "name": "postgres :5432",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1810:app:redis-server:6379",
       "name": "redis-server :6379",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:1810:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "pve-sja-nas:ct:2204",
+      "name": "CT 2204 \u00b7 rclone",
+      "kind": "lxc",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "192.168.88.3:2204:app:rclone:3000",
+      "name": "rclone :3000",
+      "kind": "app",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "192.168.88.3:2204:app:rclone:5572",
+      "name": "rclone :5572",
+      "kind": "app",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2405",
       "name": "CT 2405 \u00b7 redis",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2407",
       "name": "CT 2407 \u00b7 postgresql",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2407:app:postgres:5432",
       "name": "postgres :5432",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2407:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2601",
       "name": "CT 2601 \u00b7 backrest",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2601:app:backrest:9898",
       "name": "backrest :9898",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2601:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2806",
       "name": "CT 2806 \u00b7 beszel",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2806:app:beszel:8090",
       "name": "beszel :8090",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2809",
       "name": "CT 2809 \u00b7 openobserve",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2809:app:openobserve:5080",
       "name": "openobserve :5080",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2809:app:openobserve:5081",
       "name": "openobserve :5081",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2809:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2810",
       "name": "CT 2810 \u00b7 homelable",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2810:app:docker-proxy:8001",
       "name": "docker-proxy :8001",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2810:app:docker-proxy:3000",
       "name": "docker-proxy :3000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2810:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:2812",
       "name": "CT 2812 \u00b7 stratum",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2812:app:docker-proxy:8080",
       "name": "docker-proxy :8080",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:2812:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:3004",
       "name": "CT 3004 \u00b7 homepage",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:3004:app:beszel-agent:45876",
       "name": "beszel-agent :45876",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:3004:app:svc-3000:3000",
       "name": "svc-3000 :3000",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:3211",
       "name": "CT 3211 \u00b7 gitea-mirror",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:3603",
       "name": "CT 3603 \u00b7 n8n",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:3802",
       "name": "CT 3802 \u00b7 kavita",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:4205",
       "name": "CT 4205 \u00b7 audiobookshelf",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:4607",
       "name": "CT 4607 \u00b7 qbittorrent",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:5004",
       "name": "CT 5004 \u00b7 bichon",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:5208",
       "name": "CT 5208 \u00b7 home-assistant",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:5208:podman",
       "name": "Podman",
       "kind": "podman",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:5208:podman:homeassistant",
       "name": "homeassistant",
       "kind": "container",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:5208:app:python3:8123",
       "name": "python3 :8123",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:5208:app:go2rtc:18554",
       "name": "go2rtc :18554",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:5208:app:go2rtc:18555",
       "name": "go2rtc :18555",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:6403",
       "name": "CT 6403 \u00b7 koillection",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:6501",
       "name": "CT 6501 \u00b7 vikunja",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:6606",
       "name": "CT 6606 \u00b7 actual",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "pve-sja-nas:ct:6803",
       "name": "CT 6803 \u00b7 homebox",
       "kind": "lxc",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "192.168.88.3:6803:app:homebox:7745",
       "name": "homebox :7745",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan-discovered",
       "name": "Discovered LAN Devices",
       "kind": "network",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.195",
       "name": "192.168.88.195 (2c:f0:5d:d1:4b:2e)",
       "kind": "workstation",
       "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00",
       "ip": "192.168.88.195",
       "mac": "2c:f0:5d:d1:4b:2e"
     },
@@ -834,25 +1015,36 @@
       "id": "lan:192.168.88.195:p22",
       "name": "tcp :22",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
+    },
+    {
+      "id": "lan:192.168.88.195:p443",
+      "name": "tcp :443",
+      "kind": "app",
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.195:p445",
       "name": "tcp :445",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.195:p3389",
       "name": "tcp :3389",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.2",
       "name": "192.168.88.2 (c0:06:c3:38:0e:a0)",
       "kind": "lan_device",
       "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00",
       "ip": "192.168.88.2",
       "mac": "c0:06:c3:38:0e:a0"
     },
@@ -860,19 +1052,22 @@
       "id": "lan:192.168.88.2:p80",
       "name": "tcp :80",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.2:p443",
       "name": "tcp :443",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.181",
       "name": "192.168.88.181 (e4:42:a6:36:e7:eb)",
       "kind": "workstation",
       "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00",
       "ip": "192.168.88.181",
       "mac": "e4:42:a6:36:e7:eb"
     },
@@ -880,63 +1075,24 @@
       "id": "lan:192.168.88.181:p445",
       "name": "tcp :445",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.181:p3389",
       "name": "tcp :3389",
       "kind": "app",
-      "source": "auto"
+      "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00"
     },
     {
       "id": "lan:192.168.88.180",
       "name": "192.168.88.180 (4c:b0:4a:d3:b7:f6)",
       "kind": "lan_device",
       "source": "auto",
+      "last_seen_at": "2026-12-27T12:22:32.842057+00:00",
       "ip": "192.168.88.180",
       "mac": "4c:b0:4a:d3:b7:f6"
-    },
-    {
-      "id": "lan:192.168.88.208",
-      "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
-      "kind": "workstation",
-      "source": "auto",
-      "ip": "192.168.88.208",
-      "mac": "34:c9:3d:44:d6:fd"
-    },
-    {
-      "id": "lan:192.168.88.208:p3389",
-      "name": "tcp :3389",
-      "kind": "app",
-      "source": "auto"
-    },
-    {
-      "id": "lan:192.168.88.245",
-      "name": "192.168.88.245 (48:b0:2d:13:62:63)",
-      "kind": "workstation",
-      "source": "auto",
-      "ip": "192.168.88.245",
-      "mac": "48:b0:2d:13:62:63"
-    },
-    {
-      "id": "lan:192.168.88.245:p445",
-      "name": "tcp :445",
-      "kind": "app",
-      "source": "auto"
-    },
-    {
-      "id": "lan:192.168.88.245:p8008",
-      "name": "tcp :8008",
-      "kind": "app",
-      "source": "auto"
-    },
-    {
-      "id": "lan:192.168.88.222",
-      "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
-      "kind": "lan_device",
-      "source": "auto",
-      "ip": "192.168.88.222",
-      "mac": "e8:fb:1c:43:dd:bb"
     },
     {
       "id": "internet",
@@ -1049,6 +1205,11 @@
       "kind": "egress"
     },
     {
+      "id": "egress:homelable.stuartjatkinson.co.uk",
+      "name": "homelable.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
       "id": "egress:homepage.stuartjatkinson.co.uk",
       "name": "homepage.stuartjatkinson.co.uk",
       "kind": "egress"
@@ -1089,6 +1250,11 @@
       "kind": "egress"
     },
     {
+      "id": "egress:librenms.stuartjatkinson.co.uk",
+      "name": "librenms.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
       "id": "egress:litellm.stuartjatkinson.co.uk",
       "name": "litellm.stuartjatkinson.co.uk",
       "kind": "egress"
@@ -1126,6 +1292,11 @@
     {
       "id": "egress:neo4j.stuartjatkinson.co.uk",
       "name": "neo4j.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:neovalues.stuartjatkinson.co.uk",
+      "name": "neovalues.stuartjatkinson.co.uk",
       "kind": "egress"
     },
     {
@@ -1186,6 +1357,11 @@
     {
       "id": "egress:stalwart-mail.stuartjatkinson.co.uk",
       "name": "stalwart-mail.stuartjatkinson.co.uk",
+      "kind": "egress"
+    },
+    {
+      "id": "egress:stratum.stuartjatkinson.co.uk",
+      "name": "stratum.stuartjatkinson.co.uk",
       "kind": "egress"
     },
     {
@@ -1263,6 +1439,21 @@
     {
       "a": "dev-desktop",
       "b": "pve-desktop-lab:pve",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:1202",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:ct:1202",
+      "b": "192.168.88.4:1202:app:mariadbd:3306",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:ct:1202",
+      "b": "192.168.88.4:1202:app:nginx:80",
       "type": "contains"
     },
     {
@@ -1403,6 +1594,16 @@
     {
       "a": "pve-desktop-lab:pve",
       "b": "pve-desktop-lab:ct:6802",
+      "type": "contains"
+    },
+    {
+      "a": "pve-desktop-lab:pve",
+      "b": "pve-desktop-lab:ct:7002",
+      "type": "contains"
+    },
+    {
+      "a": "area:office",
+      "b": "chest-of-drawers-gvg2",
       "type": "contains"
     },
     {
@@ -1707,6 +1908,21 @@
     },
     {
       "a": "pve-sja-nas:pve",
+      "b": "pve-sja-nas:ct:2204",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2204",
+      "b": "192.168.88.3:2204:app:rclone:3000",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:ct:2204",
+      "b": "192.168.88.3:2204:app:rclone:5572",
+      "type": "contains"
+    },
+    {
+      "a": "pve-sja-nas:pve",
       "b": "pve-sja-nas:ct:2405",
       "type": "contains"
     },
@@ -1922,6 +2138,11 @@
     },
     {
       "a": "lan:192.168.88.195",
+      "b": "lan:192.168.88.195:p443",
+      "type": "contains"
+    },
+    {
+      "a": "lan:192.168.88.195",
       "b": "lan:192.168.88.195:p445",
       "type": "contains"
     },
@@ -1966,34 +2187,9 @@
       "type": "contains"
     },
     {
-      "a": "lan-discovered",
-      "b": "lan:192.168.88.208",
-      "type": "contains"
-    },
-    {
-      "a": "lan:192.168.88.208",
-      "b": "lan:192.168.88.208:p3389",
-      "type": "contains"
-    },
-    {
-      "a": "lan-discovered",
-      "b": "lan:192.168.88.245",
-      "type": "contains"
-    },
-    {
-      "a": "lan:192.168.88.245",
-      "b": "lan:192.168.88.245:p445",
-      "type": "contains"
-    },
-    {
-      "a": "lan:192.168.88.245",
-      "b": "lan:192.168.88.245:p8008",
-      "type": "contains"
-    },
-    {
-      "a": "lan-discovered",
-      "b": "lan:192.168.88.222",
-      "type": "contains"
+      "a": "chest-of-drawers-gvg2",
+      "b": "area:office",
+      "type": "P276"
     },
     {
       "a": "pve-sja-nas:ct:1207",
@@ -2207,6 +2403,16 @@
     },
     {
       "a": "pve-sja-nas:ct:1207",
+      "b": "egress:homelable.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:homelable.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
       "b": "egress:homepage.stuartjatkinson.co.uk",
       "type": "egress"
     },
@@ -2287,6 +2493,16 @@
     },
     {
       "a": "pve-sja-nas:ct:1207",
+      "b": "egress:librenms.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:librenms.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
       "b": "egress:litellm.stuartjatkinson.co.uk",
       "type": "egress"
     },
@@ -2362,6 +2578,16 @@
     },
     {
       "a": "egress:neo4j.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
+      "b": "egress:neovalues.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:neovalues.stuartjatkinson.co.uk",
       "b": "internet",
       "type": "egress"
     },
@@ -2497,6 +2723,16 @@
     },
     {
       "a": "pve-sja-nas:ct:1207",
+      "b": "egress:stratum.stuartjatkinson.co.uk",
+      "type": "egress"
+    },
+    {
+      "a": "egress:stratum.stuartjatkinson.co.uk",
+      "b": "internet",
+      "type": "egress"
+    },
+    {
+      "a": "pve-sja-nas:ct:1207",
       "b": "egress:traefik.stuartjatkinson.co.uk",
       "type": "egress"
     },
@@ -2607,240 +2843,342 @@
       "location": {
         "qid": "Q2221906",
         "label": "Geographic location",
-        "domain": "structure"
+        "domain": "structure",
+        "bfo": "BFO:0000029",
+        "note": "site \u2014 a spatial region that can be occupied"
       },
       "building": {
         "qid": "Q41176",
         "label": "Building",
-        "domain": "structure"
+        "domain": "structure",
+        "bfo": "BFO:0000040",
+        "note": "material entity containing rooms"
       },
       "room": {
         "qid": "Q180516",
         "label": "Room",
-        "domain": "structure"
+        "domain": "structure",
+        "bfo": "BFO:0000029",
+        "note": "site \u2014 bounded space occupied by furniture/devices"
+      },
+      "boundary": {
+        "qid": "Q4917288",
+        "label": "Material boundary (floor/ceiling/surface)",
+        "domain": "structure",
+        "bfo": "BFO:0000140",
+        "note": "mereological part \u2014 constitutive surface that bounds a site"
+      },
+      "wall": {
+        "qid": "Q35702",
+        "label": "Wall",
+        "domain": "structure",
+        "bfo": "BFO:0000140",
+        "note": "vertical material boundary \u2014 part of room or building"
       },
       "furniture": {
         "qid": "Q14745",
         "label": "Furniture",
-        "domain": "structure"
+        "domain": "product",
+        "bfo": "BFO:0000040",
+        "note": "independent material entity \u2014 located_in room, not part_of it"
       },
       "floor": {
         "qid": "Q217164",
-        "label": "Floor",
-        "domain": "structure"
+        "label": "Floor zone",
+        "domain": "structure",
+        "bfo": "BFO:0000006",
+        "note": "spatial zone at base of room"
       },
       "surface": {
         "qid": "Q484298",
         "label": "Surface",
-        "domain": "structure"
+        "domain": "structure",
+        "bfo": "BFO:0000140"
       },
       "container": {
         "qid": "Q987767",
         "label": "Container",
-        "domain": "product"
+        "domain": "product",
+        "bfo": "BFO:0000040"
       },
       "object": {
         "qid": "Q488383",
         "label": "Physical object",
-        "domain": "product"
+        "domain": "product",
+        "bfo": "BFO:0000040"
       },
       "item": {
         "qid": "Q488383",
         "label": "Physical item",
-        "domain": "product"
+        "domain": "product",
+        "bfo": "BFO:0000040"
       },
       "device": {
         "qid": "Q68",
         "label": "Computer / device",
-        "domain": "product"
+        "domain": "product",
+        "bfo": "BFO:0000040"
       },
       "router": {
         "qid": "Q5318",
         "label": "Router",
-        "domain": "network"
+        "domain": "network",
+        "bfo": "BFO:0000040"
       },
       "network": {
         "qid": "Q1301371",
         "label": "Computer network",
-        "domain": "network"
+        "domain": "network",
+        "bfo": "BFO:0000029"
       },
       "workstation": {
         "qid": "Q192521",
         "label": "Workstation",
-        "domain": "network"
+        "domain": "network",
+        "bfo": "BFO:0000040"
       },
       "iot": {
         "qid": "Q193040",
         "label": "Embedded / IoT system",
-        "domain": "network"
+        "domain": "network",
+        "bfo": "BFO:0000040"
       },
       "lan_device": {
         "qid": "Q68",
         "label": "LAN device",
-        "domain": "network"
+        "domain": "network",
+        "bfo": "BFO:0000040"
       },
       "hypervisor": {
         "qid": "Q1074299",
         "label": "Hypervisor",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000040"
       },
       "os": {
         "qid": "Q9135",
         "label": "Operating system",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000031"
       },
       "vm": {
         "qid": "Q192724",
         "label": "Virtual machine",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000040"
       },
       "lxc": {
         "qid": "Q17008074",
         "label": "OS-level container (LXC)",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000040"
       },
       "podman": {
         "qid": "Q17008074",
         "label": "Container runtime (Podman)",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000040"
       },
       "docker": {
         "qid": "Q17008074",
         "label": "Container runtime (Docker)",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000040"
       },
       "app": {
         "qid": "Q166142",
         "label": "Application software",
-        "domain": "compute"
+        "domain": "compute",
+        "bfo": "BFO:0000031"
       },
       "electrical": {
         "qid": "Q189210",
         "label": "Electrical wiring / circuit",
-        "domain": "electrical"
+        "domain": "electrical",
+        "bfo": "BFO:0000040"
       },
       "water": {
         "qid": "Q159719",
         "label": "Plumbing / water system",
-        "domain": "water"
+        "domain": "water",
+        "bfo": "BFO:0000040"
       }
     },
     "edges": {
-      "P276": {
-        "label": "located in",
-        "domain": "structure"
-      },
       "P361": {
         "label": "part of",
-        "domain": "structure"
+        "domain": "structure",
+        "direction": "incoming",
+        "bfo": "BFO:0000050",
+        "note": "mereological \u2014 child IS a constitutive part of parent"
+      },
+      "P527": {
+        "label": "has part",
+        "domain": "structure",
+        "direction": "outgoing",
+        "bfo": "BFO:0000051",
+        "note": "inverse of P361 \u2014 parent structurally contains child"
+      },
+      "P276": {
+        "label": "located in",
+        "domain": "structure",
+        "direction": "incoming",
+        "bfo": "RO:0001025",
+        "note": "spatial occupancy \u2014 child occupies the site of parent"
       },
       "P2789": {
         "label": "connects with",
-        "domain": "network"
+        "domain": "network",
+        "direction": "both",
+        "bfo": "RO:0002220",
+        "note": "physical adjacency or support"
       },
       "P2283": {
         "label": "powered by / uses",
-        "domain": "electrical"
+        "domain": "electrical",
+        "direction": "incoming",
+        "bfo": "RO:0000053",
+        "note": "utility dependency \u2014 child depends on parent for supply"
       }
     },
     "containment": {
-      "furniture": [
-        "floor",
+      "boundary": [
+        "building",
+        "furniture",
+        "room"
+      ],
+      "wall": [
+        "building",
         "room"
       ],
       "floor": [
+        "building",
         "room"
       ],
       "surface": [
+        "boundary",
         "container",
-        "floor",
-        "furniture",
-        "room",
-        "surface"
-      ],
-      "container": [
-        "container",
-        "floor",
-        "furniture",
-        "room",
-        "surface"
-      ],
-      "object": [
-        "container",
-        "floor",
-        "furniture",
-        "room",
-        "surface"
-      ],
-      "item": [
-        "container",
-        "floor",
-        "furniture",
-        "room",
-        "surface"
-      ],
-      "electrical": [
-        "electrical",
-        "floor",
-        "furniture",
-        "room",
-        "surface"
-      ],
-      "water": [
         "floor",
         "furniture",
         "room",
         "surface",
+        "wall"
+      ],
+      "furniture": [
+        "boundary",
+        "container",
+        "floor",
+        "room",
+        "surface"
+      ],
+      "container": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "object": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "item": [
+        "boundary",
+        "container",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "electrical": [
+        "boundary",
+        "building",
+        "electrical",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall"
+      ],
+      "water": [
+        "boundary",
+        "building",
+        "floor",
+        "furniture",
+        "room",
+        "surface",
+        "wall",
         "water"
       ],
       "network": [
+        "boundary",
+        "building",
         "device",
         "floor",
         "furniture",
         "network",
         "room",
         "router",
-        "surface"
+        "surface",
+        "wall"
       ],
       "router": [
+        "boundary",
         "container",
         "floor",
         "furniture",
         "network",
         "room",
-        "surface"
+        "surface",
+        "wall"
       ],
       "device": [
+        "boundary",
         "container",
         "floor",
         "furniture",
         "network",
         "room",
-        "surface"
+        "surface",
+        "wall"
       ],
       "workstation": [
+        "boundary",
         "container",
         "floor",
         "furniture",
         "network",
         "room",
-        "surface"
+        "surface",
+        "wall"
       ],
       "iot": [
+        "boundary",
         "container",
         "floor",
         "furniture",
         "network",
         "room",
-        "surface"
+        "surface",
+        "wall"
       ],
       "lan_device": [
+        "boundary",
         "container",
         "floor",
         "furniture",
         "network",
         "room",
-        "surface"
+        "surface",
+        "wall"
       ],
       "hypervisor": [
         "device",
@@ -2895,129 +3233,135 @@
         "podman",
         "vm",
         "workstation"
-      ],
-      "building": [
-        "location"
       ]
     },
     "edge_rules": {
-      "furniture": {
-        "P276": [
-          "floor",
-          "room"
-        ],
+      "boundary": {
+        "P276": [],
         "P361": [
-          "floor",
+          "building",
+          "furniture",
           "room"
         ],
-        "P2789": [],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water",
+          "boundary",
+          "wall",
+          "floor"
+        ],
         "P2283": [
-          "electrical"
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "surface",
+          "electrical",
+          "water",
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
+        ]
+      },
+      "wall": {
+        "P276": [],
+        "P361": [
+          "building",
+          "room"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water",
+          "boundary",
+          "wall",
+          "floor"
+        ],
+        "P2283": [
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "surface",
+          "electrical",
+          "water",
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
         ]
       },
       "floor": {
-        "P276": [
-          "room"
-        ],
+        "P276": [],
         "P361": [
+          "building",
           "room"
         ],
-        "P2789": [],
-        "P2283": []
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water",
+          "boundary",
+          "wall",
+          "floor"
+        ],
+        "P2283": [],
+        "P527": [
+          "surface",
+          "electrical",
+          "water",
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
+        ]
       },
       "surface": {
-        "P276": [
-          "container",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
+        "P276": [],
         "P361": [
+          "boundary",
           "container",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
-        "P2789": [],
-        "P2283": []
-      },
-      "container": {
-        "P276": [
-          "container",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
-        "P361": [],
-        "P2789": [],
-        "P2283": []
-      },
-      "object": {
-        "P276": [
-          "container",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
-        "P361": [],
-        "P2789": [],
-        "P2283": []
-      },
-      "item": {
-        "P276": [
-          "container",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
-        "P361": [],
-        "P2789": [],
-        "P2283": []
-      },
-      "electrical": {
-        "P276": [
-          "electrical",
-          "floor",
-          "furniture",
-          "room",
-          "surface"
-        ],
-        "P361": [],
-        "P2789": [],
-        "P2283": []
-      },
-      "water": {
-        "P276": [
           "floor",
           "furniture",
           "room",
           "surface",
-          "water"
+          "wall"
         ],
-        "P361": [],
-        "P2789": [
+        "P2789": [],
+        "P2283": [],
+        "P527": [
+          "surface",
+          "electrical",
+          "water",
           "network",
-          "router",
           "device",
           "workstation",
           "iot",
-          "water"
-        ],
-        "P2283": []
+          "lan_device"
+        ]
       },
-      "network": {
+      "furniture": {
         "P276": [
-          "device",
+          "boundary",
+          "container",
           "floor",
-          "furniture",
-          "network",
           "room",
-          "router",
           "surface"
         ],
         "P361": [],
@@ -3027,20 +3371,184 @@
           "device",
           "workstation",
           "iot",
-          "water"
+          "water",
+          "boundary",
+          "wall",
+          "floor"
         ],
         "P2283": [
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "boundary",
+          "surface",
+          "electrical",
+          "water",
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
+        ]
+      },
+      "container": {
+        "P276": [
+          "boundary",
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "wall"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": [],
+        "P527": [
+          "surface",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
+        ]
+      },
+      "object": {
+        "P276": [
+          "boundary",
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "wall"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": [],
+        "P527": []
+      },
+      "item": {
+        "P276": [
+          "boundary",
+          "container",
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "wall"
+        ],
+        "P361": [],
+        "P2789": [],
+        "P2283": [],
+        "P527": []
+      },
+      "electrical": {
+        "P276": [],
+        "P361": [
+          "boundary",
+          "building",
+          "electrical",
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "wall"
+        ],
+        "P2789": [],
+        "P2283": [],
+        "P527": [
           "electrical"
+        ]
+      },
+      "water": {
+        "P276": [],
+        "P361": [
+          "boundary",
+          "building",
+          "floor",
+          "furniture",
+          "room",
+          "surface",
+          "wall",
+          "water"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water",
+          "boundary",
+          "wall",
+          "floor"
+        ],
+        "P2283": [],
+        "P527": [
+          "water"
+        ]
+      },
+      "network": {
+        "P276": [
+          "boundary",
+          "building",
+          "device",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "router",
+          "surface",
+          "wall"
+        ],
+        "P361": [
+          "boundary",
+          "building",
+          "device",
+          "floor",
+          "furniture",
+          "network",
+          "room",
+          "router",
+          "surface",
+          "wall"
+        ],
+        "P2789": [
+          "network",
+          "router",
+          "device",
+          "workstation",
+          "iot",
+          "water",
+          "boundary",
+          "wall",
+          "floor"
+        ],
+        "P2283": [
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
         ]
       },
       "router": {
         "P276": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P361": [],
         "P2789": [
@@ -3049,28 +3557,40 @@
           "device",
           "workstation",
           "iot",
-          "water"
+          "water",
+          "boundary",
+          "wall",
+          "floor"
         ],
         "P2283": [
-          "electrical"
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "network"
         ]
       },
       "device": {
         "P276": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P361": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P2789": [
           "network",
@@ -3078,28 +3598,47 @@
           "device",
           "workstation",
           "iot",
-          "water"
+          "water",
+          "boundary",
+          "wall",
+          "floor"
         ],
         "P2283": [
-          "electrical"
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "network",
+          "hypervisor",
+          "os",
+          "vm",
+          "lxc",
+          "podman",
+          "docker",
+          "app"
         ]
       },
       "workstation": {
         "P276": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P361": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P2789": [
           "network",
@@ -3107,28 +3646,46 @@
           "device",
           "workstation",
           "iot",
-          "water"
+          "water",
+          "boundary",
+          "wall",
+          "floor"
         ],
         "P2283": [
-          "electrical"
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "hypervisor",
+          "os",
+          "vm",
+          "lxc",
+          "podman",
+          "docker",
+          "app"
         ]
       },
       "iot": {
         "P276": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P361": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P2789": [
           "network",
@@ -3136,31 +3693,50 @@
           "device",
           "workstation",
           "iot",
-          "water"
+          "water",
+          "boundary",
+          "wall",
+          "floor"
         ],
         "P2283": [
-          "electrical"
+          "electrical",
+          "boundary",
+          "wall"
+        ],
+        "P527": [
+          "hypervisor",
+          "os",
+          "app"
         ]
       },
       "lan_device": {
         "P276": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P361": [
+          "boundary",
           "container",
           "floor",
           "furniture",
           "network",
           "room",
-          "surface"
+          "surface",
+          "wall"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "hypervisor",
+          "os",
+          "app"
+        ]
       },
       "hypervisor": {
         "P276": [],
@@ -3172,7 +3748,13 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "os",
+          "vm",
+          "lxc",
+          "app"
+        ]
       },
       "os": {
         "P276": [],
@@ -3186,7 +3768,15 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "hypervisor",
+          "vm",
+          "lxc",
+          "podman",
+          "docker",
+          "app"
+        ]
       },
       "vm": {
         "P276": [],
@@ -3197,7 +3787,13 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "os",
+          "podman",
+          "docker",
+          "app"
+        ]
       },
       "lxc": {
         "P276": [],
@@ -3208,7 +3804,13 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "os",
+          "podman",
+          "docker",
+          "app"
+        ]
       },
       "podman": {
         "P276": [],
@@ -3220,7 +3822,10 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "app"
+        ]
       },
       "docker": {
         "P276": [],
@@ -3232,7 +3837,10 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": [
+          "app"
+        ]
       },
       "app": {
         "P276": [],
@@ -3249,18 +3857,49 @@
           "workstation"
         ],
         "P2789": [],
-        "P2283": []
+        "P2283": [],
+        "P527": []
       },
       "building": {
-        "P276": [
-          "location"
+        "P276": [],
+        "P361": [],
+        "P2789": [],
+        "P2283": [],
+        "P527": [
+          "boundary",
+          "wall",
+          "floor",
+          "electrical",
+          "water",
+          "network"
+        ]
+      },
+      "room": {
+        "P276": [],
+        "P361": [],
+        "P2789": [],
+        "P2283": [],
+        "P527": [
+          "boundary",
+          "wall",
+          "floor",
+          "surface",
+          "electrical",
+          "water",
+          "network",
+          "device",
+          "workstation",
+          "iot",
+          "lan_device"
         ]
       }
     },
     "utility_edges": [
-      "power",
-      "ethernet",
-      "water"
+      "P2283",
+      "P2789",
+      "P276",
+      "P361",
+      "P527"
     ]
   },
   "unnamed_autos": [
@@ -3268,6 +3907,21 @@
       "id": "pve-desktop-lab:pve",
       "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
       "kind": "hypervisor"
+    },
+    {
+      "id": "pve-desktop-lab:ct:1202",
+      "name": "CT 1202 \u00b7 librenms",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.4:1202:app:mariadbd:3306",
+      "name": "mariadbd :3306",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.4:1202:app:nginx:80",
+      "name": "nginx :80",
+      "kind": "app"
     },
     {
       "id": "pve-desktop-lab:ct:2009",
@@ -3407,6 +4061,11 @@
     {
       "id": "pve-desktop-lab:ct:6802",
       "name": "CT 6802 \u00b7 odoo",
+      "kind": "lxc"
+    },
+    {
+      "id": "pve-desktop-lab:ct:7002",
+      "name": "CT 7002 \u00b7 neovalues",
       "kind": "lxc"
     },
     {
@@ -3685,6 +4344,21 @@
       "kind": "app"
     },
     {
+      "id": "pve-sja-nas:ct:2204",
+      "name": "CT 2204 \u00b7 rclone",
+      "kind": "lxc"
+    },
+    {
+      "id": "192.168.88.3:2204:app:rclone:3000",
+      "name": "rclone :3000",
+      "kind": "app"
+    },
+    {
+      "id": "192.168.88.3:2204:app:rclone:5572",
+      "name": "rclone :5572",
+      "kind": "app"
+    },
+    {
       "id": "pve-sja-nas:ct:2405",
       "name": "CT 2405 \u00b7 redis",
       "kind": "lxc"
@@ -3900,6 +4574,11 @@
       "kind": "app"
     },
     {
+      "id": "lan:192.168.88.195:p443",
+      "name": "tcp :443",
+      "kind": "app"
+    },
+    {
       "id": "lan:192.168.88.195:p445",
       "name": "tcp :445",
       "kind": "app"
@@ -3943,37 +4622,7 @@
       "id": "lan:192.168.88.180",
       "name": "192.168.88.180 (4c:b0:4a:d3:b7:f6)",
       "kind": "lan_device"
-    },
-    {
-      "id": "lan:192.168.88.208",
-      "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
-      "kind": "workstation"
-    },
-    {
-      "id": "lan:192.168.88.208:p3389",
-      "name": "tcp :3389",
-      "kind": "app"
-    },
-    {
-      "id": "lan:192.168.88.245",
-      "name": "192.168.88.245 (48:b0:2d:13:62:63)",
-      "kind": "workstation"
-    },
-    {
-      "id": "lan:192.168.88.245:p445",
-      "name": "tcp :445",
-      "kind": "app"
-    },
-    {
-      "id": "lan:192.168.88.245:p8008",
-      "name": "tcp :8008",
-      "kind": "app"
-    },
-    {
-      "id": "lan:192.168.88.222",
-      "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
-      "kind": "lan_device"
     }
   ],
-  "updated_at": "2026-12-25T01:58:09.895063+00:00"
+  "updated_at": "2026-12-27T12:22:32.845930+00:00"
 }

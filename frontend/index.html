@@ -6,11 +6,12 @@
   <title>Atelier-Oikos — House & Compute Shell Waterfall</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="/tokens/web.css" />
+  <script defer src="/static/floor-plan.js"></script>
   <script defer src="/static/app.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="flex flex-col h-screen overflow-hidden" x-data="page()" x-init="init()" x-cloak>
-  <!-- 6-Step Waterfall Nav (Access -> Daemons -> Scans -> Synthesize -> DAG -> House) -->
+<body class="flex flex-col h-screen overflow-hidden" x-data="page()" x-init="init()" @popstate.window="syncRoute()" @beforeunload.window="if (planDirty) $event.preventDefault()" x-cloak>
+  <!-- 6-Step Waterfall Nav (House -> Access -> Daemons -> Scans -> Synthesize -> DAG) -->
   <nav class="relative flex items-center px-4 py-2.5 bg-[#1a1d27] border-b border-[#2d3148] flex-shrink-0">
     <div class="flex items-center gap-0.5 flex-shrink-0">
       <span class="text-xs font-bold tracking-wider uppercase text-cyan-400 mr-3">Atelier-Oikos</span>
@@ -38,15 +39,25 @@
                 class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
                 x-text="showAddDevice ? '✕ Close' : '+ Add New'"></button>
       </template>
-      <template x-if="step === 'house'">
-        <button @click="showAddShell = !showAddShell"
-                class="px-2.5 py-1.5 rounded-lg text-xs font-medium border border-[#2d3148] bg-[#0d0f18] hover:border-indigo-500 text-slate-200 transition-colors"
-                x-text="showAddShell ? '✕ Close' : '+ Add New'"></button>
+      <template x-if="step === 'house' && view === 'inventory'">
+        <div class="flex gap-1.5">
+          <button @click="showAddRoom = !showAddRoom; showAddShell = false" class="px-2.5 py-1.5 rounded-lg text-xs border border-[#2d3148] bg-[#0d0f18]">+ Add Room</button>
+          <button @click="showAddShell = !showAddShell; showAddRoom = false" class="px-2.5 py-1.5 rounded-lg text-xs border border-[#2d3148] bg-[#0d0f18]">+ Add Fixture or Item</button>
+        </div>
       </template>
-      <button @click="runCurrentStep()" :disabled="busy"
+      <button x-show="!view && step !== 'house'" @click="runCurrentStep()" :disabled="busy"
               class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-40 transition-colors"
               x-text="busy ? 'Running…' : actionLabel()"></button>
     </div>
+  </nav>
+
+  <nav x-show="featureViews[step]" aria-label="Stage features" class="flex flex-wrap gap-1 px-4 py-2 border-b border-[#2d3148] flex-shrink-0">
+    <template x-for="[key, label] in (featureViews[step] || [])" :key="key">
+      <a :href="featurePath(step, key)" @click="if (!$event.ctrlKey && !$event.metaKey && !$event.shiftKey && !$event.altKey) { $event.preventDefault(); go(step, key) }"
+         :aria-current="key === view ? 'page' : null"
+         :class="key === view ? 'bg-indigo-950 text-indigo-200' : 'text-slate-400 hover:text-white'"
+         class="px-3 py-1.5 rounded text-xs" x-text="label"></a>
+    </template>
   </nav>
 
   <!-- Main Workspace -->
@@ -56,6 +67,42 @@
         <span x-text="error"></span>
         <button @click="error = ''" class="ml-3 text-red-300 hover:text-white">✕</button>
       </div>
+    </template>
+    <template x-if="step === 'scans' && !view && guide?.stages?.scans">
+      <section class="mb-4 rounded-lg border border-[#2d3148] bg-[#13151f] p-3 text-xs flex flex-wrap gap-3 justify-between items-center">
+        <div>
+          <strong x-text="guide.stages[step].headline"></strong>
+          <div class="text-slate-400 mt-1" x-text="guide.stages[step].next_action"></div>
+          <p x-show="references.sources.some(s => s.stale)" class="text-amber-300 mt-1">Reconciliation includes stale reference snapshots.</p>
+        </div>
+        <button class="rounded px-3 py-1.5 bg-indigo-700 disabled:opacity-50" :disabled="busy" @click="runGuide()" x-text="busy ? 'Working…' : 'Run guided discovery & docs'"></button>
+      </section>
+    </template>
+    <details x-show="step === 'scans' && !view && guideTrace.length" class="mb-4 rounded-lg border border-[#2d3148] bg-[#13151f] p-3 text-xs">
+      <summary class="cursor-pointer font-semibold">Latest guided run</summary>
+      <template x-for="stage in guideTrace" :key="stage.step">
+        <p class="mt-1 text-slate-300" x-text="`${stage.step} · ${stage.status}: ${stage.summary}`"></p>
+      </template>
+    </details>
+    <template x-if="step === 'house' && view === 'docs'">
+      <section class="mb-4 rounded-lg border border-[#2d3148] bg-[#13151f] p-4 text-xs space-y-2">
+        <h2 class="font-bold text-sm">Living documentation</h2>
+        <select x-model="activeDoc" @change="docNotes = docs.items.find(doc => doc.id === $event.target.value)?.user_notes || ''" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1" aria-label="Select dossier">
+          <option value="">Select dossier</option>
+          <template x-for="doc in docs.items" :key="doc.id"><option :value="doc.id" x-text="doc.title"></option></template>
+        </select>
+        <button class="rounded px-2 py-1 bg-indigo-700" @click="refreshDocs()" :disabled="busy">Regenerate from saved evidence</button>
+        <a x-show="docs.items.length" href="/api/guide/docs/export" class="text-indigo-300 underline ml-2">Export Markdown</a>
+        <div x-show="activeDoc" class="grid gap-4 md:grid-cols-2">
+          <pre x-text="docs.items.find(doc => doc.id === activeDoc)?.body || ''" class="whitespace-pre-wrap"></pre>
+          <form @submit.prevent="saveDocNotes()" class="space-y-2">
+            <label class="block">Operator notes (kept when the dossier regenerates)
+              <textarea x-model="docNotes" rows="6" class="block w-full bg-[#0d0f18] border border-[#2d3148] rounded p-2"></textarea>
+            </label>
+            <button class="rounded px-2 py-1 bg-indigo-700" :disabled="busy">Save notes</button>
+          </form>
+        </div>
+      </section>
     </template>
     <!-- Step 1: Connect -->
     <template x-if="step === 'access'">
@@ -114,10 +161,11 @@
                 <div>
                   <div class="text-xs font-semibold text-white" x-text="d.name"></div>
                   <div class="text-[11px] font-mono text-slate-400" x-text="`${d.ip} · ${d.method} · area: ${d.area_id}`"></div>
+                  <div x-show="d.stale" class="text-[11px] text-amber-300" x-text="d.stale ? 'Last good: ' + new Date(d.captured_at).toLocaleString() + (d.detail ? ' · ' + d.detail : '') : ''"></div>
                 </div>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono border"
                       :class="d.reachable === true ? 'bg-emerald-950/60 text-emerald-300 border-emerald-700/60' : (d.reachable === false ? 'bg-red-950/60 text-red-300 border-red-700/60' : 'bg-[#1a1d27] text-slate-400 border-[#2d3148]')"
-                      x-text="d.reachable === true ? 'Connected ✓' : (d.reachable === false ? 'Unreachable' : 'Not tested')"></span>
+                      x-text="d.stale ? 'Unreachable · stale' : (d.reachable === true ? 'Connected ✓' : (d.reachable === false ? 'Unreachable' : 'Not tested'))"></span>
               </div>
             </template>
           </div>
@@ -158,10 +206,11 @@
               <div class="p-3 rounded-lg bg-[#0d0f18] border border-[#2d3148]">
                 <div class="flex items-center justify-between mb-1">
                   <span class="text-xs font-semibold text-white" x-text="item.name"></span>
-                  <span class="text-[10px] font-mono" :class="item.status === 'ready' ? 'text-emerald-300' : 'text-amber-300'" x-text="item.status"></span>
+                  <span class="text-[10px] font-mono" :class="item.status === 'ready' ? 'text-emerald-300' : 'text-amber-300'" x-text="item.status + (item.stale ? ' · stale' : '')"></span>
                 </div>
                 <div class="text-[11px] text-slate-400" x-text="`Needed: ${item.required_for_shells}`"></div>
                 <div class="text-[11px] text-slate-500" x-text="`Optional: ${item.optional_daemons}`"></div>
+                <div x-show="item.stale" class="text-[11px] text-amber-300" x-text="item.stale ? 'Last good: ' + new Date(item.captured_at).toLocaleString() + ((item.detected || []).length ? ' · ' + item.detected.join(', ') : '') : ''"></div>
               </div>
             </template>
           </div>
@@ -169,14 +218,14 @@
       </div>
     </template>
 
-    <!-- Step 3: Discover -->
-    <template x-if="step === 'scans'">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 h-full">
-        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto">
+    <!-- Step 3: Discovery and reference evidence -->
+    <template x-if="step === 'scans' && !view">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[60vh]">
           <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Discovered Devices &amp; Containers</div>
           <div class="space-y-2" x-html="renderShellsHtml(scans.tree)"></div>
         </div>
-        <div class="bg-[#0d0f18] border border-[#2d3148] rounded-xl p-4 overflow-y-auto font-mono text-[11px]">
+        <div class="bg-[#0d0f18] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[60vh] font-mono text-[11px]">
           <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Discovery Log</div>
           <template x-for="(l, i) in scans.log" :key="i">
             <div class="text-slate-300 leading-relaxed" x-text="l"></div>
@@ -185,13 +234,177 @@
       </div>
     </template>
 
-    <!-- Step 4: Map (Entity Resolution, Type Rules & HA Export) -->
-    <template x-if="step === 'synthesize'">
+    <template x-if="step === 'scans' && view === 'references'">
+        <section class="lg:col-span-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-bold">Reference Scanners &amp; Inventory Feeds</h2>
+              <p class="text-xs text-slate-400">Read-only snapshots from Scanopy, NetBox, Stratum, Homelable, and LibreNMS via Infisical-injected tokens — never triggers destructive sweeps or mutates your House.</p>
+            </div>
+            <button type="button" class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium disabled:opacity-50" @click="refreshReferences()" :disabled="refreshingReferences" x-text="refreshingReferences ? 'Reading 5 feeds…' : '↻ Refresh references'"></button>
+          </div>
+          <div class="text-xs text-slate-400" x-show="!references.sources.length">No reference check yet.</div>
+          <div class="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-5 gap-3">
+            <template x-for="source in references.sources" :key="source.name">
+              <article class="rounded-lg bg-[#0d0f18] border border-[#2d3148] p-3 text-xs flex flex-col">
+                <div class="flex items-center justify-between gap-2">
+                  <a class="font-bold text-indigo-300 hover:underline" :href="source.url" target="_blank" rel="noopener noreferrer" x-text="source.name"></a>
+                  <span class="text-[10px] font-mono px-1.5 py-0.5 rounded" :class="source.state === 'read' ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-700/50' : 'bg-amber-950/60 text-amber-300 border border-amber-700/50'" x-text="source.state + (source.stale ? ' · stale' : '')"></span>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-1" x-text="source.detail"></p>
+                <p class="text-[10px] text-slate-500 mb-1.5" x-show="source.captured_at" x-text="source.captured_at ? (source.state === 'read' ? 'Read: ' : 'Cached from: ') + new Date(source.captured_at).toLocaleString() : ''"></p>
+                <template x-for="[label, collection] in Object.entries(source.collections || {})" :key="label">
+                  <details class="mt-1 border-t border-[#1e2030] pt-1">
+                    <summary class="cursor-pointer text-[11px] text-slate-200 font-medium" x-text="label + ': ' + collection.count + (collection.truncated ? '+' : '')"></summary>
+                    <p class="ml-2 mt-0.5 text-[10px] text-slate-400 break-words" x-text="collection.items.slice(0, 10).map(row => row.name || row.prefix || row.address || row.label || row.hostname || row.ifName || row.id).join(', ') || 'No records'"></p>
+                    <p class="ml-2 text-[10px] text-slate-500" x-show="collection.items.length > 10">Showing first 10 records.</p>
+                  </details>
+                </template>
+              </article>
+            </template>
+          </div>
+        </section>
+    </template>
+
+    <template x-if="step === 'scans' && view === 'comparison'">
+        <section class="lg:col-span-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-x-auto">
+          <div class="mb-2.5">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Output Schema Overlay — Homelab Scanners ↔ Atelier-Oikos 12-Layer Anatomy</div>
+            <p class="text-xs text-slate-400">How each scanner's saved snapshot maps onto the Oikos layers.</p>
+            <p x-show="references.sources.some(s => s.stale)" class="text-xs text-amber-300" x-text="'Stale snapshots: ' + references.sources.filter(s => s.stale).map(s => s.name).join(', ')"></p>
+          </div>
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="border-b border-[#2d3148] text-[10px] uppercase tracking-wider text-slate-400">
+                <th class="py-2 pr-3">Anatomical Layer</th>
+                <th class="py-2 px-2 text-emerald-300">Atelier-Oikos</th>
+                <th class="py-2 px-2 text-indigo-300">Scanopy</th>
+                <th class="py-2 px-2 text-cyan-300">NetBox</th>
+                <th class="py-2 px-2 text-violet-300">Stratum</th>
+                <th class="py-2 px-2 text-amber-300">Homelable</th>
+                <th class="py-2 pl-2 text-sky-300">LibreNMS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template x-for="row in (references.schema_overlay || [])" :key="row.layer">
+                <tr class="border-b border-[#1e2030] align-top">
+                  <td class="py-2 pr-3 min-w-[180px]">
+                    <div class="font-semibold text-white" x-text="row.layer"></div>
+                    <div class="text-[9px] font-mono text-slate-500 mt-0.5" x-text="row.ontology"></div>
+                  </td>
+                  <template x-for="col in ['oikos', 'Scanopy', 'NetBox', 'Stratum', 'Homelable', 'LibreNMS']" :key="col">
+                    <td class="py-2 px-2 min-w-[155px]">
+                      <div class="flex items-center gap-1.5 mb-0.5" x-show="row[col] && row[col].count !== null && row[col].count !== undefined">
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-mono" :class="col === 'oikos' ? 'bg-emerald-950/70 text-emerald-300 border border-emerald-700/50' : 'bg-[#0d0f18] text-slate-200 border border-[#2d3148]'" x-text="row[col].count + ' items'"></span>
+                      </div>
+                      <div class="font-mono text-[10px] leading-snug" :class="col === 'oikos' ? 'text-emerald-200/90' : 'text-slate-400'" x-text="(row[col] && row[col].schema) || '—'"></div>
+                    </td>
+                  </template>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </section>
+    </template>
+
+    <!-- Step 4: Map and focused mapping tools -->
+    <template x-if="step === 'synthesize' && !view">
+      <div class="space-y-4">
+        <section class="grid gap-4 md:grid-cols-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs">
+          <div>
+            <h2 class="font-bold text-sm">Site sketch · north up</h2>
+            <p x-show="!siteSketch()" class="text-slate-400 mt-2">Set the building position or add a site outline to preview the map. No coordinates are sent to a map provider.</p>
+            <template x-if="siteSketch()">
+              <svg viewBox="0 0 400 190" role="img" aria-label="North-up site footprint and orientation" class="w-full max-h-52">
+                <text x="18" y="25" fill="#cbd5e1">↑ N</text>
+                <polygon :points="siteSketch().site" fill="#164e63" fill-opacity=".4" stroke="#67e8f9"></polygon>
+                <polygon :points="siteSketch().outline" fill="#4338ca" fill-opacity=".55" stroke="#a5b4fc"></polygon>
+                <circle x-show="siteSketch().marker" :cx="siteSketch().marker?.[0]" :cy="siteSketch().marker?.[1]" r="4" fill="#fcd34d"></circle>
+                <path x-show="siteSketch().marker && siteSketch().bearing !== null" d="M 0 0 V -25 L -4 -18 M 0 -25 L 4 -18" fill="none" stroke="#fcd34d" :transform="`translate(${siteSketch().marker?.join(' ') || '0 0'}) rotate(${siteSketch().bearing || 0})`"></path>
+              </svg>
+            </template>
+          </div>
+          <div>
+            <h2 class="font-bold text-sm mb-2">Rooms by floor</h2>
+            <template x-for="floor in (house.floors || [])" :key="floor.floor_id">
+              <div class="border-b border-[#2d3148] pb-2 mb-2">
+                <strong x-text="`${floor.name} · level ${floor.level ?? 'unset'}`"></strong>
+                <div class="flex gap-2 flex-wrap mt-1">
+                  <template x-for="room in floorRooms(floor)" :key="room.area_id">
+                    <button class="text-indigo-300 underline" @click="reviewMapField({node_id: 'area:' + room.area_id})" x-text="'🚪 ' + room.name"></button>
+                  </template>
+                  <span x-show="!floorRooms(floor).length" class="text-slate-400">No assigned rooms</span>
+                </div>
+              </div>
+            </template>
+          </div>
+        </section>
+          <section class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs space-y-3">
+            <h2 class="font-bold text-sm">Map requirements</h2>
+            <p class="text-slate-400">Physical facts need confirmation; scanner and Wikidata evidence never fills these fields automatically.</p>
+            <p x-show="!mapProfile.gaps.length" class="text-emerald-300">Building position, applicable orientation, and room floors are set.</p>
+            <template x-for="gap in mapProfile.gaps" :key="gap.node_id + gap.field">
+              <button class="block text-left text-amber-300 underline" @click="reviewMapField(gap)" x-text="gap.label"></button>
+            </template>
+          </section>
+      </div>
+    </template>
+
+    <template x-if="step === 'synthesize' && view === 'vocabulary'">
+          <section class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs space-y-3">
+            <h2 class="font-bold text-sm">Wikidata vocabulary evidence</h2>
+            <div class="flex flex-wrap gap-2">
+              <select x-model="evidenceKind" aria-label="Seed class" :disabled="evidenceBusy" @change="evidence = null; loadEvidence()" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                <template x-for="[kind, cls] in Object.entries(synthesis.rules?.types || {}).filter(([_, c]) => c.qid)" :key="kind">
+                  <option :value="kind" x-text="`${cls.label} (${cls.qid})`"></option>
+                </template>
+              </select>
+              <select x-model="evidenceMode" aria-label="Evidence type" :disabled="evidenceBusy" @change="evidence = null; loadEvidence()" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                <option value="classes">Direct subclasses</option><option value="neighbors">One-hop terms</option><option value="properties">Outgoing properties</option>
+              </select>
+              <button @click="loadEvidence(true)" :disabled="evidenceBusy" class="rounded bg-indigo-700 px-2 py-1 disabled:opacity-50" x-text="evidenceBusy ? 'Loading…' : 'Query Wikidata'"></button>
+            </div>
+            <p class="text-slate-400" x-text="evidenceMode === 'properties' ? 'Count: entities (seed plus top direct subclasses) using each item-valued property.' : 'Count: Wikidata sitelinks per term, a coverage proxy—not real-world usage.'"></p>
+            <template x-if="evidence">
+              <div class="space-y-2">
+                <p x-text="evidence.cut === null ? 'No positive drop in the returned counts.' : `First largest drop: after rank ${evidence.cut}.`"></p>
+                <div x-show="!evidence.rows.length" class="text-slate-400">No results for this seed and evidence type.</div>
+                <div class="max-h-72 overflow-auto space-y-1">
+                  <template x-for="(row, i) in evidence.rows" :key="row.id">
+                    <div class="grid grid-cols-[minmax(0,1fr)_minmax(40px,1fr)_auto_auto] gap-2 items-center py-1" :class="evidence.cut === i ? 'border-t-2 border-amber-500' : ''">
+                      <a :href="'https://www.wikidata.org/wiki/' + row.id" target="_blank" rel="noopener" class="truncate text-indigo-300" x-text="row.label + ' · ' + row.id"></a>
+                      <div class="bg-indigo-500 h-2 rounded" :style="`width:${100 * row.count / Math.max(1, evidence.rows[0].count)}%`"></div>
+                      <div class="tabular-nums" x-text="row.count"></div>
+                      <div class="flex gap-2">
+                        <button class="underline text-slate-300" @click="draftEvidence(row)">Draft</button>
+                        <button class="underline text-slate-300" @click="editTermGroup(row)">Group</button>
+                      </div>
+                    </div>
+                  </template>
+                </div>
+                <form x-show="groupTerm" @submit.prevent="assignTermGroup()" class="space-y-2 rounded border border-[#2d3148] p-2">
+                  <label class="block" x-text="'Group ' + (groupTerm?.label || '') + ' (blank removes it from a group)'"></label>
+                  <input x-model="groupName" list="evidence-group-names" maxlength="80" aria-label="Group name" placeholder="Existing or new group" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                  <datalist id="evidence-group-names">
+                    <template x-for="group in evidence.groups" :key="group.family"><option :value="group.family"></option></template>
+                  </datalist>
+                  <button class="rounded bg-indigo-700 px-2 py-1" :disabled="evidenceBusy">Save group</button>
+                </form>
+                <template x-for="group in evidence.groups" :key="group.family">
+                  <p class="text-slate-400" x-text="`${group.family}: ${group.representative.label} ← ${group.members.map(m => m.label).join(', ')}`"></p>
+                </template>
+                <details><summary class="cursor-pointer text-slate-400">SPARQL query</summary><pre class="whitespace-pre-wrap" x-text="evidence.query"></pre></details>
+              </div>
+            </template>
+          </section>
+    </template>
+
+    <template x-if="step === 'synthesize' && view === 'schema'">
       <div class="space-y-4">
         <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Physical Structure &amp; Network Map (Wikidata Schema)</div>
-            <p class="text-xs text-slate-400">Add custom node types, pick a Wikidata edge property (<code class="text-indigo-300">P361 part of</code>, <code class="text-indigo-300">P276 located in</code>, <code class="text-indigo-300">P2789 connects with</code>, <code class="text-indigo-300">P2283 powered by</code>), and toggle allowed target types.</p>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Type editor</div>
+            <p class="text-xs text-slate-400">Register node classes and relationship properties. Allowed source and target combinations belong in Edge rules.</p>
           </div>
           <div class="flex items-center gap-2 flex-shrink-0">
             <button @click="showAddType = !showAddType; showAddEdge = false"
@@ -242,7 +455,10 @@
           </div>
         </template>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      </div>
+    </template>
+
+    <template x-if="step === 'synthesize' && view === 'edge-rules'">
           <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 overflow-y-auto max-h-[68vh] space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Allowed Targets for Edge</div>
@@ -255,8 +471,15 @@
                 </template>
               </div>
             </div>
+            <label class="flex items-center gap-2 text-xs">Source class
+              <select x-model="edgeSourceKind" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                <template x-for="[kind, cls] in Object.entries(synthesis.rules?.types || {})" :key="kind">
+                  <option :value="kind" x-text="cls.label || kind"></option>
+                </template>
+              </select>
+            </label>
             <div class="space-y-2">
-              <template x-for="kind in Object.keys((synthesis.rules && synthesis.rules.types) || (synthesis.rules && synthesis.rules.containment) || {})" :key="kind">
+              <template x-for="kind in (synthesis.rules?.types?.[edgeSourceKind] ? [edgeSourceKind] : [])" :key="kind">
                 <div class="p-2 rounded-lg border text-[11px] space-y-1.5" :class="nodeStyle(kind).card">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
@@ -268,6 +491,7 @@
                   <div class="flex flex-wrap gap-1">
                     <template x-for="p in allSlotKinds()" :key="p">
                       <button @click="toggleRule(kind, p, edgeTargetsFor(kind).includes(p))"
+                              :aria-pressed="edgeTargetsFor(kind).includes(p)"
                               class="px-1.5 py-0.5 rounded text-[9px] font-mono border transition-colors"
                               :class="edgeTargetsFor(kind).includes(p) ? 'border-emerald-600/70 bg-emerald-950/60 text-emerald-200' : 'border-[#2d3148] bg-[#0d0f18]/60 text-slate-500 hover:text-slate-300'"
                               x-text="p"></button>
@@ -277,8 +501,40 @@
               </template>
             </div>
           </div>
+    </template>
 
-          <div class="space-y-4">
+    <template x-if="step === 'synthesize' && view === 'icons'">
+      <section class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs space-y-3">
+            <h2 class="font-bold text-sm">Class icons</h2>
+            <label class="flex items-center gap-2">Class
+              <select x-model="evidenceKind" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                <template x-for="[kind, cls] in Object.entries(synthesis.rules?.types || {})" :key="kind">
+                  <option :value="kind" x-text="cls.label || kind"></option>
+                </template>
+              </select>
+              <span x-text="mapProfile.emoji[evidenceKind] || '🔹'"></span>
+            </label>
+            <p class="text-slate-400">Optional: replace the single Noun Project icon for this class using a licensed PNG. The emoji stays as a fallback.</p>
+            <form class="grid gap-2 sm:grid-cols-2" @submit.prevent="selectIcon($refs.nounFile.files[0])">
+              <input x-model="iconForm.source" type="url" placeholder="Noun Project icon page" aria-label="Noun Project icon page" required class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+              <input x-model="iconForm.title" placeholder="Published icon title" aria-label="Published icon title" required class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+              <input x-model="iconForm.creator" placeholder="Creator" aria-label="Creator" required class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+              <select x-model="iconForm.license" aria-label="Icon license" class="bg-[#0d0f18] border border-[#2d3148] rounded p-1">
+                <option>CC BY 3.0</option><option>Public Domain</option><option>Royalty-Free</option>
+              </select>
+              <input type="file" x-ref="nounFile" accept="image/png" aria-label="Downloaded Noun Project PNG" required>
+              <button class="rounded bg-indigo-700 px-2 py-1">Save single class icon</button>
+            </form>
+            <template x-if="mapProfile.icons[evidenceKind]">
+              <div class="flex items-center gap-2">
+                <img class="w-8 h-8 object-contain rounded bg-white" alt="" :src="'data:image/png;base64,' + mapProfile.icons[evidenceKind].png">
+                <a class="text-indigo-300 underline" :href="mapProfile.icons[evidenceKind].source" target="_blank" rel="noopener" x-text="`${mapProfile.icons[evidenceKind].title} by ${mapProfile.icons[evidenceKind].creator}, from Noun Project (${mapProfile.icons[evidenceKind].license})`"></a>
+              </div>
+            </template>
+      </section>
+    </template>
+
+    <template x-if="step === 'synthesize' && view === 'device-links'">
             <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Entity Resolution (Physical ↔ Discovered)</div>
               <div class="space-y-1.5">
@@ -293,16 +549,15 @@
                 </template>
               </div>
             </div>
+    </template>
 
+    <template x-if="step === 'synthesize' && view === 'ha-export'">
             <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
               <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Home Assistant Registry Export</div>
               <div class="text-xs text-slate-300 mb-2" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/network edges`"></div>
               <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-60"
                    x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
             </div>
-          </div>
-        </div>
-      </div>
     </template>
 
     <!-- Step 5: DAG -->
@@ -311,7 +566,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3 flex-shrink-0">
           <div>
             <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Physical Structure &amp; Network Graph</div>
-            <div class="text-[11px] text-slate-400">Drag any node onto another to move or wire edges (powered by, connects with, located in, part of).</div>
+            <div class="text-[11px] text-slate-400">Placement and hosting are shown first. Enable cross-links to see network and utility edges.</div>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[10px] font-mono">
             <span class="px-1.5 py-0.5 rounded border border-[#2d3148] bg-[#13151f] text-slate-300">Structure</span>
@@ -328,6 +583,9 @@
                       class="px-2 py-0.5 rounded border border-amber-600/60 bg-amber-950/30 text-xs font-sans text-amber-200"
                       x-text="showUnnamedAutos ? '✕ Close' : `Name Nodes (${unnamedAutos.length})`"></button>
             </template>
+            <label class="flex items-center gap-1.5 text-xs font-sans text-slate-300 cursor-pointer">
+              <input type="checkbox" x-model="graphCrossLinks"> Cross-links
+            </label>
             <label class="flex items-center gap-1.5 text-xs font-sans text-slate-300 cursor-pointer select-none">
               <input type="checkbox" x-model="dagShowApps" class="accent-indigo-500" />
               <span>LXCs &amp; Apps</span>
@@ -387,7 +645,7 @@
           </div>
         </template>
 
-        <template x-for="layout in [dagLayout()]" :key="`${dagShowApps}-${showOfflineNodes}-${synthesis.updated_at || ''}-${synthesis.nodes.length}-${synthesis.edges.length}`">
+        <template x-for="layout in [dagLayout()]" :key="`${dagShowApps}-${graphCrossLinks}-${showOfflineNodes}-${synthesis.updated_at || ''}-${synthesis.nodes.length}-${synthesis.edges.length}`">
           <div class="relative flex-1 overflow-auto rounded-lg border border-[#2d3148] bg-[#0d0f18]">
             <div class="relative" :style="`width:${layout.width}px;height:${layout.height}px`">
               <svg class="absolute inset-0 pointer-events-none" :width="layout.width" :height="layout.height">
@@ -415,6 +673,10 @@
                      ]">
                   <!-- Row 1: kind (left) · offline indicator · source (right) -->
                   <div class="flex items-center gap-1 min-w-0 flex-shrink-0">
+                    <span class="flex-shrink-0 text-xs" aria-hidden="true" x-text="mapProfile.emoji[n.kind] || '🔹'"></span>
+                    <template x-if="mapProfile.icons[n.kind]">
+                      <img class="w-4 h-4 object-contain bg-white rounded flex-shrink-0" :src="'data:image/png;base64,' + mapProfile.icons[n.kind].png" :alt="mapProfile.icons[n.kind].title" :title="mapProfile.icons[n.kind].title + ' by ' + mapProfile.icons[n.kind].creator + ', from Noun Project (' + mapProfile.icons[n.kind].license + ')'">
+                    </template>
                     <span class="text-[8px] font-mono px-1 py-0.5 rounded uppercase flex-shrink-0" :class="nodeStyle(n.kind).badge" x-text="n.kind"></span>
                     <template x-if="n.offline_since">
                       <span class="text-[8px] font-mono px-1 py-0.5 rounded bg-amber-900 text-amber-300 flex-shrink-0">offline</span>
@@ -581,13 +843,112 @@
       </div>
     </template>
 
-    <!-- Step 6: Oikos (Near-Real-World Representation + Inferred Gaps) -->
-    <template x-if="step === 'house'">
+    <!-- House: manual floor plan -->
+    <template x-if="step === 'house' && !view">
+      <section x-data="floorPlan()" x-effect="if (!storey && planStoreys.length) openPlan(planStoreys[0].floor_id)" @keydown.escape="if (mode) cancelPlacement()" class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#2d3148] bg-[#13151f] p-3 text-sm">
+          <div><h1 class="font-bold">House floor plan</h1><p class="text-xs text-slate-400">Start at the lowest storey. Draw the outside outline, mark the front door, then place rooms and furniture.</p></div>
+          <label class="flex items-center gap-2">Storey
+            <select aria-label="Storey" :value="storey" @change="openPlan($event.target.value)" :disabled="planDirty || savingPlan || creating" class="rounded border border-[#2d3148] bg-[#0d0f18] p-1.5">
+              <template x-for="floor in planStoreys" :key="floor.floor_id">
+                <option :value="floor.floor_id" :selected="floor.floor_id === storey" x-text="floor.name"></option>
+              </template>
+            </select>
+          </label>
+          <button @click="showStoreyForm = !showStoreyForm" :disabled="planDirty || savingPlan || creating" class="rounded border border-[#2d3148] px-2 py-1.5 text-xs disabled:opacity-40">+ Storey</button>
+        </div>
+        <form x-show="showStoreyForm" @submit.prevent="addPlanStorey()" class="flex flex-wrap items-end gap-2 rounded-xl border border-[#2d3148] bg-[#13151f] p-3 text-xs">
+          <label>Storey name <input x-model="storeyName" required maxlength="80" class="block rounded bg-[#0d0f18] p-1.5" /></label>
+          <label>Level (lower number = lower storey) <input x-model="storeyLevel" type="number" required step="1" min="-100" max="100" class="block rounded bg-[#0d0f18] p-1.5" /></label>
+          <button :disabled="planDirty || savingPlan || creating" class="rounded bg-indigo-600 px-2 py-1.5 disabled:opacity-40">Create storey</button>
+        </form>
+        <p x-show="!plan" class="p-4 text-slate-400">No storeys are configured.</p>
+        <template x-if="plan">
+          <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_18rem]">
+            <div class="rounded-xl border border-[#2d3148] bg-[#0d0f18] overflow-hidden">
+              <svg x-ref="planCanvas" viewBox="0 0 1000 680" tabindex="0" role="group" aria-label="Editable storey plan"
+                   class="w-full max-h-[70vh] touch-none focus:outline focus:outline-cyan-400" :class="mode ? 'cursor-crosshair' : ''"
+                   x-html="drawPlan()" @pointerdown="planPointerDown($event)" @pointermove="updatePlanDrag($event)"
+                   @lostpointercapture="cancelPlanDrag()" @pointerup="finishPlanDrag()" @pointercancel="cancelPlanDrag()" @pointerleave="doorPreview = null; if (!drag) cancelPlanDrag()" @keydown="nudgePlan($event)"></svg>
+              <p role="status" class="px-3 pb-3 text-xs text-slate-300" x-text="mode === 'door' ? 'Hover near an outside wall to preview a standard single door, then click to place it.' : snap ? 'Corner snap: ' + (snap.wall.axis === 'x' ? 'vertical' : 'horizontal') + ' shared wall. Click or release to place.' : mode === 'place' ? 'Click the plan to place: ' + (placementNodes.find(n => n.id === selected)?.name || '') + '. Select it again or press Esc to cancel.' : 'Drag a room near a corner to form a shared wall. Drag the wall to adjust both sides.'"></p>
+            </div>
+            <aside class="rounded-xl border border-[#2d3148] bg-[#13151f] p-3 space-y-3 text-xs">
+              <div class="flex flex-wrap gap-2">
+                <button @click="selectPlacement('outline')" class="rounded border border-[#2d3148] px-2 py-1">Select outside outline</button>
+                <button @click="splitPlanEdge()" :disabled="selectedEdge === null || selectedOutline.length >= 32 || savingPlan" class="rounded border border-[#2d3148] px-2 py-1 disabled:opacity-40">Add corner to selected edge</button>
+                <button x-show="entranceOnStorey" @click="mode = 'door'" class="rounded border border-[#2d3148] px-2 py-1" x-text="placedDoor ? 'Move front door' : 'Place front door'"></button>
+              </div>
+              <div x-show="selectedCorner !== null && !mode" class="flex items-center gap-2">
+                <span x-text="'Corner ' + (selectedCorner + 1) + (cornerIsFree ? ' · Free form' : ' · Right-angle lock')"></span>
+                <button @click="toggleFreeCorner()" :disabled="savingPlan" :aria-pressed="cornerIsFree" class="rounded border border-[#2d3148] px-2 py-1" x-text="cornerIsFree ? 'Lock right angles' : 'Set Free form'"></button>
+              </div>
+              <p x-show="!entranceOnStorey" class="text-slate-400" x-text="house.building?.main_entrance ? 'The confirmed entrance belongs to another storey.' : 'Confirm the main entrance in House inventory.'"></p>
+              <div class="space-y-1">
+                <h2 class="font-semibold">Rooms and items on this storey</h2>
+                <div class="max-h-48 overflow-auto space-y-1">
+                  <template x-for="node in placementNodes" :key="node.id">
+                    <button @click="choosePlacement(node.id)" :disabled="deletingRoom" :aria-pressed="selected === node.id" :class="selected === node.id ? 'border-cyan-500 text-cyan-200' : 'border-[#2d3148]'" class="block w-full rounded border p-1.5 text-left">
+                      <span x-text="node.name"></span><span class="text-slate-400" x-text="(node.room ? ' · ' + node.room : '') + (isPlaced(node.id) ? '' : ' · not placed')"></span>
+                    </button>
+                  </template>
+                </div>
+                <button x-show="canUseRemainder" @click="useRemainder()" class="rounded border border-cyan-700 px-2 py-1 text-cyan-200">Use remaining floor area</button>
+                <button x-show="mode === 'place'" @click="cancelPlacement()" class="rounded border border-[#2d3148] px-2 py-1">Cancel placement</button>
+                <button x-show="mapProfile.gaps.some(g => g.node_id === selected && g.field === 'floor_surface')" @click="addConstituents(selected.slice(5), true)" class="text-amber-300 underline">Confirm selected room's floor slot</button>
+                <div x-show="selected.startsWith('area:')" class="space-y-1 pt-1">
+                  <button @click="deleteSelectedRoom()" :disabled="planDirty || savingPlan || creating || deletingRoom" class="rounded border border-red-800 px-2 py-1 text-red-300 disabled:opacity-50">Delete room…</button>
+                  <p x-show="planDirty" class="text-slate-400">Save or discard plan edits before deleting a room.</p>
+                </div>
+              </div>
+              <form @submit.prevent="addPlanNode()" class="space-y-2 border-t border-[#2d3148] pt-3">
+                <h2 class="font-semibold">Add and place</h2>
+                <label class="block">Type <select x-model="draftKind" class="block w-full bg-[#0d0f18] rounded p-1"><option value="room">Room</option><option value="furniture">Furniture</option><option value="surface">Surface</option><option value="container">Storage</option><option value="item">Item</option></select></label>
+                <label x-show="draftKind !== 'room'" class="block">Belongs in room <select x-model="draftRoom" :required="draftKind !== 'room'" class="block w-full bg-[#0d0f18] rounded p-1"><template x-for="room in planRooms" :key="room.area_id"><option :value="room.area_id" x-text="room.name"></option></template></select></label>
+                <label class="block">Name <input x-model="draftName" required class="block w-full bg-[#0d0f18] rounded p-1" /></label>
+                <button :disabled="creating || savingPlan" class="rounded border border-indigo-600 px-2 py-1.5">Add and place</button>
+              </form>
+              <div class="border-t border-[#2d3148] pt-3 space-y-2">
+                <p x-text="planDirty ? 'Unsaved plan changes' : (planStoreys.find(f => f.floor_id === storey)?.plan ? 'Saved plan' : 'Starter outline — not saved')" class="text-slate-300"></p>
+                <div class="flex gap-2"><button @click="savePlan()" :disabled="savingPlan || creating || !!drag" class="rounded bg-indigo-600 px-3 py-1.5 disabled:opacity-50">Save floor plan</button>
+                <button x-show="planDirty" @click="openPlan(storey)" :disabled="savingPlan" class="rounded border border-[#2d3148] px-2 py-1.5">Discard edits</button></div>
+              </div>
+            </aside>
+          </div>
+        </template>
+      </section>
+    </template>
+
+    <!-- House inventory: manually confirmed physical records -->
+    <template x-if="step === 'house' && view === 'inventory'">
       <div class="space-y-4">
         <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">Oikos · Near-Real-World Habitat &amp; Utility Map</div>
-          <p class="text-xs text-slate-400">Shows each room's physical placement alongside discovered IPs/MACs, wall outlets, utility runs, and inferred gaps (computers needing power and network). Use <strong class="text-slate-200">+ Add New</strong> to place wall outlets or furniture, and <strong class="text-slate-200">Wire Edge</strong> in Graph to trace connections.</p>
+          <h1 class="font-bold text-sm mb-1">House placement</h1>
+          <p class="text-xs text-slate-400">Record rooms, furniture, and fixtures here. Discover network and compute devices separately, then link the observed devices to their physical placements.</p>
+          <form @submit.prevent="saveEntrance()" class="flex flex-wrap items-end gap-2 mt-3 text-xs">
+            <label>Main entrance room
+              <select x-model="entrance.area_id" required class="block bg-[#0d0f18] border border-[#2d3148] rounded p-1.5">
+                <option value="">Select room</option>
+                <template x-for="area in house.areas" :key="area.area_id"><option :value="area.area_id" x-text="area.name"></option></template>
+              </select>
+            </label>
+            <label>Entrance description
+              <input x-model="entrance.label" required class="block bg-[#0d0f18] border border-[#2d3148] rounded p-1.5" />
+            </label>
+            <button class="rounded bg-indigo-700 px-2 py-1.5">Save entrance</button>
+          </form>
         </div>
+
+        <template x-if="showAddRoom">
+          <form @submit.prevent="addRoom()" class="flex flex-wrap items-end gap-2 bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs">
+            <label>Room name <input x-model="newRoom.name" required class="block bg-[#0d0f18] border border-[#2d3148] rounded p-1.5" /></label>
+            <label>Storey
+              <select x-model="newRoom.floor_id" required class="block bg-[#0d0f18] border border-[#2d3148] rounded p-1.5">
+                <template x-for="floor in (house.floors || [])" :key="floor.floor_id"><option :value="floor.floor_id" x-text="floor.name"></option></template>
+              </select>
+            </label>
+            <button class="rounded bg-indigo-700 px-2 py-1.5">Save room</button>
+          </form>
+        </template>
 
         <template x-if="showAddShell">
           <div class="bg-[#13151f] border border-indigo-500/50 rounded-xl p-4">
@@ -605,9 +966,8 @@
                 <option value="floor">floor</option>
                 <option value="surface">surface</option>
                 <option value="container">container</option>
-                <option value="device">device</option>
                 <option value="object">object</option>
-                <option value="network">network (wall outlet / switch)</option>
+                <option value="network">network wall outlet</option>
                 <option value="electrical">electrical (wall outlet / circuit)</option>
                 <option value="water">water (pipe / outlet)</option>
                 <option value="item">item</option>
@@ -624,6 +984,7 @@
                 <span class="text-sm font-semibold text-white" x-text="area.name"></span>
                 <span class="text-[10px] font-mono text-slate-400" x-text="`area_id: ${area.area_id} · floor: ${area.floor_id}`"></span>
               </div>
+              <button x-show="mapProfile.gaps.some(g => g.node_id === 'area:' + area.area_id && g.field === 'floor_surface')" @click="addConstituents(area.area_id, true)" class="text-xs text-amber-300 underline">Confirm floor surface</button>
               <div class="space-y-2" x-html="renderShellsHtml(area.shells)"></div>
               <template x-for="ins in [areaInsights(area)]" :key="area.area_id">
                 <div class="space-y-1.5 pt-1" x-show="ins.details.length || ins.gaps.length || ins.roomLinks.length">
@@ -685,10 +1046,10 @@
         </div>
         <!-- Connected Edges -->
         <div class="border-t border-[#2d3148] pt-2 space-y-1">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Connected Edges</div>
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Relationships</div>
           <div class="space-y-0.5 max-h-28 overflow-y-auto">
             <template x-for="(e, i) in (synthesis.edges || []).filter(x => x.a === detailNode.id || x.b === detailNode.id)" :key="i">
-              <div class="text-[10px] font-mono text-slate-300 break-all" x-text="`${e.a} ─[${e.type}]─▶ ${e.b}`"></div>
+              <div class="text-[10px] font-mono text-slate-300 break-all" x-text="`${e.a} ─[${relationLabel(e, synthesis.nodes.find(n => n.id === e.a), synthesis.nodes.find(n => n.id === e.b))}]─▶ ${e.b}`"></div>
             </template>
             <span x-show="!(synthesis.edges || []).some(x => x.a === detailNode.id || x.b === detailNode.id)" class="text-[10px] text-slate-500">No edges</span>
           </div>
@@ -721,6 +1082,12 @@
           <template x-if="detailNode.kind === 'building'">
             <div class="space-y-2 text-xs">
               <div>
+                <div class="grid grid-cols-2 gap-2 mb-2">
+                  <label>Latitude <input type="number" step="any" min="-90" max="90" x-model="spatialEdit.latitude" class="w-full bg-[#0d0f18] rounded px-2 py-1"></label>
+                  <label>Longitude <input type="number" step="any" min="-180" max="180" x-model="spatialEdit.longitude" class="w-full bg-[#0d0f18] rounded px-2 py-1"></label>
+                  <label>Shape <select x-model="spatialEdit.shape" class="w-full bg-[#0d0f18] rounded px-2 py-1"><option value="oriented">Oriented</option><option value="spherical">Spherical</option></select></label>
+                  <label x-show="spatialEdit.shape !== 'spherical'">Bearing from true north (°) <input type="number" step="any" x-model="spatialEdit.bearing" class="w-full bg-[#0d0f18] rounded px-2 py-1"></label>
+                </div>
                 <label class="text-slate-400">Building footprint [[lat,lng],…] — outline on site plan</label>
                 <textarea x-model="spatialEdit.footprint_text" rows="3"
                           placeholder='e.g. [[51.4998,-0.0995],[51.4998,-0.0988],…]'

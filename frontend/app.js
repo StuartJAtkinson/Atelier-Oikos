@@ -4,20 +4,200 @@ function esc(s) {
 
 function page() {
   return {
-    step: location.pathname.replace('/', '') || 'access',
+    step: 'house',
+    view: '',
+    featureViews: {
+      scans: [['', 'Discovery'], ['references', 'Reference feeds'], ['comparison', 'Feed comparison']],
+      synthesize: [['', 'Site map'], ['vocabulary', 'Wikidata evidence'], ['schema', 'Type editor'], ['edge-rules', 'Edge rules'], ['icons', 'Class icons'], ['device-links', 'Device links'], ['ha-export', 'HA export']],
+      house: [['', 'Floor plan'], ['inventory', 'House inventory'], ['docs', 'Living documentation']],
+    },
     busy: false,
     error: '',
     steps: [],
     access: { devices: [] },
     daemons: { items: [] },
     scans: { tree: [], egress: [], log: [] },
+    references: { sources: [], schema_overlay: [] },
+    refreshingReferences: false,
     synthesis: { nodes: [], edges: [], ha_export: {} },
     house: { areas: [] },
     newShell: { area_id: 'hallway', parent_id: '', name: '', kind: 'furniture' },
     newDevice: { name: '', ip: '', kind: 'proxmox', method: 'ssh', area_id: 'hallway', port: '' },
     showAddDevice: false,
     showAddShell: false,
+    showAddRoom: false,
+    planDirty: false,
+    newRoom: { name: '', floor_id: 'ground' },
+    entrance: { area_id: '', label: '' },
     dagShowApps: false,
+    graphCrossLinks: false,
+    mapProfile: { gaps: [], emoji: {}, icons: {} },
+    evidence: null,
+    evidenceKind: 'room',
+    evidenceMode: 'classes',
+    evidenceBusy: false,
+    groupTerm: null,
+    groupName: '',
+    guideTrace: [],
+    guide: null,
+    docs: { items: [] },
+    activeDoc: '',
+    docNotes: '',
+    iconForm: { source: '', creator: '', title: '', license: 'CC BY 3.0' },
+
+    async loadGuide() {
+      const [profile, guide, docs] = await Promise.all(['/api/map/profile', '/api/guide', '/api/guide/docs'].map(url => this.fetchJson(url)));
+      this.mapProfile = profile;
+      this.guide = guide;
+      this.docs = docs;
+    },
+
+    async runGuide() {
+      this.busy = true;
+      this.error = '';
+      try {
+        const run = await this.fetchJson('/api/guide/run', { method: 'POST' });
+        await this.loadAll();
+        this.guideTrace = run.trace || [];
+        this.go(run.guide.recommended_step);
+      } catch (err) { this.error = err.message; }
+      finally { this.busy = false; }
+    },
+
+    async loadEvidence(refresh = false) {
+      const qid = this.synthesis.rules?.types?.[this.evidenceKind]?.qid;
+      if (!qid || this.evidenceBusy) return;
+      this.evidenceBusy = true;
+      this.groupTerm = null;
+      try {
+        this.evidence = await this.fetchJson(`/api/map/evidence/${encodeURIComponent(qid)}/${this.evidenceMode}`, { method: refresh ? 'POST' : 'GET' });
+      } catch (err) { this.error = err.message; }
+      finally { this.evidenceBusy = false; }
+    },
+
+    editTermGroup(row) {
+      this.groupTerm = row;
+      this.groupName = this.evidence.groups.find(group => group.members.some(member => member.id === row.id))?.family || '';
+    },
+
+    async assignTermGroup() {
+      if (!this.evidence || !this.groupTerm || this.evidenceBusy) return;
+      this.evidenceBusy = true;
+      try {
+        const { seed, mode } = this.evidence;
+        this.evidence = await this.fetchJson(`/api/map/evidence/${seed}/${mode}/group`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ item: this.groupTerm.id, group: this.groupName }),
+        });
+        this.groupTerm = null;
+      } catch (err) { this.error = err.message; }
+      finally { this.evidenceBusy = false; }
+    },
+
+    async selectIcon(file) {
+      if (!file) return;
+      const kind = this.evidenceKind;
+      try {
+        if (file.size > 130000 || file.type !== 'image/png') throw new Error('Choose a downloaded PNG under 130 KB');
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        const png = btoa(Array.from(bytes, byte => String.fromCharCode(byte)).join(''));
+        this.mapProfile = await this.fetchJson(`/api/map/icon/${encodeURIComponent(kind)}`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...this.iconForm, png }),
+        });
+      } catch (err) { this.error = err.message; }
+    },
+
+    async saveDocNotes() {
+      try {
+        await this.fetchJson('/api/guide/docs/notes', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ doc_id: this.activeDoc, notes: this.docNotes }),
+        });
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+    },
+
+    siteSketch() {
+      const building = this.house.building || {};
+      const valid = p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]);
+      const site = (this.house.location?.site_boundary || []).filter(valid);
+      const outline = (building.footprint || []).filter(valid);
+      const center = [building.latitude, building.longitude];
+      const points = [...site, ...outline, ...(valid(center) ? [center] : [])];
+      if (!points.length) return null;
+      // Small site only: locally scaled longitude and north-up latitude, no external basemap.
+      const xRatio = Math.cos(points[0][0] * Math.PI / 180);
+      const project = ([lat, lon]) => [(lon - points[0][1]) * xRatio, points[0][0] - lat];
+      const projected = points.map(project);
+      const x0 = Math.min(...projected.map(p => p[0])), x1 = Math.max(...projected.map(p => p[0]));
+      const y0 = Math.min(...projected.map(p => p[1])), y1 = Math.max(...projected.map(p => p[1]));
+      const scale = 150 / Math.max(x1 - x0, y1 - y0, 1e-8);
+      const toView = point => {
+        const [x, y] = project(point);
+        return [200 + scale * (x - (x0 + x1) / 2), 95 + scale * (y - (y0 + y1) / 2)];
+      };
+      return {
+        site: site.length >= 3 ? site.map(p => toView(p).join(',')).join(' ') : '',
+        outline: outline.length >= 3 ? outline.map(p => toView(p).join(',')).join(' ') : '',
+        marker: valid(center) ? toView(center) : null,
+        bearing: building.shape !== 'spherical' && Number.isFinite(building.bearing) ? building.bearing : null,
+      };
+    },
+
+    floorRooms(floor) {
+      return (this.house.areas || []).filter(area => area.floor_id === floor.floor_id);
+    },
+
+    async refreshDocs() {
+      this.busy = true;
+      try {
+        this.docs = await this.fetchJson('/api/guide/docs', { method: 'POST' });
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+      finally { this.busy = false; }
+    },
+
+    draftEvidence(row) {
+      const domain = this.synthesis.rules?.types?.[this.evidenceKind]?.domain || 'structure';
+      this.go('synthesize', 'schema');
+      if (/^P[0-9]+$/.test(row.id)) {
+        this.newEdge = { edge_id: row.id, label: row.label, domain };
+        this.showAddType = false;
+        this.showAddEdge = true;
+      } else {
+        this.newType = { kind: '', label: row.label, qid: row.id, domain };
+        this.showAddEdge = false;
+        this.showAddType = true;
+      }
+    },
+
+    async reviewMapField(gap) {
+      if (gap.field === 'floor_surface') {
+        if (window.confirm(gap.label + '? This adds one floor boundary, not an inferred floor plan.')) {
+          await this.addConstituents(gap.node_id.slice(5), true);
+        }
+        return;
+      }
+      const n = (this.synthesis.nodes || []).find(n => n.id === gap.node_id);
+      if (!n) { this.error = 'Build the map before reviewing this node.'; return; }
+      this.detailNode = n;
+      this.openSpatialEdit(n);
+    },
+
+    relationLabel(e, from, to) {
+      if (e.type === 'contains') {
+        if (['boundary', 'wall'].includes(to?.kind)) return 'has boundary';
+        if (to?.kind === 'room') return 'has room';
+        if (to?.kind === 'building') return 'site of';
+        if (to?.id === 'lan-discovered') return 'discovers network';
+        if (from?.kind === 'hypervisor' && ['vm', 'lxc'].includes(to?.kind)) return 'hosts';
+        if (['os', 'app', 'podman', 'docker', 'hypervisor', 'vm', 'lxc'].includes(to?.kind)) return 'runs';
+        if (from?.kind === 'floor' || from?.kind === 'surface') return 'supports';
+        return 'houses';
+      }
+      return ({ power: 'powered by', ethernet: 'Ethernet link', egress: 'publishes', P2789: 'links to' })[e.type] || this.edgeMeta(e.type).label;
+    },
+
     dragNodeId: null,
     dragNodeKind: null,
     dragNodeName: null,
@@ -26,7 +206,8 @@ function page() {
     edgeSearch: '',
     showAllEdges: false,
     detailNode: null,
-    selectedEdgeId: 'P361',
+    selectedEdgeId: 'P276',
+    edgeSourceKind: 'furniture',
     showAddType: false,
     showAddEdge: false,
     showGraphAdd: false,
@@ -44,7 +225,7 @@ function page() {
     addChild: null,
 
     async init() {
-      if (!['access', 'daemons', 'scans', 'synthesize', 'dag', 'house'].includes(this.step)) this.step = 'access';
+      this.syncRoute();
       await this.loadAll();
     },
 
@@ -63,36 +244,65 @@ function page() {
 
     async loadAll() {
       try {
-        const [p, a, d, s, syn, h] = await Promise.all([
+        const [p, a, d, s, syn, h, refs] = await Promise.all([
           this.fetchJson('/api/progress'),
           this.fetchJson('/api/access'),
           this.fetchJson('/api/daemons'),
           this.fetchJson('/api/scans'),
           this.fetchJson('/api/synthesize'),
           this.fetchJson('/api/house'),
+          this.fetchJson('/api/scans/references'),
         ]);
         this.steps = p.steps || [];
         this.access = a;
         this.daemons = d;
         this.scans = s;
+        this.references = refs;
         this.synthesis = syn;
         this.house = h;
+        this.entrance = { area_id: '', label: '', ...h.building?.main_entrance };
         this.unnamedAutos = syn.unnamed_autos || [];
         if (h.areas && h.areas.length && !h.areas.some(a => a.area_id === this.newShell.area_id)) {
           this.newShell.area_id = h.areas[0].area_id;
         }
+        await this.loadGuide();
         this.error = '';
       } catch (err) {
         this.error = err.message || 'Failed to load data';
       }
+      if (this.step === 'synthesize' && this.view === 'vocabulary') await this.loadEvidence();
     },
 
-    go(k) {
-      this.step = k;
-      history.replaceState({}, '', '/' + k);
+    syncRoute() {
+      if (this.planDirty && location.pathname !== '/house') {
+        if (!window.confirm('Leave this floor plan without saving?')) {
+          history.pushState({}, '', '/house');
+          return;
+        }
+        this.planDirty = false;
+      }
+      const [step, view = ''] = location.pathname.split('/').filter(Boolean);
+      this.step = ['access', 'daemons', 'scans', 'synthesize', 'dag', 'house'].includes(step) ? step : 'house';
+      this.view = (this.featureViews[this.step] || []).some(([key]) => key === view) ? view : '';
       this.detailNode = null;
       this.pendingLink = null;
       this.addChild = null;
+      this.showAddType = false;
+      this.showAddEdge = false;
+      if (this.step === 'synthesize' && this.view === 'vocabulary' && this.synthesis.rules) this.loadEvidence();
+    },
+
+    featurePath(step, view = '') {
+      return '/' + step + (view ? '/' + view : '');
+    },
+
+    go(step, view = '') {
+      const path = this.featurePath(step, view);
+      if (location.pathname === path) return;
+      if (this.planDirty && !window.confirm('Leave this floor plan without saving?')) return;
+      this.planDirty = false;
+      history.pushState({}, '', path);
+      this.syncRoute();
     },
 
     actionLabel() {
@@ -172,6 +382,19 @@ function page() {
       }
     },
 
+    async refreshReferences() {
+      this.refreshingReferences = true;
+      this.error = '';
+      try {
+        this.references = await this.fetchJson('/api/scans/references', { method: 'POST' });
+        await this.loadGuide();
+      } catch (err) {
+        this.error = err.message || 'Reference refresh failed';
+      } finally {
+        this.refreshingReferences = false;
+      }
+    },
+
     async addShell() {
       if (!this.newShell.name.trim()) return;
       this.error = '';
@@ -188,6 +411,38 @@ function page() {
       } catch (err) {
         this.error = err.message || 'Failed to add shell';
       }
+    },
+
+    async saveRoom(areaId, draft) {
+      const res = await this.fetchJson('/api/house/room', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ area_id: areaId, name: draft.name.trim(), floor_id: draft.floor_id }),
+      });
+      this.house = res.house;
+      this.synthesis = res.synthesis;
+      await this.loadGuide();
+    },
+
+    async addRoom() {
+      const name = this.newRoom.name.trim();
+      if (!name || !this.newRoom.floor_id) return;
+      this.error = '';
+      try {
+        const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-' + Math.random().toString(36).slice(2, 6);
+        await this.saveRoom(id, this.newRoom);
+        this.newRoom.name = '';
+        this.showAddRoom = false;
+      } catch (err) { this.error = err.message; }
+    },
+
+    async saveEntrance() {
+      this.error = '';
+      try {
+        this.house = await this.fetchJson('/api/house/main-entrance', {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(this.entrance),
+        });
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
     },
 
     async addDevice() {
@@ -311,13 +566,7 @@ function page() {
       const id = this.graphNode.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Math.random().toString(36).slice(2, 6);
       try {
         if (this.graphNode.kind === 'room') {
-          const res = await this.fetchJson('/api/house/room', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ area_id: id, name: this.graphNode.name.trim(), floor_id: this.graphNode.floor_id || 'ground' }),
-          });
-          if (res.house) this.house = res.house;
-          if (res.synthesis) this.synthesis = res.synthesis;
+          await this.saveRoom(id, this.graphNode);
         } else {
           await this.fetchJson('/api/house/shell', {
             method: 'POST',
@@ -392,26 +641,29 @@ function page() {
       } catch (err) { this.error = err.message || 'Failed to create child node'; }
     },
 
-    async deleteNode(nodeId) {
-      if (!window.confirm('Delete this node and all its children?')) return;
+    async deleteNode(nodeId, message = 'Delete this node and all its children?') {
+      if (!window.confirm(message)) return false;
       this.error = '';
       try {
         const res = await this.fetchJson(`/api/house/node/${encodeURIComponent(nodeId)}`, { method: 'DELETE' });
         if (res.house) this.house = res.house;
         if (res.synthesis) { this.synthesis = res.synthesis; this.unnamedAutos = res.synthesis.unnamed_autos || []; }
+        return true;
       } catch (err) { this.error = err.message || 'Failed to delete node'; }
+      return false;
     },
 
-    async addConstituents(areaId) {
+    async addConstituents(areaId, floorOnly = false) {
       this.error = '';
       try {
         const res = await this.fetchJson('/api/house/add-constituents', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ area_id: areaId }),
+          body: JSON.stringify({ area_id: areaId, floor_only: floorOnly }),
         });
         if (res.house) this.house = res.house;
         if (res.synthesis) { this.synthesis = res.synthesis; this.unnamedAutos = res.synthesis.unnamed_autos || []; }
+        await this.loadGuide();
       } catch (err) { this.error = err.message || 'Failed to add room constituents'; }
     },
 
@@ -451,7 +703,7 @@ function page() {
         if (area) return { floor_id: area.floor_id };
       }
       if (nodeId === ((this.house.location || {}).id || 'loc-home')) return { site_boundary: (this.house.location || {}).site_boundary || [] };
-      if (nodeId === ((this.house.building || {}).id || 'bldg-main')) return { footprint: (this.house.building || {}).footprint || [] };
+      if (nodeId === ((this.house.building || {}).id || 'bldg-main')) return this.house.building || {};
       return {};
     },
 
@@ -461,6 +713,10 @@ function page() {
       this.spatialEdit.polygon_text = sp.polygon ? JSON.stringify(sp.polygon, null, 2) : '';
       this.spatialEdit.site_boundary_text = sp.site_boundary ? JSON.stringify(sp.site_boundary, null, 2) : '';
       this.spatialEdit.footprint_text = sp.footprint ? JSON.stringify(sp.footprint, null, 2) : '';
+      this.spatialEdit.latitude = sp.latitude ?? '';
+      this.spatialEdit.longitude = sp.longitude ?? '';
+      this.spatialEdit.bearing = sp.bearing ?? '';
+      this.spatialEdit.shape = sp.shape || 'oriented';
       this.spatialEdit.saving = false;
     },
 
@@ -468,6 +724,17 @@ function page() {
       this.spatialEdit.saving = true;
       this.error = '';
       const body = { node_id: nodeId };
+      if (this.detailNode?.kind === 'building') {
+        for (const field of ['latitude', 'longitude', 'bearing']) {
+          const raw = this.spatialEdit[field];
+          const val = String(raw ?? '').trim() === '' ? null : Number(raw);
+          if (val !== null && !Number.isFinite(val)) {
+            this.error = `Enter a valid ${field}`; this.spatialEdit.saving = false; return;
+          }
+          body[field] = val;
+        }
+        body.shape = this.spatialEdit.shape;
+      }
       if (this.spatialEdit.floor_id) body.floor_id = this.spatialEdit.floor_id;
       if (this.spatialEdit.polygon_text.trim()) {
         try { body.polygon = JSON.parse(this.spatialEdit.polygon_text); } catch { this.error = 'Invalid polygon JSON'; this.spatialEdit.saving = false; return; }
@@ -482,6 +749,7 @@ function page() {
         const res = await this.fetchJson('/api/house/spatial', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         if (res.house) this.house = res.house;
         if (res.synthesis) this.synthesis = res.synthesis;
+        await this.loadGuide();
       } catch (err) { this.error = err.message || 'Failed to save spatial data'; }
       this.spatialEdit.saving = false;
     },
@@ -663,7 +931,7 @@ function page() {
         .filter(n => !hiddenKinds.has(n.kind))
         .filter(n => this.showOfflineNodes || !this.isLongOffline(n));
       const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
-      const edges = (this.synthesis.edges || []).filter(e => byId[e.a] && byId[e.b]);
+      const edges = (this.synthesis.edges || []).filter(e => byId[e.a] && byId[e.b] && (this.graphCrossLinks || e.type === 'contains'));
 
       const children = {};
       const inDeg = {};
@@ -715,7 +983,7 @@ function page() {
         const x1 = a.x + a.w / 2, y1 = a.y + a.h;
         const x2 = b.x + b.w / 2, y2 = b.y;
         const cy = (y1 + y2) / 2;
-        return { d: `M ${x1} ${y1} C ${x1} ${cy}, ${x2} ${cy}, ${x2} ${y2}`, mx: (x1 + x2) / 2, my: cy, type: e.type };
+        return { d: `M ${x1} ${y1} C ${x1} ${cy}, ${x2} ${cy}, ${x2} ${y2}`, mx: (x1 + x2) / 2, my: cy, type: e.type, label: this.relationLabel(e, a, b) };
       });
 
       const height = Math.max(320, (rowKeys.length ? (rowKeys[rowKeys.length - 1] + 1) * rowGap : 1) + pad);
@@ -727,7 +995,7 @@ function page() {
         const meta = this.edgeMeta(p.type);
         const stroke = this.domainStyle(meta.domain).stroke;
         const dash = p.type !== 'contains' ? ' stroke-dasharray="4 3"' : '';
-        const label = p.type === 'contains' ? 'contains' : `${p.type} · ${meta.label}`;
+        const label = p.label;
         return `<path d="${p.d}" fill="none" stroke="${stroke}"${dash} stroke-width="1.5" marker-end="url(#dag-arrow)"></path>` +
                `<text x="${p.mx}" y="${p.my - 3}" text-anchor="middle" fill="${stroke}" font-size="9" font-family="monospace">${esc(label)}</text>`;
       }).join('');

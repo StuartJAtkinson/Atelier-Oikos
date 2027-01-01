@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T14:21:20.399778+00:00",
+  "updated_at": "2026-12-30T14:05:37.849418+00:00",
   "devices": [
     {
       "id": "router",
@@ -9,7 +9,9 @@
       "method": "api_or_ping",
       "area_id": "server_cupboard",
       "reachable": true,
-      "detail": "Router reachable"
+      "detail": "Router reachable",
+      "captured_at": "2026-12-30T14:05:37.538571+00:00",
+      "stale": false
     },
     {
       "id": "pve-sja-nas",
@@ -19,7 +21,9 @@
       "method": "ssh",
       "area_id": "server_cupboard",
       "reachable": true,
-      "detail": "pve-sja-nas"
+      "detail": "pve-sja-nas",
+      "captured_at": "2026-12-30T14:05:37.538571+00:00",
+      "stale": false
     },
     {
       "id": "pve-desktop-lab",
@@ -29,7 +33,9 @@
       "method": "ssh",
       "area_id": "office",
       "reachable": true,
-      "detail": "pve-desktop-lab"
+      "detail": "pve-desktop-lab",
+      "captured_at": "2026-12-30T14:05:37.538571+00:00",
+      "stale": false
     },
     {
       "id": "home-assistant",
@@ -40,7 +46,9 @@
       "method": "http",
       "area_id": "server_cupboard",
       "reachable": true,
-      "detail": "TCP :8123 open"
+      "detail": "TCP :8123 open",
+      "captured_at": "2026-12-30T14:05:37.538571+00:00",
+      "stale": false
     }
   ]
 }

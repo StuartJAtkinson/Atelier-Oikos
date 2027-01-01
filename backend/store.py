@@ -15,9 +15,11 @@ DATA_DIR = ROOT / "data"
 ACCESS_FILE = DATA_DIR / "access.json"
 DAEMONS_FILE = DATA_DIR / "daemons.json"
 SCANS_FILE = DATA_DIR / "scans.json"
+REFERENCES_FILE = DATA_DIR / "scan_references.json"
 SYNTHESIS_FILE = DATA_DIR / "synthesis.json"
 HOUSE_FILE = DATA_DIR / "house.json"
 SCHEMA_FILE = DATA_DIR / "schema.json"
+DOCS_FILE = DATA_DIR / "docs.json"
 
 DEFAULT_ACCESS = {
     "updated_at": None,
@@ -107,6 +109,7 @@ ALLOWED_PARENTS: dict[str, set[str]] = {
     "surface": set(PHYSICAL_SLOTS),
     # Spatial occupants (P276): independent, removable from their host site
     "furniture": {"room", "boundary", "floor", "surface", "container"},
+    "plant_pot": {"room", "boundary", "floor", "surface", "container", "furniture"},
     "container": set(PHYSICAL_SLOTS),
     "object": set(PHYSICAL_SLOTS),
     "item": set(PHYSICAL_SLOTS),
@@ -157,12 +160,14 @@ WIKIDATA_CLASSES: dict[str, dict[str, str]] = {
     "room": {"qid": "Q180516", "label": "Room", "domain": "structure",
              "bfo": "BFO:0000029", "note": "site — bounded space occupied by furniture/devices"},
     # BFO:0000140 material boundary — constitutive surface of a room/building
-    "boundary": {"qid": "Q4917288", "label": "Material boundary (floor/ceiling/surface)", "domain": "structure",
+    "boundary": {"qid": "", "label": "Material boundary (floor/ceiling/surface)", "domain": "structure",
                  "bfo": "BFO:0000140", "note": "mereological part — constitutive surface that bounds a site"},
-    "wall": {"qid": "Q35702", "label": "Wall", "domain": "structure",
+    "wall": {"qid": "Q42948", "label": "Wall", "domain": "structure",
              "bfo": "BFO:0000140", "note": "vertical material boundary — part of room or building"},
     "furniture": {"qid": "Q14745", "label": "Furniture", "domain": "product",
                   "bfo": "BFO:0000040", "note": "independent material entity — located_in room, not part_of it"},
+    "plant_pot": {"qid": "Q869381", "label": "Plant pot", "domain": "product", "bfo": "BFO:0000040",
+                  "note": "durable furnishing — the living plant is managed separately"},
     "floor": {"qid": "Q217164", "label": "Floor zone", "domain": "structure",
               "bfo": "BFO:0000006", "note": "spatial zone at base of room"},
     "surface": {"qid": "Q484298", "label": "Surface", "domain": "structure",
@@ -173,24 +178,37 @@ WIKIDATA_CLASSES: dict[str, dict[str, str]] = {
     "device": {"qid": "Q68", "label": "Computer / device", "domain": "product", "bfo": "BFO:0000040"},
     "router": {"qid": "Q5318", "label": "Router", "domain": "network", "bfo": "BFO:0000040"},
     "network": {"qid": "Q1301371", "label": "Computer network", "domain": "network", "bfo": "BFO:0000029"},
-    "workstation": {"qid": "Q192521", "label": "Workstation", "domain": "network", "bfo": "BFO:0000040"},
+    "workstation": {"qid": "Q192525", "label": "Workstation", "domain": "network", "bfo": "BFO:0000040"},
     "iot": {"qid": "Q193040", "label": "Embedded / IoT system", "domain": "network", "bfo": "BFO:0000040"},
     "lan_device": {"qid": "Q68", "label": "LAN device", "domain": "network", "bfo": "BFO:0000040"},
-    "hypervisor": {"qid": "Q1074299", "label": "Hypervisor", "domain": "compute", "bfo": "BFO:0000040"},
+    "hypervisor": {"qid": "Q1077480", "label": "Hypervisor", "domain": "compute", "bfo": "BFO:0000040"},
     "os": {"qid": "Q9135", "label": "Operating system", "domain": "compute", "bfo": "BFO:0000031"},
-    "vm": {"qid": "Q192724", "label": "Virtual machine", "domain": "compute", "bfo": "BFO:0000040"},
-    "lxc": {"qid": "Q17008074", "label": "OS-level container (LXC)", "domain": "compute", "bfo": "BFO:0000040"},
-    "podman": {"qid": "Q17008074", "label": "Container runtime (Podman)", "domain": "compute", "bfo": "BFO:0000040"},
-    "docker": {"qid": "Q17008074", "label": "Container runtime (Docker)", "domain": "compute", "bfo": "BFO:0000040"},
+    "vm": {"qid": "Q192726", "label": "Virtual machine", "domain": "compute", "bfo": "BFO:0000040"},
+    "lxc": {"qid": "", "label": "OS-level container (LXC)", "domain": "compute", "bfo": "BFO:0000040"},
+    "podman": {"qid": "Q70876440", "label": "Container runtime (Podman)", "domain": "compute", "bfo": "BFO:0000040"},
+    "docker": {"qid": "Q15206305", "label": "Container runtime (Docker)", "domain": "compute", "bfo": "BFO:0000040"},
     "app": {"qid": "Q166142", "label": "Application software", "domain": "compute", "bfo": "BFO:0000031"},
-    "electrical": {"qid": "Q189210", "label": "Electrical wiring / circuit", "domain": "electrical", "bfo": "BFO:0000040"},
-    "water": {"qid": "Q159719", "label": "Plumbing / water system", "domain": "water", "bfo": "BFO:0000040"},
+    "electrical": {"qid": "Q192043", "label": "Electrical wiring / circuit", "domain": "electrical", "bfo": "BFO:0000040"},
+    "water": {"qid": "Q182612", "label": "Plumbing / water system", "domain": "water", "bfo": "BFO:0000040"},
 }
 
-# Room constituent parts created by default via add-constituents:
+STALE_BUILTIN_QIDS = {
+    "boundary": "Q4917288", "wall": "Q35702", "workstation": "Q192521", "hypervisor": "Q1074299",
+    "vm": "Q192724", "lxc": "Q17008074", "podman": "Q17008074", "docker": "Q17008074",
+    "electrical": "Q189210", "water": "Q159719",
+}
+
+# These describe external records, not eligible House node kinds.
+REFERENCE_CATEGORIES = {
+    "plant": "Living plant (plant manager)",
+    "food": "Food and drink",
+    "tech_consumables": "Tech consumables",
+    "office_supplies": "Consumable office supplies",
+    "consumable": "Other consumables",
+}
+
+# Explicit room parts offered by add-constituents; the floor slot is separate.
 ROOM_CONSTITUENTS = [
-    {"suffix": "floor-sfc", "name": "Floor Surface", "kind": "boundary",
-     "note": "BFO:0000140 — lower horizontal boundary of room site"},
     {"suffix": "ceiling", "name": "Ceiling", "kind": "boundary",
      "note": "BFO:0000140 — upper horizontal boundary of room site"},
     {"suffix": "wall-n", "name": "Wall North", "kind": "wall"},
@@ -198,6 +216,22 @@ ROOM_CONSTITUENTS = [
     {"suffix": "wall-e", "name": "Wall East", "kind": "wall"},
     {"suffix": "wall-w", "name": "Wall West", "kind": "wall"},
 ]
+
+
+def room_floor_slot(area: dict[str, Any]) -> dict[str, Any] | None:
+    floor_id = f"{area['area_id']}-floor-sfc"
+    return next((sh for sh in (area.get("shells") or [])
+                 if sh.get("role") == "room_floor" or sh.get("id") == floor_id), None)
+
+
+def ensure_room_floor_slot(area: dict[str, Any]) -> str | None:
+    if room_floor_slot(area) is not None:
+        return None
+    floor_id = f"{area['area_id']}-floor-sfc"
+    area.setdefault("shells", []).append({
+        "id": floor_id, "name": "Floor Surface", "kind": "boundary", "role": "room_floor", "children": [],
+    })
+    return floor_id
 
 
 def _default_edge_rules(containment: dict[str, list[str]]) -> dict[str, dict[str, list[str]]]:
@@ -254,6 +288,8 @@ def schema_rules() -> dict[str, Any]:
     for k, v in WIKIDATA_CLASSES.items():
         types.setdefault(k, v)                     # add new built-in kinds
         types[k] = {**v, **types[k]}               # ensure new built-in fields are present
+        if k in STALE_BUILTIN_QIDS and types[k]["qid"] == STALE_BUILTIN_QIDS[k]:
+            types[k]["qid"] = v["qid"]
 
     raw_edges: dict = dict(data.get("edges") or {})
     for k, v in WIKIDATA_EDGES.items():
@@ -286,6 +322,7 @@ def schema_rules() -> dict[str, Any]:
 
     return {
         "types": types,
+        "reference_categories": REFERENCE_CATEGORIES,
         "edges": edges,
         "containment": containment,
         "edge_rules": edge_rules,
@@ -315,9 +352,9 @@ def load_json(path: Path, default: Any) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def save_json(path: Path, data: Any) -> None:
+def save_json(path: Path, data: Any, *, preserve_timestamp: bool = False) -> None:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if isinstance(data, dict):
+    if isinstance(data, dict) and not (preserve_timestamp and data.get("updated_at")):
         data["updated_at"] = datetime.now(timezone.utc).isoformat()
     payload = json.dumps(data, indent=2)
     fd, tmp_name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.stem}.", suffix=".tmp")
@@ -329,6 +366,21 @@ def save_json(path: Path, data: Any) -> None:
         if os.path.exists(tmp_name):
             os.unlink(tmp_name)
         raise
+
+
+def house_plan_progress(house: dict[str, Any]) -> tuple[int, int]:
+    plans = {floor["floor_id"]: floor.get("plan") or {} for floor in house.get("floors", [])}
+    areas = house.get("areas") or []
+    entrance_area = ((house.get("building") or {}).get("main_entrance") or {}).get("area_id")
+    done = sum(bool(plan.get("outline")) for plan in plans.values())
+    for area in areas:
+        plan = plans.get(area.get("floor_id"), {})
+        room_id = f"area:{area['area_id']}"
+        placed = ((plan.get("shapes") or {}).get(room_id) or plan.get("remainder_room") == room_id
+                  or any(wall.get("room_id") == room_id for wall in plan.get("partitions", [])))
+        done += bool(placed and room_floor_slot(area))
+        done += bool(area["area_id"] == entrance_area and plan.get("entrance"))
+    return done, len(plans) + len(areas) + 1
 
 
 def progress() -> dict[str, Any]:
@@ -358,16 +410,15 @@ def progress() -> dict[str, Any]:
     has_egress = any(e.get("type") in ("egress", "ingress") for e in syn_edges) or not (scn.get("egress") or scn.get("ingress"))
     dag_pct = 100 if (has_contains and has_egress) else (50 if syn_edges else 0)
 
-    areas = hou.get("areas") or []
-    hou_mapped = sum(1 for a in areas if a.get("shells"))
-    hou_pct = round(100 * hou_mapped / len(areas)) if areas else 0
+    placed, required = house_plan_progress(hou)
+    hou_pct = round(100 * placed / required)
 
     steps = [
+        {"key": "house",      "label": "House",    "href": "/house",      "pct": hou_pct, "last_completed": hou.get("updated_at")},
         {"key": "access",     "label": "Connect",  "href": "/access",     "pct": acc_pct, "last_completed": acc.get("updated_at")},
         {"key": "daemons",    "label": "Prepare",  "href": "/daemons",    "pct": dae_pct, "last_completed": dae.get("updated_at")},
         {"key": "scans",      "label": "Discover", "href": "/scans",      "pct": scn_pct, "last_completed": scn.get("updated_at")},
         {"key": "synthesize", "label": "Map",      "href": "/synthesize", "pct": syn_pct, "last_completed": syn.get("updated_at")},
         {"key": "dag",        "label": "Graph",    "href": "/dag",        "pct": dag_pct, "last_completed": syn.get("updated_at")},
-        {"key": "house",      "label": "Oikos",    "href": "/house",      "pct": hou_pct, "last_completed": hou.get("updated_at")},
     ]
     return {"steps": steps}

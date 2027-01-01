@@ -415,6 +415,29 @@
               ]
             },
             {
+              "id": "pve-sja-nas:ct:2204",
+              "name": "CT 2204 \u00b7 rclone",
+              "kind": "lxc",
+              "ctid": 2204,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:2204:app:rclone:3000",
+                  "name": "rclone :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2204:app:rclone:5572",
+                  "name": "rclone :5572",
+                  "kind": "app",
+                  "port": 5572,
+                  "children": []
+                }
+              ]
+            },
+            {
               "id": "pve-sja-nas:ct:2405",
               "name": "CT 2405 \u00b7 redis",
               "kind": "lxc",
@@ -453,17 +476,17 @@
               "status": "running",
               "children": [
                 {
-                  "id": "192.168.88.3:2601:app:backrest:9898",
-                  "name": "backrest :9898",
-                  "kind": "app",
-                  "port": 9898,
-                  "children": []
-                },
-                {
                   "id": "192.168.88.3:2601:app:beszel-agent:45876",
                   "name": "beszel-agent :45876",
                   "kind": "app",
                   "port": 45876,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.3:2601:app:backrest:9898",
+                  "name": "backrest :9898",
+                  "kind": "app",
+                  "port": 9898,
                   "children": []
                 }
               ]
@@ -597,6 +620,22 @@
               "ctid": 3211,
               "status": "stopped",
               "children": []
+            },
+            {
+              "id": "pve-sja-nas:ct:3602",
+              "name": "CT 3602 \u00b7 semaphore",
+              "kind": "lxc",
+              "ctid": 3602,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.3:3602:app:semaphore:3000",
+                  "name": "semaphore :3000",
+                  "kind": "app",
+                  "port": 3000,
+                  "children": []
+                }
+              ]
             },
             {
               "id": "pve-sja-nas:ct:3603",
@@ -736,6 +775,29 @@
           "name": "pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
           "kind": "hypervisor",
           "children": [
+            {
+              "id": "pve-desktop-lab:ct:1202",
+              "name": "CT 1202 \u00b7 librenms",
+              "kind": "lxc",
+              "ctid": 1202,
+              "status": "running",
+              "children": [
+                {
+                  "id": "192.168.88.4:1202:app:mariadbd:3306",
+                  "name": "mariadbd :3306",
+                  "kind": "app",
+                  "port": 3306,
+                  "children": []
+                },
+                {
+                  "id": "192.168.88.4:1202:app:nginx:80",
+                  "name": "nginx :80",
+                  "kind": "app",
+                  "port": 80,
+                  "children": []
+                }
+              ]
+            },
             {
               "id": "pve-desktop-lab:ct:2009",
               "name": "CT 2009 \u00b7 meshcentral",
@@ -959,6 +1021,14 @@
               "ctid": 6802,
               "status": "stopped",
               "children": []
+            },
+            {
+              "id": "pve-desktop-lab:ct:7002",
+              "name": "CT 7002 \u00b7 neovalues",
+              "kind": "lxc",
+              "ctid": 7002,
+              "status": "stopped",
+              "children": []
             }
           ]
         }
@@ -977,6 +1047,7 @@
           "kind": "workstation",
           "open_ports": [
             22,
+            443,
             445,
             3389
           ],
@@ -986,6 +1057,13 @@
               "name": "tcp :22",
               "kind": "app",
               "port": 22,
+              "children": []
+            },
+            {
+              "id": "lan:192.168.88.195:p443",
+              "name": "tcp :443",
+              "kind": "app",
+              "port": 443,
               "children": []
             },
             {
@@ -1066,66 +1144,11 @@
           "kind": "lan_device",
           "open_ports": [],
           "children": []
-        },
-        {
-          "id": "lan:192.168.88.208",
-          "name": "192.168.88.208 (34:c9:3d:44:d6:fd)",
-          "ip": "192.168.88.208",
-          "mac": "34:c9:3d:44:d6:fd",
-          "kind": "workstation",
-          "open_ports": [
-            3389
-          ],
-          "children": [
-            {
-              "id": "lan:192.168.88.208:p3389",
-              "name": "tcp :3389",
-              "kind": "app",
-              "port": 3389,
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "lan:192.168.88.245",
-          "name": "192.168.88.245 (48:b0:2d:13:62:63)",
-          "ip": "192.168.88.245",
-          "mac": "48:b0:2d:13:62:63",
-          "kind": "workstation",
-          "open_ports": [
-            445,
-            8008
-          ],
-          "children": [
-            {
-              "id": "lan:192.168.88.245:p445",
-              "name": "tcp :445",
-              "kind": "app",
-              "port": 445,
-              "children": []
-            },
-            {
-              "id": "lan:192.168.88.245:p8008",
-              "name": "tcp :8008",
-              "kind": "app",
-              "port": 8008,
-              "children": []
-            }
-          ]
-        },
-        {
-          "id": "lan:192.168.88.222",
-          "name": "192.168.88.222 (e8:fb:1c:43:dd:bb)",
-          "ip": "192.168.88.222",
-          "mac": "e8:fb:1c:43:dd:bb",
-          "kind": "lan_device",
-          "open_ports": [],
-          "children": []
         }
       ]
     }
   ],
-  "ingress": [
+  "egress": [
     {
       "router": "activitywatch",
       "host": "activitywatch.stuartjatkinson.co.uk",
@@ -1247,6 +1270,12 @@
       "target": "http://192.168.68.3:7745"
     },
     {
+      "router": "homelable-api-auth",
+      "host": "homelable.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.28.10:3000"
+    },
+    {
       "router": "homelable",
       "host": "homelable.stuartjatkinson.co.uk",
       "authelia": true,
@@ -1301,6 +1330,12 @@
       "target": "http://192.168.64.3:80"
     },
     {
+      "router": "librenms",
+      "host": "librenms.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.12.2:80"
+    },
+    {
       "router": "litellm",
       "host": "litellm.stuartjatkinson.co.uk",
       "authelia": false,
@@ -1347,6 +1382,12 @@
       "host": "neo4j.stuartjatkinson.co.uk",
       "authelia": false,
       "target": "http://192.168.24.1:7474"
+    },
+    {
+      "router": "neovalues",
+      "host": "neovalues.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.70.2:80"
     },
     {
       "router": "netbird-server-grpc",
@@ -1415,10 +1456,22 @@
       "target": "http://192.168.12.15:60072"
     },
     {
+      "router": "semaphore",
+      "host": "semaphore.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.36.2:3000"
+    },
+    {
       "router": "stalwart-mail",
       "host": "stalwart-mail.stuartjatkinson.co.uk",
       "authelia": false,
       "target": "http://192.168.50.10:8080"
+    },
+    {
+      "router": "stratum-api-auth",
+      "host": "stratum.stuartjatkinson.co.uk",
+      "authelia": false,
+      "target": "http://192.168.28.12:8080"
     },
     {
       "router": "stratum",
@@ -1481,8 +1534,8 @@
     "  [192.168.88.3 CT 1604] podman -> 1",
     "  [192.168.88.3 CT 5208] podman -> 1",
     "[OK] pve-desktop-lab (192.168.88.4) -> pve-manager/9.3.1/4cbab754a7da645d (running kernel: 7.0.14-30-pve)",
-    "[OK] Traefik CT 1207 -> 58 ingress routes",
-    "[OK] LAN ARP/port sweep -> 7 additional LAN devices"
+    "[OK] Traefik CT 1207 -> 63 egress routes",
+    "[OK] LAN ARP/port sweep -> 4 additional LAN devices"
   ],
-  "updated_at": "2026-12-24T14:22:33.256520+00:00"
+  "updated_at": "2026-12-30T14:06:06.097390+00:00"
 }
