@@ -7,3 +7,4 @@ __pycache__/
 /data/scan_references.json
 /data/ontology_evidence.json
 /data/docs.json
+/data/ha_sync.json

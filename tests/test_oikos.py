@@ -11,6 +11,7 @@ from unittest.mock import patch
 BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
 sys.path.insert(0, str(BACKEND_DIR))
 
+import ha_sync  # noqa: E402
 import ontology  # noqa: E402
 import prober  # noqa: E402
 import reference_inventory as refs  # noqa: E402
@@ -831,6 +832,159 @@ class MainMoveTests(unittest.TestCase):
         self.assertEqual(ha["device_areas"], [{
             "device_ref": "pve-sja-nas", "node_id": "dev-nas", "area_id": "hallway", "via_slot": "cupboard-1-container-1",
         }])
+
+
+class HASyncTests(unittest.TestCase):
+    def test_missing_ha_token_preserves_snapshot_without_connecting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sync_file = Path(tmpdir) / "ha_sync.json"
+            house_file = Path(tmpdir) / "house.json"
+            store.save_json(house_file, {"floors": [{"floor_id": "ground", "name": "Ground Floor", "level": 0}], "areas": []})
+            store.save_json(sync_file, {"state": "read", "captured_at": "2026-01-01T00:00:00Z", "ha": {"floors": [], "areas": [], "devices": []}})
+            with patch.object(ha_sync, "HA_SYNC_FILE", sync_file), \
+                 patch.object(store, "HOUSE_FILE", house_file), \
+                 patch.dict(ha_sync.os.environ, {}, clear=True), \
+                 patch.object(ha_sync, "_open_client") as open_client:
+                res = ha_sync.preview()
+        open_client.assert_not_called()
+        self.assertEqual(res["state"], "not configured")
+        self.assertTrue(res["stale"])
+        self.assertEqual(res["captured_at"], "2026-01-01T00:00:00Z")
+        self.assertEqual(res["diff"]["counts"]["push_creates"], 1)
+
+    def test_preview_outage_marks_saved_snapshot_stale(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sync_file = Path(tmpdir) / "ha_sync.json"
+            house_file = Path(tmpdir) / "house.json"
+            store.save_json(house_file, {"floors": [], "areas": []})
+            store.save_json(sync_file, {
+                "state": "read", "captured_at": "2026-01-01T00:00:00Z",
+                "ha": {"floors": [{"floor_id": "ground", "name": "Ground", "level": 0}], "areas": [], "devices": []},
+            })
+            with patch.object(ha_sync, "HA_SYNC_FILE", sync_file), \
+                 patch.object(store, "HOUSE_FILE", house_file), \
+                 patch.dict(ha_sync.os.environ, {"OIKOS_HA_TOKEN": "tok"}), \
+                 patch.object(ha_sync, "_open_client", side_effect=OSError("down")):
+                res = ha_sync.preview()
+        self.assertEqual(res["state"], "unavailable")
+        self.assertTrue(res["stale"])
+        self.assertEqual(res["ha"]["floors"][0]["floor_id"], "ground")
+
+    def test_push_creates_floors_before_areas_and_persists_ha_bindings(self) -> None:
+        class FakeClient:
+            def __init__(self) -> None:
+                self.calls: list[tuple[str, dict]] = []
+                self.floors: list[dict] = []
+                self.areas: list[dict] = []
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return None
+
+            def call(self, cmd: str, **payload):
+                self.calls.append((cmd, payload))
+                if cmd == "config/floor_registry/list":
+                    return list(self.floors)
+                if cmd == "config/area_registry/list":
+                    return list(self.areas)
+                if cmd == "config/device_registry/list":
+                    return []
+                if cmd == "config/floor_registry/create":
+                    created = {"floor_id": "ground_floor", **payload}
+                    self.floors.append(created)
+                    return created
+                if cmd == "config/area_registry/create":
+                    created = {"area_id": "living_room", **payload}
+                    self.areas.append(created)
+                    return created
+                raise AssertionError(f"Unexpected cmd: {cmd}")
+
+        fake = FakeClient()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sync_file = Path(tmpdir) / "ha_sync.json"
+            house_file = Path(tmpdir) / "house.json"
+            syn_file = Path(tmpdir) / "synthesis.json"
+            scans_file = Path(tmpdir) / "scans.json"
+            store.save_json(scans_file, {"tree": [], "egress": []})
+            store.save_json(house_file, {
+                "location": {"id": "loc-home", "name": "Home", "kind": "location"},
+                "building": {"id": "bldg-main", "name": "Main", "kind": "building"},
+                "floors": [{"floor_id": "ground", "name": "Ground Floor", "level": 0, "plan": {"outline": [1]}}],
+                "areas": [{"area_id": "lr", "floor_id": "ground", "name": "Living Room", "shells": [{"id": "cupboard-1", "name": "Cupboard", "kind": "cupboard", "children": []}]}],
+            })
+            with patch.object(ha_sync, "HA_SYNC_FILE", sync_file), \
+                 patch.multiple(store, HOUSE_FILE=house_file, SYNTHESIS_FILE=syn_file, SCANS_FILE=scans_file), \
+                 patch.dict(ha_sync.os.environ, {"OIKOS_HA_TOKEN": "tok"}), \
+                 patch.object(ha_sync, "_open_client", return_value=fake):
+                res = ha_sync.apply("push")
+
+        self.assertEqual(res["applied"], {"direction": "push", "floors_created": 1, "floors_updated": 0, "areas_created": 1, "areas_updated": 0})
+        create_cmds = [c for c in fake.calls if c[0].endswith("/create")]
+        self.assertEqual([c[0] for c in create_cmds], ["config/floor_registry/create", "config/area_registry/create"])
+        self.assertEqual(create_cmds[1][1]["floor_id"], "ground_floor")
+        self.assertEqual(res["house"]["floors"][0]["ha_floor_id"], "ground_floor")
+        self.assertEqual(res["house"]["floors"][0]["plan"], {"outline": [1]})
+        self.assertEqual(res["house"]["areas"][0]["ha_area_id"], "living_room")
+        self.assertEqual(res["sync"]["diff"]["counts"]["push_creates"], 0)
+        self.assertEqual(res["sync"]["diff"]["counts"]["in_sync"], 2)
+
+    def test_pull_imports_ha_rooms_with_floor_slot_and_preserves_local_furniture(self) -> None:
+        class FakeClient:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return None
+
+            def call(self, cmd: str, **payload):
+                if cmd == "config/floor_registry/list":
+                    return [
+                        {"floor_id": "ground_floor", "name": "Ground", "level": 0, "icon": "mdi:home", "aliases": []},
+                        {"floor_id": "loft", "name": "Loft", "level": 2, "icon": None, "aliases": []},
+                    ]
+                if cmd == "config/area_registry/list":
+                    return [
+                        {"area_id": "living_room", "name": "Front Room", "floor_id": "ground_floor", "icon": "mdi:sofa", "aliases": [], "labels": ["downstairs"]},
+                        {"area_id": "attic", "name": "Attic", "floor_id": "loft", "icon": None, "aliases": [], "labels": []},
+                    ]
+                if cmd == "config/device_registry/list":
+                    return [{"id": "dev1", "name": "Sensor", "area_id": "attic"}]
+                raise AssertionError(f"Unexpected cmd: {cmd}")
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            sync_file = Path(tmpdir) / "ha_sync.json"
+            house_file = Path(tmpdir) / "house.json"
+            syn_file = Path(tmpdir) / "synthesis.json"
+            scans_file = Path(tmpdir) / "scans.json"
+            store.save_json(scans_file, {"tree": [], "egress": []})
+            store.save_json(house_file, {
+                "location": {"id": "loc-home", "name": "Home", "kind": "location"},
+                "building": {"id": "bldg-main", "name": "Main", "kind": "building"},
+                "floors": [{"floor_id": "ground", "ha_floor_id": "ground_floor", "name": "Ground Floor", "level": 0, "plan": {"outline": [1]}}],
+                "areas": [
+                    {"area_id": "living_room", "floor_id": "ground", "name": "Living Room", "shells": [{"id": "desk-1", "name": "Desk", "kind": "desk", "children": []}]},
+                    {"area_id": "local_only", "floor_id": "ground", "name": "Shed", "shells": []},
+                ],
+            })
+            with patch.object(ha_sync, "HA_SYNC_FILE", sync_file), \
+                 patch.multiple(store, HOUSE_FILE=house_file, SYNTHESIS_FILE=syn_file, SCANS_FILE=scans_file), \
+                 patch.dict(ha_sync.os.environ, {"OIKOS_HA_TOKEN": "tok"}), \
+                 patch.object(ha_sync, "_open_client", return_value=FakeClient()):
+                res = ha_sync.apply("pull")
+
+        self.assertEqual(res["applied"], {"direction": "pull", "floors_created": 1, "floors_updated": 1, "areas_created": 1, "areas_updated": 1})
+        floors = {f["floor_id"]: f for f in res["house"]["floors"]}
+        self.assertEqual(floors["ground"]["name"], "Ground")
+        self.assertEqual(floors["ground"]["plan"], {"outline": [1]})
+        self.assertIn("loft", floors)
+        areas = {a["area_id"]: a for a in res["house"]["areas"]}
+        self.assertIn("local_only", areas)
+        self.assertEqual(areas["living_room"]["name"], "Front Room")
+        self.assertEqual(areas["living_room"]["shells"][0]["id"], "desk-1")
+        self.assertEqual(areas["attic"]["floor_id"], "loft")
+        self.assertIsNotNone(store.room_floor_slot(areas["attic"]))
 
 
 if __name__ == "__main__":

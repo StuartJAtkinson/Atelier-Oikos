@@ -552,12 +552,91 @@
     </template>
 
     <template x-if="step === 'synthesize' && view === 'ha-export'">
-            <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Home Assistant Registry Export</div>
-              <div class="text-xs text-slate-300 mb-2" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/network edges`"></div>
-              <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-60"
-                   x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
+      <div class="space-y-4">
+        <section class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4 text-xs space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Two-Way Home Assistant Registry Sync</div>
+              <p class="text-slate-400 mt-0.5">Non-destructive sync of Floors &amp; Areas over Home Assistant's WebSocket API (<code class="text-indigo-300">OIKOS_HA_TOKEN</code>). Oikos furniture, slots, and floor plans stay untouched.</p>
             </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" @click="previewHaSync()" :disabled="haSyncBusy"
+                      class="px-3 py-1.5 rounded bg-indigo-600 hover:bg-indigo-500 text-white font-medium disabled:opacity-50"
+                      x-text="haSyncBusy ? 'Connecting…' : '↻ Read & Preview Diff'"></button>
+              <button type="button" @click="applyHaSync('push')"
+                      :disabled="haSyncBusy || haSync?.state !== 'read' || ((haSync?.diff?.counts?.push_creates || 0) + (haSync?.diff?.counts?.push_updates || 0)) === 0"
+                      class="px-3 py-1.5 rounded border border-emerald-600/70 bg-emerald-950/50 hover:bg-emerald-900/60 text-emerald-200 font-medium disabled:opacity-40"
+                      x-text="`Push Oikos → HA (+${haSync?.diff?.counts?.push_creates || 0} / ~${haSync?.diff?.counts?.push_updates || 0})`"></button>
+              <button type="button" @click="applyHaSync('pull')"
+                      :disabled="haSyncBusy || haSync?.state !== 'read' || ((haSync?.diff?.counts?.pull_creates || 0) + (haSync?.diff?.counts?.pull_updates || 0)) === 0"
+                      class="px-3 py-1.5 rounded border border-cyan-600/70 bg-cyan-950/50 hover:bg-cyan-900/60 text-cyan-200 font-medium disabled:opacity-40"
+                      x-text="`Pull HA → Oikos (+${haSync?.diff?.counts?.pull_creates || 0} / ~${haSync?.diff?.counts?.pull_updates || 0})`"></button>
+            </div>
+          </div>
+
+          <template x-if="haSync">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] bg-[#0d0f18] border border-[#2d3148] rounded-lg px-3 py-2">
+                <span class="font-mono text-indigo-300" x-text="haSync.url"></span>
+                <span class="px-1.5 py-0.5 rounded font-mono text-[10px]"
+                      :class="haSync.state === 'read' ? 'bg-emerald-950/60 text-emerald-300 border border-emerald-700/50' : 'bg-amber-950/60 text-amber-300 border border-amber-700/50'"
+                      x-text="haSync.state + (haSync.stale ? ' · stale' : '')"></span>
+                <span class="text-slate-400" x-text="haSync.detail"></span>
+                <span class="ml-auto text-[10px] text-slate-500" x-show="haSync.captured_at" x-text="haSync.captured_at ? 'Snapshot: ' + new Date(haSync.captured_at).toLocaleString() : ''"></span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <template x-for="[section, title] in [['floors', 'Floors'], ['areas', 'Areas (Rooms)']]" :key="section">
+                  <div class="rounded-lg bg-[#0d0f18] border border-[#2d3148] p-3 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <span class="font-semibold text-white" x-text="title"></span>
+                      <span class="text-[10px] font-mono text-slate-400"
+                            x-text="`${(haSync.diff?.[section]?.in_sync || []).length} in sync · ${(haSync.diff?.[section]?.only_in_oikos || []).length} Oikos-only · ${(haSync.diff?.[section]?.only_in_ha || []).length} HA-only · ${(haSync.diff?.[section]?.changed || []).length} differs`"></span>
+                    </div>
+                    <template x-for="row in (haSync.diff?.[section]?.only_in_oikos || [])" :key="'o-' + row.oikos_id">
+                      <div class="flex items-center justify-between text-[11px] border-t border-[#1e2030] pt-1">
+                        <span class="text-emerald-200" x-text="`${row.name} (${row.oikos_id})`"></span>
+                        <span class="font-mono text-[10px] text-emerald-400">Push → HA</span>
+                      </div>
+                    </template>
+                    <template x-for="row in (haSync.diff?.[section]?.only_in_ha || [])" :key="'h-' + row.ha_id">
+                      <div class="flex items-center justify-between text-[11px] border-t border-[#1e2030] pt-1">
+                        <span class="text-cyan-200" x-text="`${row.name} (${row.ha_id})`"></span>
+                        <span class="font-mono text-[10px] text-cyan-400">Pull → Oikos</span>
+                      </div>
+                    </template>
+                    <template x-for="row in (haSync.diff?.[section]?.changed || [])" :key="'c-' + row.oikos_id">
+                      <div class="text-[11px] border-t border-[#1e2030] pt-1 space-y-0.5">
+                        <div class="flex items-center justify-between">
+                          <span class="text-amber-200" x-text="`${row.name} ↔ ${row.ha_name}`"></span>
+                          <span class="font-mono text-[10px] text-amber-400">Differs</span>
+                        </div>
+                        <div class="font-mono text-[10px] text-slate-400"
+                             x-text="Object.entries(row.changes || {}).map(([k, v]) => `${k}: ${JSON.stringify(v.oikos)} ↔ ${JSON.stringify(v.ha)}`).join(' · ')"></div>
+                      </div>
+                    </template>
+                    <template x-for="row in (haSync.diff?.[section]?.in_sync || [])" :key="'s-' + row.oikos_id">
+                      <div class="flex items-center justify-between text-[11px] border-t border-[#1e2030] pt-1 text-slate-400">
+                        <span x-text="`${row.name} (${row.ha_id})`"></span>
+                        <span class="font-mono text-[10px] text-slate-500">In sync ✓</span>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+              </div>
+              <p class="text-[11px] text-slate-400" x-show="haSync.state === 'read'"
+                 x-text="`Home Assistant devices observed: ${haSync.diff?.counts?.ha_devices_total || 0} total (${haSync.diff?.counts?.ha_devices_assigned || 0} assigned to an HA area).`"></p>
+            </div>
+          </template>
+        </section>
+
+        <div class="bg-[#13151f] border border-[#2d3148] rounded-xl p-4">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-2">Home Assistant Registry Export (home_assistant_v1)</div>
+          <div class="text-xs text-slate-300 mb-2" x-text="`${synthesis.nodes.length} total nodes · ${synthesis.edges.length} containment/network edges`"></div>
+          <pre class="text-[11px] font-mono text-emerald-300 bg-[#0d0f18] border border-[#2d3148] rounded p-3 overflow-auto max-h-60"
+               x-text="JSON.stringify(synthesis.ha_export, null, 2)"></pre>
+        </div>
+      </div>
     </template>
 
     <!-- Step 5: DAG -->

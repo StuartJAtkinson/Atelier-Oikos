@@ -15,6 +15,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import guided
+import ha_sync
 import ontology
 import prober
 import store as s
@@ -308,6 +309,32 @@ def get_synthesis():
 @app.post("/api/synthesize/run")
 def post_synthesize_run():
     return prober.synthesize()
+
+
+@app.get("/api/ha/sync")
+def get_ha_sync():
+    return ha_sync.snapshot()
+
+
+@app.post("/api/ha/sync/preview")
+def preview_ha_sync():
+    return ha_sync.preview()
+
+
+class HASyncApply(BaseModel):
+    direction: Literal["push", "pull"]
+
+
+@app.post("/api/ha/sync/apply")
+def apply_ha_sync(body: HASyncApply):
+    try:
+        return ha_sync.apply(body.direction)
+    except PermissionError as exc:
+        raise HTTPException(401, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(502, f"Home Assistant sync failed: {exc}") from exc
 
 
 @app.get("/api/house")

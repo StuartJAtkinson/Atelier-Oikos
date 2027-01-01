@@ -44,6 +44,47 @@ function page() {
     activeDoc: '',
     docNotes: '',
     iconForm: { source: '', creator: '', title: '', license: 'CC BY 3.0' },
+    haSync: null,
+    haSyncBusy: false,
+
+    async loadHaSync() {
+      try {
+        this.haSync = await this.fetchJson('/api/ha/sync');
+      } catch (err) { this.error = err.message; }
+    },
+
+    async previewHaSync() {
+      if (this.haSyncBusy) return;
+      this.haSyncBusy = true;
+      this.error = '';
+      try {
+        this.haSync = await this.fetchJson('/api/ha/sync/preview', { method: 'POST' });
+      } catch (err) { this.error = err.message; }
+      finally { this.haSyncBusy = false; }
+    },
+
+    async applyHaSync(direction) {
+      if (this.haSyncBusy || !this.haSync?.diff) return;
+      const c = this.haSync.diff.counts || {};
+      const creates = direction === 'push' ? c.push_creates : c.pull_creates;
+      const updates = direction === 'push' ? c.push_updates : c.pull_updates;
+      const label = direction === 'push' ? 'Push Oikos → Home Assistant' : 'Pull Home Assistant → Oikos';
+      if (!window.confirm(`${label}?\nCreate ${creates}, update ${updates}. Existing furniture, slots, floor plans, and unmatched records are never deleted.`)) return;
+      this.haSyncBusy = true;
+      this.error = '';
+      try {
+        const res = await this.fetchJson('/api/ha/sync/apply', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ direction }),
+        });
+        if (res.house) this.house = res.house;
+        if (res.synthesis) this.synthesis = res.synthesis;
+        if (res.sync) this.haSync = res.sync;
+        this.steps = (await this.fetchJson('/api/progress')).steps || [];
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+      finally { this.haSyncBusy = false; }
+    },
 
     async loadGuide() {
       const [profile, guide, docs] = await Promise.all(['/api/map/profile', '/api/guide', '/api/guide/docs'].map(url => this.fetchJson(url)));
@@ -285,6 +326,7 @@ function page() {
         this.error = err.message || 'Failed to load data';
       }
       if (this.step === 'synthesize' && this.view === 'vocabulary') await this.loadEvidence();
+      if (this.step === 'synthesize' && this.view === 'ha-export') await this.loadHaSync();
     },
 
     syncRoute() {
@@ -304,6 +346,7 @@ function page() {
       this.showAddType = false;
       this.showAddEdge = false;
       if (this.step === 'synthesize' && this.view === 'vocabulary' && this.synthesis.rules) this.loadEvidence();
+      if (this.step === 'synthesize' && this.view === 'ha-export') this.loadHaSync();
     },
 
     featurePath(step, view = '') {
