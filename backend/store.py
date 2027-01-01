@@ -95,28 +95,74 @@ DEFAULT_HOUSE = {
 #   P2789 (connects_with) — physical adjacency or support (furniture connects_with floor surface)
 #   P2283 (powered_by/uses) — utility dependency
 
-PHYSICAL_SLOTS = ("room", "furniture", "floor", "surface", "container", "boundary", "wall")
+FURNITURE_SLOT_RULES: dict[str, dict[str, Any]] = {
+    "cupboard": {
+        "required": [{"kind": "container", "min": 1, "default_name": "Cupboard Interior"}],
+        "allowed": ["container", "shelf", "drawer", "surface"],
+    },
+    "chest_of_drawers": {
+        "required": [{"kind": "drawer", "min": 1, "default_name": "Drawer 1"}],
+        "allowed": ["drawer", "surface"],
+    },
+    "wardrobe": {
+        "required": [{"kind": "clothes_rail", "min": 1, "default_name": "Clothing Rail"}],
+        "allowed": ["clothes_rail", "shelf", "drawer", "container", "surface"],
+    },
+    "bookcase": {
+        "required": [{"kind": "shelf", "min": 1, "default_name": "Shelf 1"}],
+        "allowed": ["shelf", "container", "drawer", "surface"],
+    },
+    "desk": {
+        "required": [{"kind": "surface", "min": 1, "default_name": "Desk Surface"}],
+        "allowed": ["surface", "drawer", "shelf", "container"],
+    },
+    "table": {
+        "required": [{"kind": "surface", "min": 1, "default_name": "Tabletop"}],
+        "allowed": ["surface", "shelf", "drawer"],
+    },
+    "rack": {
+        "required": [{"kind": "shelf", "min": 1, "default_name": "Rack Shelf 1"}],
+        "allowed": ["shelf", "container", "surface"],
+    },
+}
+
+FURNITURE_KINDS = ("furniture", *FURNITURE_SLOT_RULES.keys())
+SLOT_KINDS = ("surface", "shelf", "drawer", "clothes_rail", "container")
+
+PHYSICAL_SLOTS = ("room", *FURNITURE_KINDS, "floor", *SLOT_KINDS, "boundary", "wall")
 COMPUTE_SLOTS = ("device", "workstation", "iot", "lan_device", "hypervisor", "os", "vm", "lxc", "podman", "docker")
 
 # BFO mereological occupants — located_in (P276) hosts, NOT mereological parts
-SPATIAL_OCCUPANCY_HOSTS = ("room", "building", "boundary", "wall", "surface", "floor", "container")
+SPATIAL_OCCUPANCY_HOSTS = ("room", "building", "boundary", "wall", "surface", "shelf", "drawer", "clothes_rail", "floor", "container")
+
+_FURNITURE_PARENTS = {"room", "boundary", "floor", "surface", "container"}
 
 ALLOWED_PARENTS: dict[str, set[str]] = {
     # Mereological parts (P361): constitutive, inseparable from their whole
-    "boundary": {"room", "building", "furniture"},      # floor_surface/ceiling/etc. are parts of room
+    "boundary": {"room", "building", *FURNITURE_KINDS},  # floor_surface/ceiling/etc. are parts of room
     "wall": {"room", "building"},                        # wall is a part of room/building
     "floor": {"room", "building"},                       # floor zone is a part of room
     "surface": set(PHYSICAL_SLOTS),
+    "shelf": {"room", "wall", "furniture", "cupboard", "wardrobe", "bookcase", "desk", "table", "rack"},
+    "drawer": {"furniture", "cupboard", "chest_of_drawers", "wardrobe", "bookcase", "desk", "table"},
+    "clothes_rail": {"furniture", "wardrobe", "wall", "room"},
     # Spatial occupants (P276): independent, removable from their host site
-    "furniture": {"room", "boundary", "floor", "surface", "container"},
-    "plant_pot": {"room", "boundary", "floor", "surface", "container", "furniture"},
+    "furniture": set(_FURNITURE_PARENTS),
+    "cupboard": set(_FURNITURE_PARENTS),
+    "chest_of_drawers": set(_FURNITURE_PARENTS),
+    "wardrobe": set(_FURNITURE_PARENTS),
+    "bookcase": set(_FURNITURE_PARENTS),
+    "desk": set(_FURNITURE_PARENTS),
+    "table": set(_FURNITURE_PARENTS),
+    "rack": set(_FURNITURE_PARENTS),
+    "plant_pot": set(_FURNITURE_PARENTS) | set(FURNITURE_KINDS) | {"shelf"},
     "container": set(PHYSICAL_SLOTS),
     "object": set(PHYSICAL_SLOTS),
     "item": set(PHYSICAL_SLOTS),
     # Utility infrastructure — parts of their host (P361)
-    "electrical": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "electrical"},
-    "water": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "water"},
-    "network": {"room", "building", "furniture", "floor", "surface", "boundary", "wall", "network", "device", "router"},
+    "electrical": {"room", "building", *FURNITURE_KINDS, "floor", "surface", "shelf", "boundary", "wall", "electrical"},
+    "water": {"room", "building", *FURNITURE_KINDS, "floor", "surface", "boundary", "wall", "water"},
+    "network": {"room", "building", *FURNITURE_KINDS, "floor", "surface", "shelf", "boundary", "wall", "network", "device", "router"},
     # Network/compute devices — located_in (P276) their physical host
     "router": set(PHYSICAL_SLOTS) | {"network"},
     "device": set(PHYSICAL_SLOTS) | {"network"},
@@ -166,12 +212,32 @@ WIKIDATA_CLASSES: dict[str, dict[str, str]] = {
              "bfo": "BFO:0000140", "note": "vertical material boundary — part of room or building"},
     "furniture": {"qid": "Q14745", "label": "Furniture", "domain": "product",
                   "bfo": "BFO:0000040", "note": "independent material entity — located_in room, not part_of it"},
+    "cupboard": {"qid": "Q5662058", "label": "Cupboard", "domain": "product", "bfo": "BFO:0000040",
+                 "note": "storage furniture — requires at least one container slot"},
+    "chest_of_drawers": {"qid": "Q14169227", "label": "Chest of drawers", "domain": "product", "bfo": "BFO:0000040",
+                         "note": "drawer furniture — requires at least one drawer slot"},
+    "wardrobe": {"qid": "Q106106", "label": "Wardrobe", "domain": "product", "bfo": "BFO:0000040",
+                 "note": "hanging clothes cabinet — requires at least one clothes rail (without one it is a cupboard/container)"},
+    "bookcase": {"qid": "Q215857", "label": "Bookcase", "domain": "product", "bfo": "BFO:0000040",
+                 "note": "shelved cabinet — requires at least one shelf slot"},
+    "desk": {"qid": "Q1064858", "label": "Desk", "domain": "product", "bfo": "BFO:0000040",
+             "note": "worksurface furniture — requires at least one surface slot"},
+    "table": {"qid": "Q14748", "label": "Table", "domain": "product", "bfo": "BFO:0000040",
+              "note": "flat-top furniture — requires at least one surface slot"},
+    "rack": {"qid": "Q431000", "label": "Equipment rack", "domain": "product", "bfo": "BFO:0000040",
+             "note": "standardized frame/enclosure — requires at least one shelf slot"},
     "plant_pot": {"qid": "Q869381", "label": "Plant pot", "domain": "product", "bfo": "BFO:0000040",
                   "note": "durable furnishing — the living plant is managed separately"},
     "floor": {"qid": "Q217164", "label": "Floor zone", "domain": "structure",
               "bfo": "BFO:0000006", "note": "spatial zone at base of room"},
     "surface": {"qid": "Q484298", "label": "Surface", "domain": "structure",
                 "bfo": "BFO:0000140"},
+    "shelf": {"qid": "Q45242859", "label": "Shelf", "domain": "structure", "bfo": "BFO:0000140",
+              "note": "horizontal storage slot — part of bookcase, cupboard, wardrobe, or rack"},
+    "drawer": {"qid": "Q223575", "label": "Drawer", "domain": "structure", "bfo": "BFO:0000040",
+               "note": "sliding container slot — part of chest of drawers, desk, cupboard, or wardrobe"},
+    "clothes_rail": {"qid": "Q15877361", "label": "Clothes rail", "domain": "structure", "bfo": "BFO:0000040",
+                     "note": "hanging rail for clothes hangers — mandatory part of a wardrobe"},
     "container": {"qid": "Q987767", "label": "Container", "domain": "product", "bfo": "BFO:0000040"},
     "object": {"qid": "Q488383", "label": "Physical object", "domain": "product", "bfo": "BFO:0000040"},
     "item": {"qid": "Q488383", "label": "Physical item", "domain": "product", "bfo": "BFO:0000040"},
@@ -234,28 +300,112 @@ def ensure_room_floor_slot(area: dict[str, Any]) -> str | None:
     return floor_id
 
 
+def ensure_furniture_slots(node: dict[str, Any]) -> list[dict[str, Any]]:
+    """Provision mandatory sub-slots required by a strict furniture archetype."""
+    rule = FURNITURE_SLOT_RULES.get(node.get("kind", ""))
+    if not rule:
+        return []
+    children = node.setdefault("children", [])
+    existing_ids = {c.get("id", "") for c in children}
+    created: list[dict[str, Any]] = []
+    for req in rule["required"]:
+        slot_kind = req["kind"]
+        have = sum(1 for c in children if c.get("kind") == slot_kind)
+        idx = have + 1
+        while have < req["min"]:
+            sid = f"{node['id']}-{slot_kind}-{idx}"
+            while sid in existing_ids:
+                idx += 1
+                sid = f"{node['id']}-{slot_kind}-{idx}"
+            slot = {
+                "id": sid,
+                "name": req["default_name"] if req["min"] == 1 and have == 0 else f"{req['default_name']} {idx}",
+                "kind": slot_kind,
+                "role": "furniture_slot",
+                "children": [],
+            }
+            children.append(slot)
+            existing_ids.add(sid)
+            created.append(slot)
+            have += 1
+            idx += 1
+    return created
+
+
+def furniture_slot_violation(parent: dict[str, Any], removing_child_id: str) -> str | None:
+    """Return an error string if removing a child breaks the parent furniture's mandatory slot rule."""
+    pkind = parent.get("kind", "")
+    rule = FURNITURE_SLOT_RULES.get(pkind)
+    if not rule:
+        return None
+    children = parent.get("children") or []
+    target = next((c for c in children if c.get("id") == removing_child_id), None)
+    if target is None:
+        return None
+    tkind = target.get("kind", "")
+    for req in rule["required"]:
+        if req["kind"] == tkind:
+            remaining = sum(1 for c in children if c.get("kind") == tkind and c.get("id") != removing_child_id)
+            if remaining < req["min"]:
+                plabel = (WIKIDATA_CLASSES.get(pkind) or {}).get("label", pkind)
+                smeta = WIKIDATA_CLASSES.get(tkind) or {}
+                slabel = smeta.get("label", tkind).lower()
+                sqid = f" ({smeta['qid']})" if smeta.get("qid") else ""
+                hint = " Reclassify it as a cupboard or container if it has no rail." if pkind == "wardrobe" else ""
+                return f"{plabel} requires at least {req['min']} {slabel}{sqid}.{hint}"
+    return None
+
+
+def missing_furniture_slots(house: dict[str, Any]) -> list[dict[str, str]]:
+    """Report any strict furniture node missing a mandatory slot."""
+    gaps: list[dict[str, str]] = []
+
+    def walk(nodes: list[dict[str, Any]]) -> None:
+        for n in nodes:
+            rule = FURNITURE_SLOT_RULES.get(n.get("kind", ""))
+            if rule:
+                children = n.get("children") or []
+                for req in rule["required"]:
+                    if sum(1 for c in children if c.get("kind") == req["kind"]) < req["min"]:
+                        slabel = (WIKIDATA_CLASSES.get(req["kind"]) or {}).get("label", req["kind"]).lower()
+                        gaps.append({
+                            "node_id": n["id"],
+                            "field": f"slot:{req['kind']}",
+                            "label": f"Add required {slabel} to {n.get('name', n['id'])}",
+                        })
+            walk(n.get("children") or [])
+
+    for area in house.get("areas") or []:
+        walk(area.get("shells") or [])
+    return gaps
+
+
 def _default_edge_rules(containment: dict[str, list[str]]) -> dict[str, dict[str, list[str]]]:
     out: dict[str, dict[str, list[str]]] = {}
     for kind, parents in containment.items():
         is_compute = kind in COMPUTE_SLOTS or kind in ("hypervisor", "os", "vm", "lxc", "podman", "docker", "app")
-        is_boundary = kind in ("boundary", "wall", "floor", "surface", "electrical", "water")
+        is_boundary = kind in ("boundary", "wall", "floor", "surface", "shelf", "drawer", "clothes_rail", "electrical", "water")
         # P276 (located_in): for independent material entities occupying a site.
-        #   NOT for mereological parts (boundary/wall are part_of room, not located_in it)
+        #   NOT for mereological parts (boundary/wall/shelf/drawer/clothes_rail are part_of host, not located_in it)
         #   NOT for compute hierarchy (they use P361)
         p276 = [] if (is_compute and kind not in ("device", "workstation", "iot", "lan_device")) or is_boundary \
                else list(parents)
         # P361 (part_of): for constitutive/mereological parts that are inseparable from their whole.
         #   furniture is NOT a mereological part — it is located_in (P276); exclude it from P361.
+        #   container can act as a constitutive interior slot of cupboard/furniture (P361) or movable box (P276).
         p361 = list(parents) if is_compute or kind in ("boundary", "wall", "floor", "surface",
-                                                         "electrical", "water", "network") else []
+                                                         "shelf", "drawer", "clothes_rail",
+                                                         "electrical", "water", "network") else (
+            [p for p in parents if p in FURNITURE_KINDS] if kind == "container" else []
+        )
         out[kind] = {
             "P276": p276,
             "P361": p361,
             "P2789": ["network", "router", "device", "workstation", "iot", "water", "boundary", "wall", "floor"]
                      if kind in ("device", "workstation", "iot", "router", "network", "water",
-                                 "boundary", "wall", "floor", "furniture") else [],
+                                 "boundary", "wall", "floor", *FURNITURE_KINDS) else [],
             "P2283": ["electrical", "boundary", "wall"]
-                     if kind in ("device", "workstation", "iot", "router", "network", "furniture",
+                     if kind in ("device", "workstation", "iot", "router", "network", *FURNITURE_KINDS,
                                  "boundary", "wall") else [],
             "P527": [],  # filled below via inverse of P361
         }
@@ -323,6 +473,7 @@ def schema_rules() -> dict[str, Any]:
     return {
         "types": types,
         "reference_categories": REFERENCE_CATEGORIES,
+        "furniture_slot_rules": FURNITURE_SLOT_RULES,
         "edges": edges,
         "containment": containment,
         "edge_rules": edge_rules,

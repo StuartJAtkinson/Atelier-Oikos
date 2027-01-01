@@ -899,10 +899,54 @@
                   <button @click="deleteSelectedRoom()" :disabled="planDirty || savingPlan || creating || deletingRoom" class="rounded border border-red-800 px-2 py-1 text-red-300 disabled:opacity-50">Delete room…</button>
                   <p x-show="planDirty" class="text-slate-400">Save or discard plan edits before deleting a room.</p>
                 </div>
+                <div x-show="selectedFurniture" class="space-y-2 border-t border-[#2d3148] pt-2">
+                  <div class="flex items-center justify-between gap-1">
+                    <h3 class="font-semibold" x-text="'Slots · ' + (selectedFurniture?.name || '')"></h3>
+                    <span class="text-[10px] font-mono text-slate-400" x-text="synthesis.rules?.types?.[selectedFurniture?.kind]?.qid || ''"></span>
+                  </div>
+                  <label class="block text-[11px] text-slate-400">Furniture type
+                    <select :value="selectedFurniture?.kind" @change="reclassifySelected($event.target.value)" :disabled="creating || savingPlan" class="mt-0.5 block w-full bg-[#0d0f18] border border-[#2d3148] rounded p-1 text-slate-200">
+                      <option value="cupboard">Cupboard (Q5662058 · ≥1 container)</option>
+                      <option value="wardrobe">Wardrobe (Q106106 · ≥1 clothes rail)</option>
+                      <option value="chest_of_drawers">Chest of drawers (Q14169227 · ≥1 drawer)</option>
+                      <option value="bookcase">Bookcase (Q215857 · ≥1 shelf)</option>
+                      <option value="desk">Desk (Q1064858 · ≥1 surface)</option>
+                      <option value="table">Table (Q14748 · ≥1 surface)</option>
+                      <option value="rack">Equipment rack (Q431000 · ≥1 shelf)</option>
+                      <option value="furniture">Generic furniture (Q14745)</option>
+                    </select>
+                  </label>
+                  <div class="space-y-1">
+                    <template x-for="slot in selectedFurnitureSlots" :key="slot.id">
+                      <div class="flex items-center justify-between gap-1 rounded border border-[#2d3148] bg-[#0d0f18] px-2 py-1">
+                        <span class="truncate" x-text="`${slot.name} (${synthesis.rules?.types?.[slot.kind]?.qid || slot.kind})`"></span>
+                        <button type="button" @click="removeFurnitureSlot(slot.id)" class="text-red-300 hover:text-red-200 text-[10px]" title="Remove slot">✕</button>
+                      </div>
+                    </template>
+                    <p x-show="!selectedFurnitureSlots.length" class="text-slate-400">No slots yet.</p>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <template x-for="sk in (selectedFurnitureRule?.allowed || [])" :key="sk">
+                      <button type="button" @click="addFurnitureSlot(sk)" :disabled="creating" class="rounded border border-[#2d3148] bg-[#0d0f18] hover:border-cyan-500 px-1.5 py-0.5 text-[10px]" x-text="'+ ' + (synthesis.rules?.types?.[sk]?.label || sk)"></button>
+                    </template>
+                  </div>
+                </div>
               </div>
               <form @submit.prevent="addPlanNode()" class="space-y-2 border-t border-[#2d3148] pt-3">
                 <h2 class="font-semibold">Add and place</h2>
-                <label class="block">Type <select x-model="draftKind" class="block w-full bg-[#0d0f18] rounded p-1"><option value="room">Room</option><option value="furniture">Furniture</option><option value="surface">Surface</option><option value="container">Storage</option><option value="item">Item</option></select></label>
+                <label class="block">Type <select x-model="draftKind" class="block w-full bg-[#0d0f18] rounded p-1">
+                  <option value="room">Room</option>
+                  <option value="cupboard">Cupboard (≥1 container)</option>
+                  <option value="wardrobe">Wardrobe (≥1 clothes rail)</option>
+                  <option value="chest_of_drawers">Chest of drawers (≥1 drawer)</option>
+                  <option value="bookcase">Bookcase (≥1 shelf)</option>
+                  <option value="desk">Desk (≥1 surface)</option>
+                  <option value="table">Table (≥1 surface)</option>
+                  <option value="rack">Equipment rack (≥1 shelf)</option>
+                  <option value="furniture">Generic furniture</option>
+                  <option value="container">Storage container</option>
+                  <option value="item">Item</option>
+                </select></label>
                 <label x-show="draftKind !== 'room'" class="block">Belongs in room <select x-model="draftRoom" :required="draftKind !== 'room'" class="block w-full bg-[#0d0f18] rounded p-1"><template x-for="room in planRooms" :key="room.area_id"><option :value="room.area_id" x-text="room.name"></option></template></select></label>
                 <label class="block">Name <input x-model="draftName" required class="block w-full bg-[#0d0f18] rounded p-1" /></label>
                 <button :disabled="creating || savingPlan" class="rounded border border-indigo-600 px-2 py-1.5">Add and place</button>
@@ -962,10 +1006,20 @@
               <input x-model="newShell.parent_id" placeholder="Parent shell ID (blank = room root)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
               <input x-model="newShell.name" placeholder="Name (e.g. Wall Power Outlet, Desk)" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200" />
               <select x-model="newShell.kind" class="bg-[#0d0f18] border border-[#2d3148] rounded px-2.5 py-1.5 text-slate-200">
-                <option value="furniture">furniture</option>
+                <option value="cupboard">cupboard (≥1 container)</option>
+                <option value="wardrobe">wardrobe (≥1 clothes rail)</option>
+                <option value="chest_of_drawers">chest_of_drawers (≥1 drawer)</option>
+                <option value="bookcase">bookcase (≥1 shelf)</option>
+                <option value="desk">desk (≥1 surface)</option>
+                <option value="table">table (≥1 surface)</option>
+                <option value="rack">rack (≥1 shelf)</option>
+                <option value="furniture">furniture (generic)</option>
+                <option value="shelf">shelf (slot)</option>
+                <option value="drawer">drawer (slot)</option>
+                <option value="clothes_rail">clothes_rail (slot)</option>
+                <option value="surface">surface (slot)</option>
+                <option value="container">container (slot / box)</option>
                 <option value="floor">floor</option>
-                <option value="surface">surface</option>
-                <option value="container">container</option>
                 <option value="object">object</option>
                 <option value="network">network wall outlet</option>
                 <option value="electrical">electrical (wall outlet / circuit)</option>

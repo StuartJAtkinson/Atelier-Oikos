@@ -425,9 +425,30 @@ def synthesize() -> dict[str, Any]:
                 edges.append({"a": traefik_id, "b": rid, "type": "egress"})
             edges.append({"a": rid, "b": "internet", "type": "egress"})
 
+    device_areas: list[dict[str, Any]] = []
+
+    def collect_ha_devices(shell_nodes: list[dict[str, Any]], area_id: str, via_slot: str | None = None) -> None:
+        for sh in shell_nodes:
+            if sh.get("device_ref"):
+                device_areas.append({"device_ref": sh["device_ref"], "node_id": sh["id"], "area_id": area_id, "via_slot": via_slot})
+            collect_ha_devices(sh.get("children") or [], area_id, sh["id"])
+
+    for area in hou.get("areas", []):
+        collect_ha_devices(area.get("shells") or [], area["area_id"])
+
     ha_export = {
-        "floors": hou.get("floors", []),
-        "areas": [{"area_id": a["area_id"], "name": a["name"], "floor_id": a.get("floor_id")} for a in hou.get("areas", [])],
+        "schema": "home_assistant_v1",
+        "floors": [
+            {"floor_id": f["floor_id"], "name": f.get("name", f["floor_id"]), "level": f.get("level"),
+             "icon": f.get("icon"), "aliases": f.get("aliases") or []}
+            for f in hou.get("floors", [])
+        ],
+        "areas": [
+            {"area_id": a["area_id"], "name": a.get("name", a["area_id"]), "floor_id": a.get("floor_id"),
+             "icon": a.get("icon"), "aliases": a.get("aliases") or [], "labels": a.get("labels") or []}
+            for a in hou.get("areas", [])
+        ],
+        "device_areas": device_areas,
     }
     unnamed_autos = [{"id": n["id"], "name": n["name"], "kind": n["kind"]} for n in nodes if n.get("source") == "auto" and n["id"] not in aliases]
     out = {"nodes": nodes, "edges": edges, "ha_export": ha_export, "rules": s.schema_rules(), "unnamed_autos": unnamed_autos}

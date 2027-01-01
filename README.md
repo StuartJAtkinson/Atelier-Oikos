@@ -24,6 +24,8 @@ Treat Wikidata results as candidates, not permissions. A `subclass of` (`P279`) 
 
 A slot is an addressable place a thing can occupy, not a claim that the thing is a part of its host. In House, confirm the main entrance as the building's placement origin. Every new room gets a fixed floor-surface slot, distinct from its building storey. Confirm missing floor slots in House or Map without inferring geometry. A thing placed on or in a slot keeps its identity and can be moved.
 
+Strict furniture types resolve to Wikidata classes and enforce mandatory minimum slots on creation, move, and delete: `cupboard` (`Q5662058`, ≥1 `container`), `chest_of_drawers` (`Q14169227`, ≥1 `drawer` `Q223575`), `wardrobe` (`Q106106`, ≥1 `clothes_rail` `Q15877361` — reclassify as a cupboard/container if it has no rail), `bookcase` (`Q215857`, ≥1 `shelf` `Q45242859`), `desk` (`Q1064858`, ≥1 `surface`), `table` (`Q14748`, ≥1 `surface`), and `rack` (`Q431000`, ≥1 `shelf`). Home Assistant's backend schema (`floor_registry`, `area_registry`, `device_registry`) has no furniture or slot layer, so `ha_export` trims cleanly to 2-way syncable `floors`, `areas`, and `device_areas` (resolving devices inside furniture/slots back to their enclosing `area_id`).
+
 ## 6-Step Deterministic Waterfall
 
 `House → Access → Daemons → Scans → Synthesize → DAG`

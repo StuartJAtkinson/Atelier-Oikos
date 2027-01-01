@@ -733,6 +733,105 @@ class MainMoveTests(unittest.TestCase):
         contains_to_printer = [e for e in syn["edges"] if e["b"] == "lan:192.168.88.50" and e["type"] == "contains"]
         self.assertEqual(len(contains_to_printer), 1)
 
+    def test_strict_furniture_slots_enforce_mandatory_parts_and_reclassification(self) -> None:
+        import main
+
+        house = {
+            "location": {"id": "loc-home", "name": "Home", "kind": "location"},
+            "building": {"id": "bldg-main", "name": "Main", "kind": "building"},
+            "floors": [{"floor_id": "ground", "name": "Ground", "level": 0}],
+            "areas": [{"area_id": "bedroom", "floor_id": "ground", "name": "Bedroom", "shells": []}],
+            "links": [],
+        }
+        scans = {"tree": [], "egress": []}
+        with patch.object(main.s, "load_json", side_effect=lambda path, default: default):
+            rules = main.s.schema_rules()
+        self.assertEqual(rules["types"]["wardrobe"]["qid"], "Q106106")
+        self.assertEqual(rules["types"]["clothes_rail"]["qid"], "Q15877361")
+        self.assertEqual(rules["types"]["cupboard"]["qid"], "Q5662058")
+        self.assertEqual(rules["types"]["chest_of_drawers"]["qid"], "Q14169227")
+        self.assertEqual(rules["types"]["drawer"]["qid"], "Q223575")
+        self.assertEqual(rules["types"]["shelf"]["qid"], "Q45242859")
+
+        with patch.object(main.s, "load_json", side_effect=lambda path, default: scans if path == main.s.SCANS_FILE else house), \
+             patch.object(main.s, "schema_rules", return_value=rules), \
+             patch.object(main.s, "save_json"), \
+             patch.object(prober.s, "save_json"):
+            # Wardrobe auto-provisions at least one clothing rail
+            main.add_house_shell(main.ShellCreate(area_id="bedroom", id="wardrobe-1", name="Main Wardrobe", kind="wardrobe"))
+            wardrobe = house["areas"][0]["shells"][0]
+            self.assertEqual([c["kind"] for c in wardrobe["children"]], ["clothes_rail"])
+            rail_id = wardrobe["children"][0]["id"]
+
+            # Optional drawer can be added and removed freely
+            main.add_house_shell(main.ShellCreate(area_id="bedroom", parent_id="wardrobe-1", id="w-drawer-1", name="Bottom Drawer", kind="drawer"))
+            self.assertEqual(len(wardrobe["children"]), 2)
+            main.delete_house_node("w-drawer-1")
+            self.assertEqual([c["id"] for c in wardrobe["children"]], [rail_id])
+
+            # Removing or moving out the last clothing rail is strictly rejected
+            with self.assertRaises(main.HTTPException) as del_err:
+                main.delete_house_node(rail_id)
+            self.assertEqual(del_err.exception.status_code, 409)
+            self.assertIn("Q15877361", del_err.exception.detail)
+            with self.assertRaises(main.HTTPException) as move_err:
+                main.move_house_shell(main.ShellMove(node_id=rail_id, target_area_id="bedroom"))
+            self.assertEqual(move_err.exception.status_code, 409)
+
+            # Reclassifying wardrobe -> cupboard provisions mandatory container and allows removing the rail
+            reclass = main.reclassify_house_node("wardrobe-1", main.NodeKindUpdate(kind="cupboard"))
+            self.assertEqual(wardrobe["kind"], "cupboard")
+            self.assertEqual(len(reclass["created_slots"]), 1)
+            container_id = reclass["created_slots"][0]
+            main.delete_house_node(rail_id)
+            self.assertEqual([c["id"] for c in wardrobe["children"]], [container_id])
+            with self.assertRaises(main.HTTPException) as cup_err:
+                main.delete_house_node(container_id)
+            self.assertEqual(cup_err.exception.status_code, 409)
+
+            # Chest of drawers auto-provisions a drawer and rejects a clothes_rail slot
+            main.add_house_shell(main.ShellCreate(area_id="bedroom", id="chest-1", name="Tallboy", kind="chest_of_drawers"))
+            with self.assertRaises(main.HTTPException) as bad_slot:
+                main.add_house_shell(main.ShellCreate(area_id="bedroom", parent_id="chest-1", id="bad-rail", name="Rail", kind="clothes_rail"))
+            self.assertEqual(bad_slot.exception.status_code, 422)
+
+            # Deleting the whole cupboard is still allowed
+            main.delete_house_node("wardrobe-1")
+            self.assertEqual([s["id"] for s in house["areas"][0]["shells"]], ["chest-1"])
+
+    def test_ha_export_and_missing_furniture_slot_requirement(self) -> None:
+        house = {
+            "location": {"id": "loc-home", "name": "Home", "kind": "location"},
+            "building": {"id": "bldg-main", "name": "Main", "kind": "building", "latitude": 51.5, "longitude": -0.1, "shape": "spherical"},
+            "floors": [{"floor_id": "ground", "name": "Ground Floor", "level": 0}],
+            "areas": [{
+                "area_id": "hallway",
+                "floor_id": "ground",
+                "name": "Hallway",
+                "shells": [
+                    {"id": "hallway-floor-sfc", "name": "Floor Surface", "kind": "boundary", "role": "room_floor", "children": []},
+                    {"id": "cupboard-1", "name": "Server Cupboard", "kind": "cupboard", "children": [
+                        {"id": "cupboard-1-container-1", "name": "Cupboard Interior", "kind": "container", "children": [
+                            {"id": "dev-nas", "name": "NAS", "kind": "device", "device_ref": "pve-sja-nas", "children": []},
+                        ]},
+                    ]},
+                    {"id": "broken-wardrobe", "name": "Empty Shell", "kind": "wardrobe", "children": []},
+                ],
+            }],
+        }
+        gaps = ontology.map_requirements(house)
+        self.assertEqual([(g["node_id"], g["field"]) for g in gaps], [("broken-wardrobe", "slot:clothes_rail")])
+
+        with patch.object(prober.s, "load_json", side_effect=[house, {"tree": [], "egress": []}]), \
+             patch.object(prober.s, "schema_rules", return_value={"containment": {}, "utility_edges": []}), \
+             patch.object(prober.s, "save_json"):
+            syn = prober.synthesize()
+        ha = syn["ha_export"]
+        self.assertEqual(ha["schema"], "home_assistant_v1")
+        self.assertEqual(ha["device_areas"], [{
+            "device_ref": "pve-sja-nas", "node_id": "dev-nas", "area_id": "hallway", "via_slot": "cupboard-1-container-1",
+        }])
+
 
 if __name__ == "__main__":
     unittest.main()

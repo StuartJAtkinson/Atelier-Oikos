@@ -178,6 +178,19 @@ function page() {
         }
         return;
       }
+      if (gap.field && gap.field.startsWith('slot:')) {
+        const n = (this.synthesis.nodes || []).find(n => n.id === gap.node_id);
+        if (n && window.confirm(gap.label + '?')) {
+          const res = await this.fetchJson(`/api/house/node/${encodeURIComponent(n.id)}/kind`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind: n.kind }),
+          });
+          if (res.house) this.house = res.house;
+          if (res.synthesis) this.synthesis = res.synthesis;
+          await this.loadGuide();
+        }
+        return;
+      }
       const n = (this.synthesis.nodes || []).find(n => n.id === gap.node_id);
       if (!n) { this.error = 'Build the map before reviewing this node.'; return; }
       this.detailNode = n;
@@ -187,12 +200,13 @@ function page() {
     relationLabel(e, from, to) {
       if (e.type === 'contains') {
         if (['boundary', 'wall'].includes(to?.kind)) return 'has boundary';
+        if (['shelf', 'drawer', 'clothes_rail', 'surface'].includes(to?.kind)) return 'has slot';
         if (to?.kind === 'room') return 'has room';
         if (to?.kind === 'building') return 'site of';
         if (to?.id === 'lan-discovered') return 'discovers network';
         if (from?.kind === 'hypervisor' && ['vm', 'lxc'].includes(to?.kind)) return 'hosts';
         if (['os', 'app', 'podman', 'docker', 'hypervisor', 'vm', 'lxc'].includes(to?.kind)) return 'runs';
-        if (from?.kind === 'floor' || from?.kind === 'surface') return 'supports';
+        if (['floor', 'surface', 'shelf', 'drawer', 'clothes_rail'].includes(from?.kind)) return 'holds';
         return 'houses';
       }
       return ({ power: 'powered by', ethernet: 'Ethernet link', egress: 'publishes', P2789: 'links to' })[e.type] || this.edgeMeta(e.type).label;
@@ -769,7 +783,7 @@ function page() {
     nodeStyle(kind) {
       const types = (this.synthesis.rules && this.synthesis.rules.types) || {};
       if (types[kind] && types[kind].domain) return this.domainStyle(types[kind].domain);
-      if (['location', 'building', 'room', 'furniture', 'floor', 'surface'].includes(kind)) return this.domainStyle('structure');
+      if (['location', 'building', 'room', 'floor', 'surface', 'shelf', 'drawer', 'clothes_rail'].includes(kind)) return this.domainStyle('structure');
       if (['router', 'network', 'switch', 'ap', 'lan_device', 'workstation', 'iot'].includes(kind)) return this.domainStyle('network');
       if (['electrical', 'power', 'ups', 'pdu'].includes(kind)) return this.domainStyle('electrical');
       if (['water', 'plumbing', 'pipe', 'valve'].includes(kind)) return this.domainStyle('water');

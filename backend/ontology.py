@@ -14,7 +14,9 @@ _cache_lock = Lock()
 ENDPOINT = "https://query.wikidata.org/sparql"
 
 EMOJI = dict(location="📍", building="🏠", room="🚪", boundary="▱", wall="🧱", floor="▤",
-             furniture="🪑", plant_pot="🪴", surface="▰", container="📦", object="🔹", item="🔹", device="🖥️",
+             furniture="🪑", cupboard="🗄️", chest_of_drawers="🗄️", wardrobe="🚪", bookcase="📚",
+             desk="🖥️", table="🪵", rack="🗄️", plant_pot="🪴", surface="▰", shelf="▬",
+             drawer="📥", clothes_rail="🧥", container="📦", object="🔹", item="🔹", device="🖥️",
              router="📡", network="🌐", workstation="💻", iot="🔌", lan_device="📶",
              hypervisor="🗄️", os="⚙️", vm="💻", lxc="📦", podman="📦", docker="📦",
              app="🧩", electrical="⚡", water="💧")
@@ -155,4 +157,5 @@ def map_requirements(house):
             add(f"area:{area['area_id']}", "floor_id", f"Assign {area['name']} to an existing floor")
         if store.room_floor_slot(area) is None:
             add(f"area:{area['area_id']}", "floor_surface", f"Confirm a floor surface for {area['name']}")
+    gaps.extend(store.missing_furniture_slots(house))
     return gaps

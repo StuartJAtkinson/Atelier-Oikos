@@ -324,8 +324,21 @@ class ShellCreate(BaseModel):
     device_ref: str | None = None
 
 
+def _find_parent_shell(nodes: list[dict[str, Any]], target_id: str, parent: dict[str, Any] | None = None) -> dict[str, Any] | None:
+    for n in nodes:
+        if n["id"] == target_id:
+            return parent
+        found = _find_parent_shell(n.get("children") or [], target_id, n)
+        if found is not None:
+            return found
+    return None
+
+
 @app.post("/api/house/shell")
 def add_house_shell(body: ShellCreate):
+    rules = s.schema_rules()
+    if body.kind in s.REFERENCE_CATEGORIES or body.kind not in rules["types"]:
+        raise HTTPException(422, "Choose a known House node class; external records are not nodes")
     hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
     new_node: dict[str, Any] = {"id": body.id, "name": body.name, "kind": body.kind, "children": []}
     if body.device_ref:
@@ -337,6 +350,13 @@ def add_house_shell(body: ShellCreate):
     def insert(nodes: list[dict[str, Any]]) -> bool:
         for n in nodes:
             if n["id"] == body.parent_id:
+                prule = s.FURNITURE_SLOT_RULES.get(n.get("kind", ""))
+                if prule and body.kind in s.SLOT_KINDS:
+                    if body.kind not in prule["allowed"]:
+                        raise HTTPException(422, f"{n.get('kind')} does not allow a '{body.kind}' slot (allowed: {', '.join(prule['allowed'])})")
+                    new_node["role"] = "furniture_slot"
+                elif n.get("kind") in s.FURNITURE_KINDS and body.kind in s.SLOT_KINDS:
+                    new_node["role"] = "furniture_slot"
                 n.setdefault("children", []).append(new_node)
                 return True
             if insert(n.get("children") or []):
@@ -349,6 +369,8 @@ def add_house_shell(body: ShellCreate):
     shells = area.setdefault("shells", [])
     if has_id(shells, body.id):
         raise HTTPException(status_code=409, detail=f"Duplicate shell id: {body.id}")
+    if body.kind in s.FURNITURE_SLOT_RULES:
+        s.ensure_furniture_slots(new_node)
     if not body.parent_id:
         shells.append(new_node)
     elif not insert(shells):
@@ -394,6 +416,14 @@ def move_house_shell(body: ShellMove):
             if find_and_insert(n.get("children") or [], parent_id, item):
                 return True
         return False
+
+    for area in hou.get("areas", []):
+        parent = _find_parent_shell(area.get("shells") or [], body.node_id)
+        if parent is not None and parent["id"] != target_parent_id:
+            violation = s.furniture_slot_violation(parent, body.node_id)
+            if violation:
+                raise HTTPException(409, violation)
+            break
 
     moved: dict[str, Any] | None = None
     for area in hou.get("areas", []):
@@ -443,6 +473,10 @@ def move_house_shell(body: ShellMove):
             status_code=400,
             detail=f"A '{moved_kind}' cannot be placed inside a '{target_kind}' (allowed: {', '.join(sorted(allowed))})",
         )
+    if target_kind in s.FURNITURE_SLOT_RULES and moved_kind in s.SLOT_KINDS:
+        prule = s.FURNITURE_SLOT_RULES[target_kind]
+        if moved_kind not in prule["allowed"]:
+            raise HTTPException(422, f"{target_kind} does not allow a '{moved_kind}' slot (allowed: {', '.join(prule['allowed'])})")
 
     placed = False
     if target_parent_id:
@@ -573,6 +607,14 @@ def delete_house_node(node_id: str):
                 return found
         return None
 
+    for area in hou.get("areas", []):
+        parent = _find_parent_shell(area.get("shells") or [], node_id)
+        if parent is not None:
+            violation = s.furniture_slot_violation(parent, node_id)
+            if violation:
+                raise HTTPException(409, violation)
+            break
+
     popped = None
     for area in hou.get("areas", []):
         popped = pop_node(area.get("shells") or [], node_id)
@@ -689,14 +731,54 @@ def create_child_node(body: ChildCreate):
         raise HTTPException(422, f"{body.edge_type} is not allowed between {body.kind} and {parent_kind}")
 
     new_node = {"id": child_id, "name": name, "kind": body.kind, "children": []}
+    if parent_shell is not None and body.kind in s.SLOT_KINDS:
+        prule = s.FURNITURE_SLOT_RULES.get(parent_kind)
+        if prule and body.kind not in prule["allowed"]:
+            raise HTTPException(422, f"{parent_kind} does not allow a '{body.kind}' slot (allowed: {', '.join(prule['allowed'])})")
+        if parent_kind in s.FURNITURE_KINDS:
+            new_node["role"] = "furniture_slot"
+    created_slots = s.ensure_furniture_slots(new_node) if body.kind in s.FURNITURE_SLOT_RULES else []
     if parent_shell is not None and body.edge_type in ("P361", "P527"):
         parent_shell.setdefault("children", []).append(new_node)
     else:
         area.setdefault("shells", []).append(new_node)
     hou.setdefault("links", []).append({"a": a, "b": b, "type": body.edge_type})
+    for slot in created_slots:
+        hou["links"].append({"a": child_id, "b": slot["id"], "type": "P527"})
 
     s.save_json(s.HOUSE_FILE, hou)
     return {"house": hou, "synthesis": prober.synthesize(), "child_id": child_id}
+
+
+class NodeKindUpdate(BaseModel):
+    kind: str
+
+
+@app.put("/api/house/node/{node_id}/kind")
+def reclassify_house_node(node_id: str, body: NodeKindUpdate):
+    """Change a placed shell's class and auto-provision any mandatory slots for the target archetype."""
+    rules = s.schema_rules()
+    if body.kind in s.REFERENCE_CATEGORIES or body.kind not in rules["types"]:
+        raise HTTPException(422, "Choose a known House node class; external records are not nodes")
+    hou = s.load_json(s.HOUSE_FILE, s.DEFAULT_HOUSE)
+    target = None
+    for area in hou.get("areas", []):
+        target = _find_shell(area.get("shells") or [], node_id)
+        if target is not None:
+            break
+    if target is None:
+        raise HTTPException(404, f"Node not found: {node_id}")
+    if target.get("role") == "room_floor":
+        raise HTTPException(409, "The room's required floor slot cannot be reclassified")
+    target["kind"] = body.kind
+    created_slots = s.ensure_furniture_slots(target) if body.kind in s.FURNITURE_SLOT_RULES else []
+    if created_slots:
+        links = hou.setdefault("links", [])
+        for slot in created_slots:
+            if not any(l.get("a") == node_id and l.get("b") == slot["id"] and l.get("type") == "P527" for l in links):
+                links.append({"a": node_id, "b": slot["id"], "type": "P527"})
+    s.save_json(s.HOUSE_FILE, hou)
+    return {"house": hou, "synthesis": prober.synthesize(), "created_slots": [slot["id"] for slot in created_slots]}
 
 
 class AddConstituents(BaseModel):

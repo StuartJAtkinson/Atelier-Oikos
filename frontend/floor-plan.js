@@ -53,19 +53,90 @@ function floorPlan() {
     },
     get placementNodes() {
       const items = [];
-      const walk = (nodes, room, parent) => {
+      const furnitureKinds = new Set(['furniture', ...Object.keys(this.synthesis.rules?.furniture_slot_rules || {})]);
+      const slotKinds = new Set(['surface', 'shelf', 'drawer', 'clothes_rail', 'container']);
+      const walk = (nodes, room, parent, parentKind) => {
         for (const node of nodes || []) {
-          if (node.role !== 'room_floor' && node.id !== `${room.area_id}-floor-sfc`)
-            items.push({id: node.id, name: node.name, room: room.name, kind: node.kind, parent});
-          walk(node.children, room, node.id);
+          if (node.role === 'room_floor' || node.id === `${room.area_id}-floor-sfc`) continue;
+          if (node.role === 'furniture_slot' || (furnitureKinds.has(parentKind) && slotKinds.has(node.kind))) continue;
+          items.push({id: node.id, name: node.name, room: room.name, area_id: room.area_id, kind: node.kind, parent, children: node.children || []});
+          walk(node.children, room, node.id, node.kind);
         }
       };
       for (const room of this.planRooms) {
         const id = `area:${room.area_id}`;
         items.push({id, name: room.name, kind: 'room'});
-        walk(room.shells, room, id);
+        walk(room.shells, room, id, 'room');
       }
       return items;
+    },
+    get selectedFurniture() {
+      const node = this.placementNodes.find(n => n.id === this.selected);
+      const furnitureKinds = new Set(['furniture', ...Object.keys(this.synthesis.rules?.furniture_slot_rules || {})]);
+      return node && furnitureKinds.has(node.kind) ? node : null;
+    },
+    get selectedFurnitureRule() {
+      const f = this.selectedFurniture;
+      if (!f) return null;
+      return this.synthesis.rules?.furniture_slot_rules?.[f.kind] || {
+        required: [], allowed: ['surface', 'shelf', 'drawer', 'clothes_rail', 'container'],
+      };
+    },
+    get selectedFurnitureSlots() {
+      const f = this.selectedFurniture;
+      if (!f) return [];
+      const slotKinds = new Set(['surface', 'shelf', 'drawer', 'clothes_rail', 'container']);
+      return (f.children || []).filter(c => c.role === 'furniture_slot' || slotKinds.has(c.kind));
+    },
+    slotSummary(node) {
+      const slotKinds = new Set(['surface', 'shelf', 'drawer', 'clothes_rail', 'container']);
+      const counts = {};
+      for (const c of node.children || []) {
+        if (c.role === 'furniture_slot' || slotKinds.has(c.kind)) counts[c.kind] = (counts[c.kind] || 0) + 1;
+      }
+      const names = {clothes_rail: 'rail', shelf: 'shelf', drawer: 'drawer', container: 'box', surface: 'top'};
+      return Object.entries(counts).map(([k, n]) => `${n} ${names[k] || k}${n > 1 ? 's' : ''}`).join(' · ');
+    },
+    async addFurnitureSlot(slotKind) {
+      const f = this.selectedFurniture;
+      if (!f || this.creating) return;
+      this.creating = true;
+      this.error = '';
+      const label = this.synthesis.rules?.types?.[slotKind]?.label || slotKind;
+      const count = (f.children || []).filter(c => c.kind === slotKind).length + 1;
+      const id = `${f.id}-${slotKind}-${Math.random().toString(36).slice(2, 6)}`;
+      try {
+        this.house = await this.fetchJson('/api/house/shell', {
+          method: 'POST', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({id, name: `${label} ${count}`, area_id: f.area_id, parent_id: f.id, kind: slotKind}),
+        });
+        this.synthesis = await this.fetchJson('/api/synthesize/run', {method: 'POST'});
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+      finally { this.creating = false; }
+    },
+    async removeFurnitureSlot(slotId) {
+      this.error = '';
+      try {
+        await this.deleteNode(slotId, 'Remove this furniture slot and anything placed inside it?');
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+    },
+    async reclassifySelected(kind) {
+      const f = this.selectedFurniture;
+      if (!f || !kind || kind === f.kind || this.creating) return;
+      this.creating = true;
+      this.error = '';
+      try {
+        const res = await this.fetchJson(`/api/house/node/${encodeURIComponent(f.id)}/kind`, {
+          method: 'PUT', headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({kind}),
+        });
+        this.house = res.house;
+        this.synthesis = res.synthesis;
+        await this.loadGuide();
+      } catch (err) { this.error = err.message; }
+      finally { this.creating = false; }
     },
     get selectedOutline() {
       return this.plan ? (this.selected === 'outline' ? this.plan.outline : this.plan.shapes[this.selected] || []) : [];
@@ -168,9 +239,10 @@ function floorPlan() {
     },
     planLabel(node, polygon, preview = false) {
       const p = this.center(polygon);
-      return `<text data-plan-label="${esc(node.id)}" ${preview ? 'data-preview-label="true"' : ''} x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="central"
+      const sub = !preview && node.kind !== 'room' ? this.slotSummary(node) : '';
+      return `<text data-plan-label="${esc(node.id)}" ${preview ? 'data-preview-label="true"' : ''} x="${p.x}" y="${sub ? p.y - 6 : p.y}" text-anchor="middle" dominant-baseline="central"
         fill="${preview ? '#ecfeff' : '#f8fafc'}" stroke="#0b1220" stroke-width="3" paint-order="stroke" stroke-linejoin="round"
-        font-size="${node.kind === 'room' ? 17 : 13}" pointer-events="none">${esc(node.name)}</text>`;
+        font-size="${node.kind === 'room' ? 17 : 13}" pointer-events="none">${esc(node.name)}</text>${sub ? `<text x="${p.x}" y="${p.y + 9}" text-anchor="middle" dominant-baseline="central" fill="#94a3b8" stroke="#0b1220" stroke-width="2" paint-order="stroke" font-size="10" pointer-events="none">${esc(sub)}</text>` : ''}`;
     },
     drawPlan() {
       if (!this.plan) return '';
